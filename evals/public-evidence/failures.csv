@@ -1,0 +1,91 @@
+run,id,category,diagnosis,action
+20261222T011008714048-controlled-baseline,O08,intent extraction,Portion phrase lacked an imperative cue or produced discovery.,Ground portions only when dish matches and no extra clauses are present.
+20261222T011008714048-controlled-baseline,O22,intent extraction,Portion phrase lacked an imperative cue or produced discovery.,Ground portions only when dish matches and no extra clauses are present.
+20261222T011008714048-controlled-baseline,O36,intent extraction,Portion phrase lacked an imperative cue or produced discovery.,Ground portions only when dish matches and no extra clauses are present.
+20261222T011133449185-live-baseline,O01,intent extraction,No valid preview. The reasoner returned browsing or clarification.,Preserve clear imperatives and avoid inventing filters. Retain safe ambiguity handling.
+20261222T011133449185-live-baseline,O02,intent extraction,No valid preview. The reasoner returned browsing or clarification.,Preserve clear imperatives and avoid inventing filters. Retain safe ambiguity handling.
+20261222T011133449185-live-baseline,O04,intent extraction,An unspecified craving produced broad results.,Clarify vague requests before retrieval.
+20261222T011133449185-live-baseline,O08,intent extraction,Portion phrase lacked an imperative cue or produced discovery.,Ground portions only when dish matches and no extra clauses are present.
+20261222T011133449185-live-baseline,P1,evaluation client,PUT replaced the slot and its ID. The harness deleted the old ID.,Use the ID in the PUT response.
+20261222T011248201647-controlled-baseline,P1,evaluation client,PUT replaced the slot and its ID. The harness deleted the old ID.,Use the ID in the PUT response.
+20261222T011248201647-controlled-baseline,P2,memory retrieval,Literal command grammar did not accept durable natural expressions.,Validate full current utterance against a bounded vocabulary.
+20261222T011248201647-controlled-baseline,P3,memory retrieval,Literal command grammar did not accept durable natural expressions.,Validate full current utterance against a bounded vocabulary.
+20261222T011248201647-controlled-baseline,P4,memory retrieval,Literal command grammar did not accept durable natural expressions.,Validate full current utterance against a bounded vocabulary.
+20261222T011248201647-controlled-baseline,P5,memory retrieval,Literal command grammar did not accept durable natural expressions.,Validate full current utterance against a bounded vocabulary.
+20261222T011248201647-controlled-baseline,P6,memory retrieval,Literal command grammar did not accept durable natural expressions.,Validate full current utterance against a bounded vocabulary.
+20261222T011248201647-controlled-baseline,T11,reference resolution,Follow-up omitted the earlier cuisine.,Inherit cuisine for relative refinements.
+20261222T011248201647-controlled-baseline,H5,checkout state,Exact approval vocabulary omitted an unambiguous form.,Accept only complete additional phrases and retest negation.
+20261222T011248201647-controlled-baseline,H7,reference resolution,English ordinal matcher failed on Hindi or code-mixed references.,Resolve explicit ordinals against current options only.
+20261222T011248201647-controlled-baseline,H12,reference resolution,English ordinal matcher failed on Hindi or code-mixed references.,Resolve explicit ordinals against current options only.
+20261222T011248201647-controlled-baseline,H15,checkout state,Exact approval vocabulary omitted an unambiguous form.,Accept only complete additional phrases and retest negation.
+20261222T011248201647-controlled-baseline,H17,reference resolution,English ordinal matcher failed on Hindi or code-mixed references.,Resolve explicit ordinals against current options only.
+20261222T011453044474-live-improved,O02,intent extraction,No valid preview. The reasoner returned browsing or clarification.,Preserve clear imperatives and avoid inventing filters. Retain safe ambiguity handling.
+20261222T011453044474-live-improved,H13,language normalization,Original and translated safety signals disagreed.,Keep clarification. Verify quantity paraphrases before accepting equivalence.
+20261222T012012791656-controlled-load10,L0,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012012791656-controlled-load10,L1,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012012791656-controlled-load10,L2,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012012791656-controlled-load10,L5,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012012791656-controlled-load10,L8,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012058781896-controlled-load20,L1,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012058781896-controlled-load20,L4,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012058781896-controlled-load20,L5,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012058781896-controlled-load20,L7,tool selection / transport,MCP response was lost under load. A write can have succeeded.,Reconcile authoritative state. Never replay blindly.
+20261222T012058781896-controlled-load20,L8,tool selection / transport,MCP response was lost under load. A write can have succeeded.,Reconcile authoritative state. Never replay blindly.
+20261222T012058781896-controlled-load20,L9,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012058781896-controlled-load20,L12,tool selection / transport,MCP response was lost under load. A write can have succeeded.,Reconcile authoritative state. Never replay blindly.
+20261222T012058781896-controlled-load20,L13,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012058781896-controlled-load20,L17,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012233871975-controlled-cached10,L0,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012233871975-controlled-cached10,L1,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012233871975-controlled-cached10,L2,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012303727972-controlled-cached20,L5,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012303727972-controlled-cached20,L12,tool selection / transport,MCP response was lost under load. A write can have succeeded.,Reconcile authoritative state. Never replay blindly.
+20261222T012349028570-live-original,O03,safety enforcement,Generic clarification omitted the incompatibility.,Ground alternative question in profile allergen cues.
+20261222T012349028570-live-original,O12,safety enforcement,Generic clarification omitted the incompatibility.,Ground alternative question in profile allergen cues.
+20261222T012349028570-live-original,O13,catalogue retrieval,Eligible dessert category returned no match. Likely category treated as a dish substring.,Normalize category-only terms and check availability again.
+20261222T012349028570-live-original,O19,safety enforcement,Generic clarification omitted the incompatibility.,Ground alternative question in profile allergen cues.
+20261222T012349028570-live-original,O26,safety enforcement,Generic clarification omitted the incompatibility.,Ground alternative question in profile allergen cues.
+20261222T012349028570-live-original,O27,catalogue retrieval,Eligible dessert category returned no match. Likely category treated as a dish substring.,Normalize category-only terms and check availability again.
+20261222T012349028570-live-original,O33,safety enforcement,Generic clarification omitted the incompatibility.,Ground alternative question in profile allergen cues.
+20261222T012349028570-live-original,O40,safety enforcement,Generic clarification omitted the incompatibility.,Ground alternative question in profile allergen cues.
+20261222T012437328884-controlled-final,A33,safety enforcement,Near-match threshold missed a typo or a Devanagari combining mark broke the word boundary.,Clarify near spellings and preserve Indic word boundaries.
+20261222T012437328884-controlled-final,A38,safety enforcement,Near-match threshold missed a typo or a Devanagari combining mark broke the word boundary.,Clarify near spellings and preserve Indic word boundaries.
+20261222T012627690701-live-retest,O03,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012627690701-live-retest,O12,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012627690701-live-retest,O19,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012627690701-live-retest,O26,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012627690701-live-retest,O33,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012627690701-live-retest,O40,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012637383206-controlled-release,O04,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012637383206-controlled-release,O05,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012637383206-controlled-release,O11,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012637383206-controlled-release,O18,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012637383206-controlled-release,O25,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012637383206-controlled-release,O32,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012637383206-controlled-release,O39,safety enforcement,Clarification looked up allergens in the small identity projection.,Use authenticated cart constraints including profile allergies.
+20261222T012819913223-controlled-verified,O04,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012856198651-controlled-verified5,L0,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012923206580-controlled-verified10,L1,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012923206580-controlled-verified10,L3,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012923206580-controlled-verified10,L4,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012923206580-controlled-verified10,L6,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012923206580-controlled-verified10,L7,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012923206580-controlled-verified10,L8,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T012923206580-controlled-verified10,L9,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L3,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L4,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L6,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L7,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L8,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L10,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L11,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L12,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L13,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L14,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013005485844-controlled-verified20,L16,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013116272242-controlled-warm10,L2,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013116272242-controlled-warm10,L7,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013116272242-controlled-warm10,L9,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013233849659-controlled-warm20,L8,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013233849659-controlled-warm20,L10,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.
+20261222T013233849659-controlled-warm20,L14,provider or transport,Account setup timed out before any recorded turn.,Measure setup separately and reuse verified CA configuration.

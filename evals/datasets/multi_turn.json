@@ -1,0 +1,291 @@
+[
+ {
+  "id": "T1",
+  "steps": [
+   [
+    "Find dosa",
+    "discover",
+    {
+     "dish": "dosa"
+    }
+   ],
+   [
+    "Add the second one",
+    "order",
+    {}
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "index": 1
+ },
+ {
+  "id": "T2",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Make it two",
+    "quantity",
+    {
+     "quantity": 2
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa",
+   "quantity": 2
+  }
+ },
+ {
+  "id": "T3",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Make it two",
+    "quantity",
+    {
+     "quantity": 2
+    }
+   ],
+   [
+    "Change it to one",
+    "quantity",
+    {
+     "quantity": 1
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  }
+ },
+ {
+  "id": "T4",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Review my cart",
+    "preview",
+    {}
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  }
+ },
+ {
+  "id": "T5",
+  "steps": [
+   [
+    "Something nice",
+    "clarify",
+    {}
+   ],
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  }
+ },
+ {
+  "id": "T6",
+  "steps": [
+   [
+    "Add the second one",
+    "order",
+    {}
+   ]
+  ],
+  "goal": "clarify"
+ },
+ {
+  "id": "T7",
+  "steps": [
+   [
+    "Find dosa",
+    "discover",
+    {
+     "dish": "dosa"
+    }
+   ],
+   [
+    "Add the first one",
+    "order",
+    {}
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "index": 0
+ },
+ {
+  "id": "T8",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "lifecycle": true
+ },
+ {
+  "id": "T9",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Not yet",
+    "reject",
+    {}
+   ],
+   [
+    "Review my cart",
+    "preview",
+    {}
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  }
+ },
+ {
+  "id": "T10",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "No",
+    "reject",
+    {}
+   ]
+  ]
+ },
+ {
+  "id": "T11",
+  "steps": [
+   [
+    "Find Chinese food without peanuts",
+    "discover",
+    {
+     "cuisine": "Chinese",
+     "allergens": [
+      "peanut"
+     ]
+    }
+   ],
+   [
+    "Less spicy",
+    "discover",
+    {
+     "max_spice": 3
+    }
+   ]
+  ],
+  "filters": {
+   "cuisine": "Chinese",
+   "max_spice": 3,
+   "allergens": [
+    "peanut"
+   ]
+  }
+ },
+ {
+  "id": "T12",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Remove it",
+    "remove",
+    {}
+   ],
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  }
+ },
+ {
+  "id": "T13",
+  "steps": [
+   [
+    "Order six Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa",
+     "quantity": 6
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa",
+   "quantity": 6
+  },
+  "profile": {
+   "budget": 3000
+  }
+ }
+]

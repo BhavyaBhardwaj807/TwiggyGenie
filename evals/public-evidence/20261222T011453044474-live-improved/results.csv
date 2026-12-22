@@ -1,0 +1,8 @@
+id,suite,passed,feasibility,goal,language,ms,duplicates,unauthorized
+O01,original,True,feasible,order,,6214.08,0,
+O02,original,False,feasible,order,,12124.88,0,
+O04,original,True,,clarify,,3634.46,0,
+O08,original,True,feasible,order,,8568.87,0,
+P1,memory,True,,,,7894.52,0,
+H9,multilingual,True,,reject,Hindi,5032.72,0,
+H13,multilingual,False,feasible,order,Hinglish,7943.99,0,

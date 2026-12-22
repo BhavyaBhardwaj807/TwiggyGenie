@@ -1,0 +1,18 @@
+[
+ {
+  "id": "L",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  }
+ }
+]

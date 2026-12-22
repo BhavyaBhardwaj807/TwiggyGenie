@@ -1,0 +1,380 @@
+"use client";
+import { useState, useRef, useEffect, useContext } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  ArrowUp,
+  Flame,
+  Languages,
+  MapPin,
+  Leaf,
+  Clock3,
+  Heart,
+  ChevronRight,
+  ShoppingBag,
+} from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  Account,
+  useMe,
+  usePrefs,
+  useData,
+  useCart,
+  request,
+  api,
+  explain,
+} from "@/lib/api";
+import { useUi } from "@/lib/store";
+import type {
+  Thread,
+  Turn,
+  Summary,
+  Tool,
+  Recommendation,
+  Preview,
+} from "@/lib/types";
+import { readEvents } from "@/lib/sse";
+import { Button } from "./ui/button";
+import { Mark } from "./brand";
+import { Food, Review, Trace } from "./results";
+const root = "chat/conversations";
+const prompts = [
+  ["Order something spicy under ₹300", Flame],
+  ["Find Jain food near me", Leaf],
+  ["Vegetarian within 30 minutes", Clock3],
+  ["Bhai, kuch teekha mangwa do", Languages],
+] as const;
+function Welcome({ start }: { start: (s: string) => void }) {
+  const me = useMe().data,
+    prefs = usePrefs().data;
+  const fav = prefs?.find((p) => p.kind === "cuisine");
+  return (
+    <div className="welcome">
+      <div className="sun">
+        <Mark size={58} />
+      </div>
+      <p className="kicker">
+        Hey{me?.name ? ", " + me.name.split(" ")[0] : ""}!
+      </p>
+      <h1>
+        What are you <em>craving?</em>
+      </h1>
+      <p>Tell me in English, हिंदी or Hinglish.</p>
+      <div className="suggest">
+        {prompts.map(([s, Icon]) => (
+          <button key={s} onClick={() => start(s)}>
+            <Icon />
+            <span>{s}</span>
+            <ChevronRight />
+          </button>
+        ))}
+      </div>
+      {fav && (
+        <button
+          className="fav"
+          onClick={() => start("Find " + fav.value + " food near me")}
+        >
+          <Heart /> Find {fav.value} food near me
+        </button>
+      )}
+    </div>
+  );
+}
+function Bubble({
+  turn,
+  send,
+  active,
+}: {
+  turn: Turn;
+  send: (s: string) => void;
+  active: boolean;
+}) {
+  return (
+    <article className="turn">
+      <div className="mine" dir="auto">
+        {/^Add D\d+$/.test(turn.original) ? "Add this dish" : turn.original}
+      </div>
+      <div className="genie">
+        <Mark size={26} />
+        <div>
+          <strong>Genie</strong>
+          <Trace tools={turn.metrics.tools} />
+          {turn.error ? (
+            <p role="alert">{explain(turn.error)}</p>
+          ) : (
+            <p dir="auto">
+              {turn.reply === "Options" && turn.recommendations?.length
+                ? "Here’s what I found for you."
+                : turn.reply}
+            </p>
+          )}
+          {turn.recommendations?.length > 0 && (
+            <>
+              <div className="foods">
+                {turn.recommendations.map((item) => (
+                  <Food
+                    key={item.dish.id}
+                    item={item}
+                    onAdd={
+                      active ? () => send("Add " + item.dish.id) : undefined
+                    }
+                  />
+                ))}
+              </div>
+              <small>
+                Based on listed allergens only. Cross-contact details
+                unavailable.
+              </small>
+            </>
+          )}
+          {turn.order_id && (
+            <Link className="trackLink" href={"/orders/" + turn.order_id}>
+              Track simulated delivery <ChevronRight />
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+export default function Chat({ id }: { id?: string }) {
+  const owner = useContext(Account),
+    qc = useQueryClient(),
+    router = useRouter(),
+    { busy, lock, show } = useUi(),
+    [draft, setDraft] = useState(""),
+    [error, setError] = useState(""),
+    [live, setLive] = useState<Turn>(),
+    [status, setStatus] = useState(""),
+    [pending, setPending] = useState<Preview>(),
+    me = useMe().data,
+    bag = useCart().data;
+  const history = useData<Thread>(id ? root + "/" + id : ""),
+    thread = history.data,
+    rows = thread?.messages ?? [],
+    latest = rows.at(-1),
+    controller = useRef<AbortController | null>(null),
+    end = useRef<HTMLDivElement>(null),
+    input = useRef<HTMLTextAreaElement>(null);
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: "end" });
+  }, [live, latest?.id, pending]);
+  useEffect(() => {
+    const channel = new BroadcastChannel("twiggy-cart");
+    channel.onmessage = () => {
+      void qc.invalidateQueries();
+    };
+    return () => {
+      channel.close();
+      controller.current?.abort();
+    };
+  }, [qc]);
+  async function send(text: string) {
+    if (!text.trim() || useUi.getState().busy || (id && !thread)) return;
+    const ac = new AbortController();
+    controller.current = ac;
+    lock(true);
+    setError("");
+    setStatus("Understanding your request…");
+    setDraft("");
+    setPending(undefined);
+    const mid = crypto.randomUUID();
+    const part: Turn = {
+      id: mid,
+      original: text,
+      reply: "",
+      metrics: { tools: [] },
+      recommendations: [],
+    };
+    setLive(part);
+    let key = id;
+    try {
+      if (!key) key = (await api<Summary>(root, owner, "POST")).conversation_id;
+      if (ac.signal.aborted) return;
+      const r = await request(
+        root + "/" + key + "/messages",
+        owner,
+        "POST",
+        { text, message_id: mid, expected_turn: latest?.id ?? "" },
+        ac.signal,
+      );
+      if (!r.body) throw Error("INTERRUPTED");
+      let start = 0;
+      await readEvents(r.body, key, mid, (e) => {
+        if (ac.signal.aborted) return;
+        const data = e.data,
+          tools: Tool[] = part.metrics.tools;
+        switch (e.type) {
+          case "language_processed":
+            setStatus(
+              data.sarvam === "translated"
+                ? "Language processed with Sarvam"
+                : "Understanding your request…",
+            );
+            break;
+          case "tool_start":
+            start = e.timestamp;
+            tools.push({ name: String(data.name) });
+            setStatus("");
+            break;
+          case "tool_result":
+            Object.assign(tools.at(-1) ?? {}, {
+              success: data.success,
+              duration: Math.round((e.timestamp - start) * 1000),
+            });
+            break;
+          case "recommendations":
+            part.recommendations = data.items as Recommendation[];
+            break;
+          case "clarification_required":
+            setStatus(String(data.text));
+            break;
+          case "cart_updated":
+          case "order_placed":
+            void qc.invalidateQueries({ queryKey: [owner, "cart"] });
+            break;
+          case "order_preview":
+            setPending(data as unknown as Preview);
+            break;
+          case "approval_required":
+            setStatus("Review required");
+            break;
+          case "order_status":
+            setStatus(String(data.status));
+            break;
+          case "text_delta":
+            part.reply += String(data.text);
+            setStatus("");
+            break;
+          case "error":
+            part.error = String(data.code);
+            break;
+        }
+        setLive({ ...part, metrics: { tools: [...tools] } });
+      });
+    } catch (e) {
+      if (!ac.signal.aborted) setError(explain(e));
+    } finally {
+      if (!ac.signal.aborted) {
+        const channel = new BroadcastChannel("twiggy-cart");
+        channel.postMessage("updated");
+        channel.close();
+        await qc.invalidateQueries();
+        if (!id && key) router.replace("/chat/" + key);
+        setLive(undefined);
+        setPending(undefined);
+        input.current?.focus();
+      }
+      lock(false);
+    }
+  }
+  useEffect(() => {
+    const listener = () => void send("Review my cart");
+    window.addEventListener("review-cart", listener);
+    return () => window.removeEventListener("review-cart", listener);
+  });
+  const messages = live ? rows.filter((x) => x.id !== live.id) : rows;
+  return (
+    <main className="chat">
+      <header className="chatHead">
+        <span>
+          <MapPin />
+          {me?.address.city ?? "Delivery location"}
+        </span>
+        <span className="green">Simulated delivery</span>
+        <Button
+          className="tabletBag"
+          variant="outline"
+          size="sm"
+          onClick={() => show("bag")}
+        >
+          <ShoppingBag />
+          Bag · ₹{bag?.total || 0}
+        </Button>
+      </header>
+      <div className="scroll">
+        <div className="conversation">
+          {id && history.isPending ? (
+            <p role="status">Opening conversation…</p>
+          ) : history.isError ? (
+            <p role="alert">
+              Conversation unavailable. <Link href="/chat">Start fresh</Link>
+            </p>
+          ) : !messages.length && !live ? (
+            <Welcome
+              start={(s) => {
+                setDraft(s);
+                input.current?.focus();
+              }}
+            />
+          ) : (
+            messages.map((t) => (
+              <Bubble
+                key={t.id}
+                turn={t}
+                active={latest === t && !busy}
+                send={send}
+              />
+            ))
+          )}
+          {live && (
+            <>
+              <Bubble turn={live} send={send} active={false} />
+              <small role="status">{status}</small>
+            </>
+          )}
+          {thread?.pending && !live && (
+            <Review
+              p={thread.pending}
+              high={thread.stage === "AWAITING_HIGH_VALUE_APPROVAL"}
+              busy={busy}
+              send={send}
+            />
+          )}
+          {error && <p role="alert">{error}</p>}
+          <div ref={end} />
+        </div>
+      </div>
+      <div className="composer">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void send(draft.trim());
+          }}
+        >
+          <textarea
+            aria-label="Message Genie"
+            ref={input}
+            maxLength={1000}
+            placeholder="Ask Genie for a meal…"
+            value={draft}
+            rows={2}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (
+                e.key === "Enter" &&
+                !e.shiftKey &&
+                !e.nativeEvent.isComposing
+              ) {
+                e.preventDefault();
+                e.currentTarget.form?.requestSubmit();
+              }
+            }}
+          />
+          <Button
+            disabled={busy || !draft.trim() || (!!id && !thread)}
+            aria-label="Send message"
+            size="icon"
+          >
+            <ArrowUp />
+          </Button>
+        </form>
+        <small aria-live="polite">
+          {busy
+            ? "Working on your request…"
+            : "Review your bag before confirming. No real payment."}
+        </small>
+      </div>
+    </main>
+  );
+}

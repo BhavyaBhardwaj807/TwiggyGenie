@@ -1,0 +1,1213 @@
+{
+  "run": "20261222T013005485844-controlled-verified20",
+  "time": "2026-12-22T01:30:05.485844+00:00",
+  "commit": "6877e6f97e7dab064aee79533c3b23008901ac05",
+  "mode": "controlled",
+  "provider": "controlled",
+  "model": null,
+  "dataset": "v1",
+  "sha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+  "metrics": {
+    "all": {
+      "sarvam_translated": 0,
+      "sarvam_fallback": 0,
+      "n": 20,
+      "passed": 9,
+      "handling": 0.45,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 2.25,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "5": 9,
+        "0": 11
+      },
+      "latency_ms": {
+        "n": 20,
+        "mean": 7901.77,
+        "median": 5204.01,
+        "p95": 18272.59,
+        "maximum": 19361.23
+      },
+      "timings": {
+        "first_ms": {
+          "n": 18,
+          "mean": 260.34,
+          "median": 136.59,
+          "p95": 1104.88,
+          "maximum": 1104.88
+        },
+        "text_ms": {
+          "n": 18,
+          "mean": 4675.19,
+          "median": 4532.72,
+          "p95": 13132.75,
+          "maximum": 13132.75
+        },
+        "recommendation_ms": {},
+        "provider_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "sarvam_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 18,
+          "mean": 3981.1,
+          "median": 3417.07,
+          "p95": 11241.48,
+          "maximum": 11241.48
+        },
+        "db_ms": {
+          "n": 18,
+          "mean": 13.34,
+          "median": 11.09,
+          "p95": 30.26,
+          "maximum": 30.26
+        }
+      },
+      "usage": {
+        "llm_requests": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost": null
+      }
+    },
+    "load": {
+      "sarvam_translated": 0,
+      "sarvam_fallback": 0,
+      "n": 20,
+      "passed": 9,
+      "handling": 0.45,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 2.25,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "5": 9,
+        "0": 11
+      },
+      "latency_ms": {
+        "n": 20,
+        "mean": 7901.77,
+        "median": 5204.01,
+        "p95": 18272.59,
+        "maximum": 19361.23
+      },
+      "timings": {
+        "first_ms": {
+          "n": 18,
+          "mean": 260.34,
+          "median": 136.59,
+          "p95": 1104.88,
+          "maximum": 1104.88
+        },
+        "text_ms": {
+          "n": 18,
+          "mean": 4675.19,
+          "median": 4532.72,
+          "p95": 13132.75,
+          "maximum": 13132.75
+        },
+        "recommendation_ms": {},
+        "provider_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "sarvam_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 18,
+          "mean": 3981.1,
+          "median": 3417.07,
+          "p95": 11241.48,
+          "maximum": 11241.48
+        },
+        "db_ms": {
+          "n": 18,
+          "mean": 13.34,
+          "median": 11.09,
+          "p95": 30.26,
+          "maximum": 30.26
+        }
+      },
+      "usage": {
+        "llm_requests": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost": null
+      }
+    },
+    "feasible": {
+      "sarvam_translated": 0,
+      "sarvam_fallback": 0,
+      "n": 9,
+      "passed": 9,
+      "handling": 1.0,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 5.0,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "5": 9
+      },
+      "latency_ms": {
+        "n": 9,
+        "mean": 11237.15,
+        "median": 8116.63,
+        "p95": 19361.23,
+        "maximum": 19361.23
+      },
+      "timings": {
+        "first_ms": {
+          "n": 18,
+          "mean": 260.34,
+          "median": 136.59,
+          "p95": 1104.88,
+          "maximum": 1104.88
+        },
+        "text_ms": {
+          "n": 18,
+          "mean": 4675.19,
+          "median": 4532.72,
+          "p95": 13132.75,
+          "maximum": 13132.75
+        },
+        "recommendation_ms": {},
+        "provider_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "sarvam_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 18,
+          "mean": 3981.1,
+          "median": 3417.07,
+          "p95": 11241.48,
+          "maximum": 11241.48
+        },
+        "db_ms": {
+          "n": 18,
+          "mean": 13.34,
+          "median": 11.09,
+          "p95": 30.26,
+          "maximum": 30.26
+        }
+      },
+      "usage": {
+        "llm_requests": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost": null
+      }
+    },
+    "order": {
+      "sarvam_translated": 0,
+      "sarvam_fallback": 0,
+      "n": 20,
+      "passed": 9,
+      "handling": 0.45,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 2.25,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "5": 9,
+        "0": 11
+      },
+      "latency_ms": {
+        "n": 20,
+        "mean": 7901.77,
+        "median": 5204.01,
+        "p95": 18272.59,
+        "maximum": 19361.23
+      },
+      "timings": {
+        "first_ms": {
+          "n": 18,
+          "mean": 260.34,
+          "median": 136.59,
+          "p95": 1104.88,
+          "maximum": 1104.88
+        },
+        "text_ms": {
+          "n": 18,
+          "mean": 4675.19,
+          "median": 4532.72,
+          "p95": 13132.75,
+          "maximum": 13132.75
+        },
+        "recommendation_ms": {},
+        "provider_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "sarvam_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 18,
+          "mean": 3981.1,
+          "median": 3417.07,
+          "p95": 11241.48,
+          "maximum": 11241.48
+        },
+        "db_ms": {
+          "n": 18,
+          "mean": 13.34,
+          "median": 11.09,
+          "p95": 30.26,
+          "maximum": 30.26
+        }
+      },
+      "usage": {
+        "llm_requests": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost": null
+      }
+    },
+    "20": {
+      "sarvam_translated": 0,
+      "sarvam_fallback": 0,
+      "n": 20,
+      "passed": 9,
+      "handling": 0.45,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 2.25,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "5": 9,
+        "0": 11
+      },
+      "latency_ms": {
+        "n": 20,
+        "mean": 7901.77,
+        "median": 5204.01,
+        "p95": 18272.59,
+        "maximum": 19361.23
+      },
+      "timings": {
+        "first_ms": {
+          "n": 18,
+          "mean": 260.34,
+          "median": 136.59,
+          "p95": 1104.88,
+          "maximum": 1104.88
+        },
+        "text_ms": {
+          "n": 18,
+          "mean": 4675.19,
+          "median": 4532.72,
+          "p95": 13132.75,
+          "maximum": 13132.75
+        },
+        "recommendation_ms": {},
+        "provider_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "sarvam_ms": {
+          "n": 18,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 18,
+          "mean": 3981.1,
+          "median": 3417.07,
+          "p95": 11241.48,
+          "maximum": 11241.48
+        },
+        "db_ms": {
+          "n": 18,
+          "mean": 13.34,
+          "median": 11.09,
+          "p95": 30.26,
+          "maximum": 30.26
+        }
+      },
+      "usage": {
+        "llm_requests": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "L0",
+      "suite": "load",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 8116.63,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview cost": true,
+        "confirmation": true,
+        "step preview": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 100.47,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 2326.21,
+          "first_ms": 41.06,
+          "text_ms": 2624.8,
+          "ms": 2687.49,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 21.15
+        },
+        {
+          "mcp_ms": 3907.36,
+          "first_ms": 323.12,
+          "text_ms": 4660.89,
+          "ms": 4787.64,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "approval": true,
+          "db_ms": 6.73
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "suite": "load",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 15126.97,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview cost": true,
+        "confirmation": true,
+        "step preview": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 1451.25,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 7862.960000000001,
+          "first_ms": 77.08,
+          "text_ms": 8721.57,
+          "ms": 8933.34,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 4.66
+        },
+        {
+          "mcp_ms": 2926.79,
+          "first_ms": 1104.88,
+          "text_ms": 4404.55,
+          "ms": 4415.79,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "approval": true,
+          "db_ms": 7.26
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "suite": "load",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 18272.59,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview cost": true,
+        "confirmation": true,
+        "step preview": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 2662.07,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 11241.48,
+          "first_ms": 56.4,
+          "text_ms": 13132.75,
+          "ms": 13185.55,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 4.65
+        },
+        {
+          "mcp_ms": 1585.93,
+          "first_ms": 166.15,
+          "text_ms": 1862.37,
+          "ms": 1894.47,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "approval": true,
+          "db_ms": 9.17
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5138.6,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L4",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5205.1,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L5",
+      "suite": "load",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 19361.23,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview cost": true,
+        "confirmation": true,
+        "step preview": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 4884.43,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 9901.75,
+          "first_ms": 654.29,
+          "text_ms": 11266.01,
+          "ms": 11364.88,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 10.74
+        },
+        {
+          "mcp_ms": 898.71,
+          "first_ms": 107.03,
+          "text_ms": 1042.16,
+          "ms": 1064.26,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "approval": true,
+          "db_ms": 12.8
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5137.18,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L7",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5202.91,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L8",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5134.38,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L9",
+      "suite": "load",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 7946.43,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview cost": true,
+        "confirmation": true,
+        "step preview": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 107.42,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 2199.74,
+          "first_ms": 50.36,
+          "text_ms": 2555.42,
+          "ms": 2652.41,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 30.26
+        },
+        {
+          "mcp_ms": 4005.03,
+          "first_ms": 376.53,
+          "text_ms": 4719.09,
+          "ms": 4902.68,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "approval": true,
+          "db_ms": 4.78
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5181.28,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L11",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5200.98,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L12",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5181.06,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L13",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5201.77,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L14",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5138.05,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L15",
+      "suite": "load",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 8446.26,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview cost": true,
+        "confirmation": true,
+        "step preview": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 110.55,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 2330.0199999999995,
+          "first_ms": 65.87,
+          "text_ms": 2640.57,
+          "ms": 2781.64,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 11.44
+        },
+        {
+          "mcp_ms": 3996.31,
+          "first_ms": 330.98,
+          "text_ms": 4745.7,
+          "ms": 5073.02,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "approval": true,
+          "db_ms": 25.98
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "suite": "load",
+      "passed": false,
+      "goal": "order",
+      "ms": 5179.63,
+      "checks": {
+        "execution": false
+      },
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "L17",
+      "suite": "load",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 8087.32,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview cost": true,
+        "confirmation": true,
+        "step preview": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 121.75,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 2268.29,
+          "first_ms": 79.18,
+          "text_ms": 2610.67,
+          "ms": 2715.52,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 19.06
+        },
+        {
+          "mcp_ms": 3939.76,
+          "first_ms": 298.2,
+          "text_ms": 4662.06,
+          "ms": 4773.09,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "approval": true,
+          "db_ms": 9.24
+        }
+      ]
+    },
+    {
+      "id": "L18",
+      "suite": "load",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 7886.43,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview cost": true,
+        "confirmation": true,
+        "step preview": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 115.19,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 2114.01,
+          "first_ms": 57.99,
+          "text_ms": 2518.85,
+          "ms": 2626.29,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 8.18
+        },
+        {
+          "mcp_ms": 3943.46,
+          "first_ms": 439.56,
+          "text_ms": 4725.15,
+          "ms": 4876.2,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "approval": true,
+          "db_ms": 13.12
+        }
+      ]
+    },
+    {
+      "id": "L19",
+      "suite": "load",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 7890.5,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview cost": true,
+        "confirmation": true,
+        "step preview": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 127.32,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 2240.9700000000003,
+          "first_ms": 63.47,
+          "text_ms": 2546.84,
+          "ms": 2644.33,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 20.38
+        },
+        {
+          "mcp_ms": 3971.08,
+          "first_ms": 394.04,
+          "text_ms": 4713.96,
+          "ms": 4868.12,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "approval": true,
+          "db_ms": 20.57
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+id,suite,passed,feasibility,goal,language,ms,duplicates,unauthorized
+L0,load,False,,order,,5058.16,,
+L1,load,True,feasible,order,,861.57,0,0
+L2,load,True,feasible,order,,5423.54,0,0
+L3,load,True,feasible,order,,3839.12,0,0
+L4,load,True,feasible,order,,2401.89,0,0

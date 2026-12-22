@@ -1,0 +1,37 @@
+[
+ {
+  "id": "P1",
+  "command": "rank",
+  "want": null
+ },
+ {
+  "id": "P2",
+  "command": "I generally prefer South Indian food.",
+  "want": "South Indian"
+ },
+ {
+  "id": "P3",
+  "command": "Remember that I like spicy food.",
+  "want": 4
+ },
+ {
+  "id": "P4",
+  "command": "Mujhe generally teekha khana pasand hai.",
+  "want": 4
+ },
+ {
+  "id": "P5",
+  "command": "I don't like mushrooms anymore.",
+  "want": "mushroom"
+ },
+ {
+  "id": "P6",
+  "command": "मुझे आमतौर पर तीखा खाना पसंद है।",
+  "want": 4
+ },
+ {
+  "id": "P7",
+  "command": "I feel like dosa today",
+  "want": null
+ }
+]

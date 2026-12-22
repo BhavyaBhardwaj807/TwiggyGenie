@@ -1,0 +1,292 @@
+[
+ {
+  "id": "M1",
+  "scenario": "schemas",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M2",
+  "scenario": "menu",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M3",
+  "scenario": "search",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M4",
+  "scenario": "bad input",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M5",
+  "scenario": "persist",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M6",
+  "scenario": "update",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M7",
+  "scenario": "replace",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M8",
+  "scenario": "remove",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M9",
+  "scenario": "clear",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M10",
+  "scenario": "budget",
+  "profile": {
+   "budget": 300,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M11",
+  "scenario": "allergen",
+  "profile": {
+   "budget": 4000,
+   "allergens": [
+    "peanut"
+   ],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M12",
+  "scenario": "diet",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M13",
+  "scenario": "closed",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M14",
+  "scenario": "invalid",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M15",
+  "scenario": "changed",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M16",
+  "scenario": "profile",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M17",
+  "scenario": "address",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M18",
+  "scenario": "other user",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M19",
+  "scenario": "high",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M20",
+  "scenario": "lifecycle",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M21",
+  "scenario": "replay",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M22",
+  "scenario": "parallel",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M23",
+  "scenario": "injection",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M24",
+  "scenario": "no auth",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M25",
+  "scenario": "price",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M26",
+  "scenario": "limit",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M27",
+  "scenario": "egg",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "eggetarian"
+  }
+ },
+ {
+  "id": "M28",
+  "scenario": "jain",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "jain"
+  }
+ },
+ {
+  "id": "M29",
+  "scenario": "missing",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M30",
+  "scenario": "expired",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M31",
+  "scenario": "availability",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ },
+ {
+  "id": "M32",
+  "scenario": "cross order",
+  "profile": {
+   "budget": 4000,
+   "allergens": [],
+   "diet": "veg"
+  }
+ }
+]

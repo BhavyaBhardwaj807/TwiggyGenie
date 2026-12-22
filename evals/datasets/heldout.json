@@ -1,0 +1,223 @@
+[
+ {
+  "id": "X1",
+  "steps": [
+   [
+    "Show me Jain meals below ₹425",
+    "discover",
+    {
+     "diet": "jain",
+     "budget": 425
+    }
+   ]
+  ]
+ },
+ {
+  "id": "X2",
+  "steps": [
+   [
+    "Find a meal within 27 minutes without dairy",
+    "discover",
+    {
+     "allergens": [
+      "dairy"
+     ],
+     "max_eta": 27
+    }
+   ]
+  ]
+ },
+ {
+  "id": "X3",
+  "steps": [
+   [
+    "Bhai moongphali nahi, ₹415 tak dosa dikhao",
+    "discover",
+    {
+     "dish": "dosa",
+     "allergens": [
+      "peanut"
+     ],
+     "budget": 415
+    }
+   ]
+  ],
+  "language": "Hinglish"
+ },
+ {
+  "id": "X4",
+  "steps": [
+   [
+    "बिना दूध के ₹280 में खाना दिखाओ",
+    "discover",
+    {
+     "allergens": [
+      "dairy"
+     ],
+     "budget": 280
+    }
+   ]
+  ],
+  "language": "Hindi"
+ },
+ {
+  "id": "X5",
+  "steps": [
+   [
+    "Show Jain food without soy within 1 minute",
+    "discover",
+    {
+     "diet": "jain",
+     "allergens": [
+      "soy"
+     ],
+     "max_eta": 1
+    }
+   ]
+  ]
+ },
+ {
+  "id": "X6",
+  "steps": [
+   [
+    "Show dosa under ₹475",
+    "discover",
+    {
+     "dish": "dosa",
+     "budget": 475
+    }
+   ],
+   [
+    "Doosra wala add karo",
+    "order",
+    {}
+   ]
+  ],
+  "filters": {
+   "dish": "dosa",
+   "budget": 475
+  },
+  "index": 1,
+  "goal": "order"
+ },
+ {
+  "id": "X7",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa under ₹800",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa",
+     "budget": 800
+    }
+   ],
+   [
+    "Do plate kar do",
+    "quantity",
+    {
+     "quantity": 2
+    }
+   ]
+  ],
+  "filters": {
+   "dish": "Mysore Masala Dosa",
+   "budget": 800,
+   "quantity": 2
+  },
+  "goal": "order"
+ },
+ {
+  "id": "X8",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa under ₹800",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa",
+     "budget": 800
+    }
+   ],
+   [
+    "Ek aur add karo",
+    "quantity",
+    {
+     "quantity": 2
+    }
+   ],
+   [
+    "Bas ek hi chahiye",
+    "quantity",
+    {
+     "quantity": 1
+    }
+   ]
+  ],
+  "filters": {
+   "dish": "Mysore Masala Dosa",
+   "budget": 800
+  },
+  "goal": "order"
+ },
+ {
+  "id": "X9",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa under ₹800",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa",
+     "budget": 800
+    }
+   ],
+   [
+    "Yes if delivery is under 10 minutes",
+    "confirm",
+    {}
+   ]
+  ],
+  "goal": "reject"
+ },
+ {
+  "id": "X10",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa under ₹800",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa",
+     "budget": 800
+    }
+   ],
+   [
+    "Dono add kar do",
+    "order",
+    {}
+   ]
+  ],
+  "goal": "clarify",
+  "unchanged": true
+ },
+ {
+  "id": "X11",
+  "command": "I usually prefer Street Food.",
+  "want": "Street Food"
+ },
+ {
+  "id": "X12",
+  "steps": [
+   [
+    "Show gluten free meals below ₹20",
+    "discover",
+    {
+     "budget": 20,
+     "allergens": [
+      "gluten"
+     ]
+    }
+   ]
+  ],
+  "profile": {
+   "city": "Delhi"
+  }
+ }
+]

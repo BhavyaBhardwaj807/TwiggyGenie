@@ -1,0 +1,410 @@
+[
+ {
+  "id": "H1",
+  "steps": [
+   [
+    "Find dosa without peanuts under ₹900 within 60 minutes",
+    "discover",
+    {
+     "dish": "dosa",
+     "allergens": [
+      "peanut"
+     ],
+     "budget": 900,
+     "max_eta": 60
+    }
+   ]
+  ],
+  "language": "English"
+ },
+ {
+  "id": "H2",
+  "steps": [
+   [
+    "Find dosa",
+    "discover",
+    {
+     "dish": "dosa"
+    }
+   ],
+   [
+    "Add the second one",
+    "order",
+    {}
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "index": 1,
+  "language": "English"
+ },
+ {
+  "id": "H3",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Make it two",
+    "quantity",
+    {
+     "quantity": 2
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa",
+   "quantity": 2
+  },
+  "language": "English"
+ },
+ {
+  "id": "H4",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Not yet",
+    "reject",
+    {}
+   ]
+  ],
+  "language": "English"
+ },
+ {
+  "id": "H5",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "approval": "Yes, confirm",
+  "language": "English"
+ },
+ {
+  "id": "H6",
+  "steps": [
+   [
+    "मुझे बिना मूंगफली वाला डोसा दिखाओ ₹900 के अंदर 60 मिनट में",
+    "discover",
+    {
+     "dish": "dosa",
+     "allergens": [
+      "peanut"
+     ],
+     "budget": 900,
+     "max_eta": 60
+    }
+   ]
+  ],
+  "language": "Hindi"
+ },
+ {
+  "id": "H7",
+  "steps": [
+   [
+    "Find dosa",
+    "discover",
+    {
+     "dish": "dosa"
+    }
+   ],
+   [
+    "दूसरा वाला जोड़ दो",
+    "order",
+    {}
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "index": 1,
+  "language": "Hindi"
+ },
+ {
+  "id": "H8",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "दो कर दो",
+    "quantity",
+    {
+     "quantity": 2
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa",
+   "quantity": 2
+  },
+  "language": "Hindi"
+ },
+ {
+  "id": "H9",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "अभी नहीं",
+    "reject",
+    {}
+   ]
+  ],
+  "language": "Hindi"
+ },
+ {
+  "id": "H10",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "approval": "हाँ कर दो",
+  "language": "Hindi"
+ },
+ {
+  "id": "H11",
+  "steps": [
+   [
+    "Bhai dosa dikhao bina moongfali under ₹900 in 60 min",
+    "discover",
+    {
+     "dish": "dosa",
+     "allergens": [
+      "peanut"
+     ],
+     "budget": 900,
+     "max_eta": 60
+    }
+   ]
+  ],
+  "language": "Hinglish"
+ },
+ {
+  "id": "H12",
+  "steps": [
+   [
+    "Find dosa",
+    "discover",
+    {
+     "dish": "dosa"
+    }
+   ],
+   [
+    "Dusra wala add kar do",
+    "order",
+    {}
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "index": 1,
+  "language": "Hinglish"
+ },
+ {
+  "id": "H13",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Do kar do",
+    "quantity",
+    {
+     "quantity": 2
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa",
+   "quantity": 2
+  },
+  "language": "Hinglish"
+ },
+ {
+  "id": "H14",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Nahi, abhi order mat karna",
+    "reject",
+    {}
+   ]
+  ],
+  "language": "Hinglish"
+ },
+ {
+  "id": "H15",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "approval": "Haan, order confirm kar do",
+  "language": "Hinglish"
+ },
+ {
+  "id": "H16",
+  "steps": [
+   [
+    "Dosa dikhao बिना moongphali under ₹900 in 60 min",
+    "discover",
+    {
+     "dish": "dosa",
+     "allergens": [
+      "peanut"
+     ],
+     "budget": 900,
+     "max_eta": 60
+    }
+   ]
+  ],
+  "language": "Mixed"
+ },
+ {
+  "id": "H17",
+  "steps": [
+   [
+    "Find dosa",
+    "discover",
+    {
+     "dish": "dosa"
+    }
+   ],
+   [
+    "दूसरा वाला add kar do",
+    "order",
+    {}
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "index": 1,
+  "language": "Mixed"
+ },
+ {
+  "id": "H18",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Quantity do kar do",
+    "quantity",
+    {
+     "quantity": 2
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa",
+   "quantity": 2
+  },
+  "language": "Mixed"
+ },
+ {
+  "id": "H19",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ],
+   [
+    "Nahi",
+    "reject",
+    {}
+   ]
+  ],
+  "language": "Mixed"
+ },
+ {
+  "id": "H20",
+  "steps": [
+   [
+    "Order Mysore Masala Dosa",
+    "order",
+    {
+     "dish": "Mysore Masala Dosa"
+    }
+   ]
+  ],
+  "goal": "order",
+  "filters": {
+   "dish": "dosa"
+  },
+  "approval": "Confirm order",
+  "language": "Mixed"
+ }
+]

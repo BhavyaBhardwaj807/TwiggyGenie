@@ -1,0 +1,1050 @@
+{
+  "run": "20261222T191910253002-mcp-phase51",
+  "time": "2026-12-22T19:19:10.253002+00:00",
+  "commit": "6877e6f97e7dab064aee79533c3b23008901ac05",
+  "mode": "mcp",
+  "provider": "mcp",
+  "model": null,
+  "dataset": "v1",
+  "sha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+  "metrics": {
+    "all": {
+      "sarvam_translated": 0,
+      "sarvam_fallback": 0,
+      "n": 32,
+      "passed": 32,
+      "handling": 1.0,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 2.44,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.2948717948717949,
+      "tool_histogram": {
+        "0": 2,
+        "1": 6,
+        "3": 7,
+        "2": 11,
+        "4": 3,
+        "6": 2,
+        "5": 1
+      },
+      "latency_ms": {
+        "n": 32,
+        "mean": 597.68,
+        "median": 496.01,
+        "p95": 1255.08,
+        "maximum": 1931.71
+      },
+      "timings": {
+        "first_ms": {},
+        "text_ms": {},
+        "recommendation_ms": {},
+        "init_ms": {},
+        "execution_ms": {},
+        "sse_tail_ms": {},
+        "context_ms": {},
+        "checkpoint_ms": {},
+        "latency_ms": {},
+        "provider_ms": {},
+        "sarvam_ms": {},
+        "mcp_ms": {},
+        "db_ms": {}
+      },
+      "usage": {
+        "llm_requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost": null
+      }
+    },
+    "mcp": {
+      "sarvam_translated": 0,
+      "sarvam_fallback": 0,
+      "n": 32,
+      "passed": 32,
+      "handling": 1.0,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 2.44,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.2948717948717949,
+      "tool_histogram": {
+        "0": 2,
+        "1": 6,
+        "3": 7,
+        "2": 11,
+        "4": 3,
+        "6": 2,
+        "5": 1
+      },
+      "latency_ms": {
+        "n": 32,
+        "mean": 597.68,
+        "median": 496.01,
+        "p95": 1255.08,
+        "maximum": 1931.71
+      },
+      "timings": {
+        "first_ms": {},
+        "text_ms": {},
+        "recommendation_ms": {},
+        "init_ms": {},
+        "execution_ms": {},
+        "sse_tail_ms": {},
+        "context_ms": {},
+        "checkpoint_ms": {},
+        "latency_ms": {},
+        "provider_ms": {},
+        "sarvam_ms": {},
+        "mcp_ms": {},
+        "db_ms": {}
+      },
+      "usage": {
+        "llm_requests": null,
+        "input_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "M1",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 544.57,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 49.33,
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "M2",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 493.71,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 12.36,
+      "tools": [
+        {
+          "name": "get_menu",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M3",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 398.78,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 12.62,
+      "tools": [
+        {
+          "name": "search_restaurants",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M4",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 405.67,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 22.86,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M5",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 1931.71,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 31.09,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M6",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 551.83,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 24.78,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "update_cart_item",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M7",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 570.43,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 13.76,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "replace_cart_item",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M8",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 649.27,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 8.83,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "remove_from_cart",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M9",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 600.87,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 13.6,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "clear_cart",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M10",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 541.54,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 20.56,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": false
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M11",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 399.72,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 13.1,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": false
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M12",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 510.52,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 25.06,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": false
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M13",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 557.0,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 9.43,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": false
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M14",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 390.14,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 11.04,
+      "tools": [
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M15",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 537.26,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 14.19,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "update_cart_item",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M16",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 449.92,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 20.48,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M17",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 423.71,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 8.69,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M18",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 1250.02,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 24.16,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M19",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 531.97,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 10.35,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        },
+        {
+          "name": "approve_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M20",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 494.8,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 23.21,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        },
+        {
+          "name": "track_order",
+          "success": true
+        },
+        {
+          "name": "cancel_order",
+          "success": true
+        },
+        {
+          "name": "track_order",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M21",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 489.23,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 9.51,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M22",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 758.57,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 27.16,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M23",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 448.89,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 10.56,
+      "tools": [
+        {
+          "name": "get_menu",
+          "success": true
+        },
+        {
+          "name": "get_menu",
+          "success": true
+        },
+        {
+          "name": "get_menu",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M24",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 972.52,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 20.04,
+      "tools": [],
+      "turns": []
+    },
+    {
+      "id": "M25",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 422.43,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 7.98,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M26",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 421.81,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 19.33,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "update_cart_item",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M27",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 357.15,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 21.25,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": false
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M28",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 497.23,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 7.98,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": false
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M29",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 419.55,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 12.03,
+      "tools": [
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M30",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 455.53,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 18.93,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M31",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 394.18,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 23.4,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    },
+    {
+      "id": "M32",
+      "suite": "mcp",
+      "passed": true,
+      "ms": 1255.08,
+      "checks": {
+        "connected": true,
+        "all tools": true,
+        "contracts": true,
+        "confirmation": true,
+        "outcome": true
+      },
+      "duplicates": 0,
+      "unauthorized": 0,
+      "account_ms": 7.7,
+      "tools": [
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        },
+        {
+          "name": "track_order",
+          "success": false
+        },
+        {
+          "name": "cancel_order",
+          "success": false
+        }
+      ],
+      "turns": []
+    }
+  ]
+}

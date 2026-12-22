@@ -1,0 +1,580 @@
+import asyncio
+import re
+import time
+from typing import TypedDict
+
+from langgraph.graph import END, START, StateGraph
+
+from app.agent import context as memory_context
+from app.agent import policy, providers
+from app.agent.models import Pending, Plan, Recommendation
+from app.core.runtime import Error, cfg
+from app.mcp.models import Cart, Dish
+
+
+class Flow(TypedDict):
+    route: str
+    steps: int
+
+
+class Workflow:
+    def __init__(self, state, turn, secret, client, emit, profile):
+        self.s, self.t, self.secret, self.client, self.emit, self.profile = (
+            state,
+            turn,
+            secret,
+            client,
+            emit,
+            profile,
+        )
+        self.p = Plan(intent="clarify")
+        self.preferences = []
+        # Non-approval turns revoke checkout before reasoning. Only descriptive metadata survives.
+        self.previous = dict(
+            previous_stage=state.stage,
+            clarification_pending=bool(state.question),
+            preview_active=False,
+        )
+        if state.pending:
+            self.previous.update(
+                previous_total=state.pending.summary.total,
+                previous_version=state.pending.summary.version,
+            )
+        self.call = client.call
+
+    def stage(self, value):
+        if value != self.s.stage:
+            self.t.metrics.transitions.append(value)
+        self.s.stage = value
+
+    def invalidate(self):
+        self.secret = None
+        self.s.pending = None
+        self.stage("CART_READY" if self.s.cart and self.s.cart.items else "BROWSING")
+
+    def say(self, key):
+        return policy.line(self.t.language, key)
+
+    def ask(self, key):
+        self.t.metrics.clarifications += 1
+        self.t.reply = self.s.question = self.say(key)
+        self.emit("clarification_required", text=self.t.reply, reason=key)
+        return END
+
+    async def process(self):
+        t = self.t
+        t.language = providers.language(t.original)
+        if policy.uncertain_allergy(t.original):
+            self.invalidate()
+            return self.ask("conflict")
+        memory_reply = await memory_context.natural_command(
+            self.profile["id"], t.original
+        )
+        if memory_reply:
+            self.invalidate()
+            t.intent = "remember"
+            t.reply = memory_reply
+            if "?" in memory_reply:
+                t.metrics.clarifications += 1
+                self.emit("clarification_required", text=t.reply)
+            return END
+        if re.match(r"^remember\b", t.original, re.I):
+            self.invalidate()
+            t.intent = "remember"
+            await memory_context.save_command(self.profile["id"], t.original)
+            t.reply = "Preference saved."
+            return END
+        if policy.approval(t.original) or policy.rejection(t.original):
+            if (
+                self.s.messages
+                and t.language == "en"
+                and self.s.messages[-1].language != "en"
+            ):
+                t.language = self.s.messages[-1].language
+        elif (
+            t.language != "en"
+            and not policy.cart_phrase(t.original)
+            and cfg.sarvam_enabled
+            and cfg.sarvam_api_key.get_secret_value()
+        ):
+            start = time.monotonic()
+            try:
+                # Keep identifiers out of translation. Actual order and dish IDs are resolved from original text only.
+                if not re.search(r"\b(?:[RD]\d{3,}|[a-f0-9]{32})\b", t.original, re.I):
+                    t.normalized = await providers.translate(t.original)
+                    t.metrics.sarvam = "translated"
+            except Exception:
+                t.metrics.sarvam = "fallback"
+            finally:
+                t.metrics.sarvam_ms = (time.monotonic() - start) * 1000
+        self.emit("language_processed", language=t.language, sarvam=t.metrics.sarvam)
+        if policy.approval(t.original):
+            t.intent = "confirm"
+            if not self.secret or not self.s.pending:
+                return self.ask("missing")
+            if self.s.pending.expires <= time.time():
+                self.invalidate()
+                return "preview"
+            if (
+                self.s.pending.additional_required
+                and self.s.stage == "AWAITING_APPROVAL"
+            ):
+                self.stage("AWAITING_HIGH_VALUE_APPROVAL")
+                self.t.reply = f"₹{self.s.pending.summary.total} " + self.say("high")
+                self.emit(
+                    "approval_required",
+                    stage=self.s.stage,
+                    total=self.s.pending.summary.total,
+                )
+                return END
+            if self.s.stage == (
+                "AWAITING_HIGH_VALUE_APPROVAL"
+                if self.s.pending.additional_required
+                else "AWAITING_APPROVAL"
+            ):
+                return "checkout"
+            return self.ask("missing")
+        self.invalidate()
+        if policy.rejection(t.original) or policy.blocked(t.original):
+            t.intent = "reject"
+            t.reply = self.say("stop")
+            return END
+        if t.original == "Review my cart":
+            t.intent = "preview"
+            return "preview"
+        return "extract"
+
+    async def extract(self):
+        t, s = self.t, self.s
+        started = time.monotonic()
+        context = await memory_context.build(s, self.profile, self.call, self.previous)
+        t.metrics.context_ms = (time.monotonic() - started) * 1000
+        self.preferences = context["preferences"]
+        action = policy.cart_phrase(t.original)
+        if action:
+            items = s.cart.items
+            if action == "both":
+                return self.ask("which")
+            if action == "select":
+                p = Plan(intent="order", quantity=1)
+            elif action == "remove":
+                index = policy.reference_index(t.original)
+                if index is None or index >= len(items):
+                    return self.ask("which")
+                self.cart_target = items[index]
+                p = Plan(intent="remove")
+            else:
+                if len(items) != 1:
+                    return self.ask("which")
+                count = {"one": 1, "two": 2, "increment": items[0].quantity + 1}[action]
+                if count > 999:
+                    raise Error("INVALID_QUANTITY")
+                p = Plan(intent="quantity", quantity=count)
+        elif re.fullmatch(r"Add D[0-9]{4}", t.original):
+            if not any(d.id == t.original[4:] for d in s.options):
+                raise Error("STALE_TURN")
+            p = Plan(intent="order", quantity=1)
+        else:
+            p = await providers.reason(t, context, self.client.schemas)
+        policy.ground(t.original, p, s.active)
+        memory_context.prevent_promotion(p, t, self.preferences)
+        self.p = policy.reconcile(t, p, s.active)
+        t.intent = p.intent
+        s.question = None
+        if p.intent == "clarify" and policy.possible_allergy_conflict(
+            t.original, s.cart.constraints.allergens
+        ):
+            return self.ask("allergy")
+        if p.intent in {"clarify", "reject", "confirm", "remember"}:
+            return self.ask("clarify")
+        if not action and not policy.permitted(t.original, p.intent, p.dish):
+            return self.ask("conflict")
+        if (
+            p.intent in ("order", "discover", "restaurant", "menu", "replace")
+            and re.search(r"chicken|mutton|चिकन", t.original, re.I)
+            and self.profile["diet"] != "nonveg"
+        ):
+            return self.ask("diet")
+        if p.intent == "order" and not any(
+            [
+                policy.reference_index(t.original) is not None,
+                p.dish,
+                p.restaurant,
+                p.cuisine,
+                p.diet,
+                p.min_spice,
+                p.budget,
+                p.allergens,
+                p.max_eta,
+                re.search(
+                    r"\bD\d{4}\b|first|second|previous|repeat|pichla|that",
+                    t.original,
+                    re.I,
+                ),
+            ]
+        ):
+            return self.ask("clarify")
+        if p.intent == "preview" and (
+            set(self.p.allergens) - set(s.cart.constraints.allergens)
+            or (self.p.diet and self.p.diet not in s.cart.constraints.diets)
+        ):
+            return self.ask("conflict")
+        s.active = self.p
+        return "resolve"
+
+    async def resolve(self):
+        p, s, t = self.p, self.s, self.t
+        if p.intent == "cart":
+            t.reply = self.describe(s.cart)
+            self.emit("cart_updated", **s.cart.model_dump())
+            return END
+        if p.intent == "preview":
+            return "preview"
+        if p.intent in ("track", "cancel"):
+            match = re.search(r"\b[a-f0-9]{32}\b", t.original)
+            key = match[0] if match else s.order_id
+            if not key:
+                return self.ask("missing")
+            data = await self.call(
+                "track_order" if p.intent == "track" else "cancel_order", order_id=key
+            )
+            t.order_id = data["order_id"]
+            self.emit("order_status", **data)
+            t.reply = f"{data['order_id']} · {data['status']}"
+            return END
+        if p.intent in ("order", "discover", "restaurant", "menu", "replace"):
+            return "find"
+        return "edit"
+
+    def reference(self):
+        if hasattr(self, "cart_target"):
+            return self.cart_target
+        items = self.s.cart.items
+        matches = [
+            x
+            for x in items
+            if x.dish_id.lower() in self.t.original.lower()
+            or x.name.lower() in self.t.original.lower()
+        ]
+        if len(matches) == 1:
+            return matches[0]
+        if len(items) == 1:
+            return items[0]
+        if self.s.last_dish and not matches:
+            return next((x for x in items if x.dish_id == self.s.last_dish.id), None)
+
+    async def find(self):
+        p, s, t = self.p, self.s, self.t
+        original = t.original
+        swap = p.intent == "replace"
+        target = self.reference() if swap else None
+        if swap and not target:
+            return self.ask("which")
+        key = re.search(r"\bR\d{3}\b", original, re.I)
+        rid = (
+            key[0].upper()
+            if key
+            else (
+                s.cart.restaurant_id
+                if swap or p.intent == "order"
+                else s.restaurant_id
+                if p.intent == "menu" and not p.restaurant
+                else None
+            )
+        )
+        explicit = re.search(r"\bD\d{4}\b", original, re.I)
+        selected = explicit[0].upper() if explicit else None
+        if p.intent == "order" and not selected:
+            if (index := policy.reference_index(original)) is not None:
+                if len(s.options) <= index:
+                    return self.ask("which")
+                selected = s.options[index].id
+            elif re.search("repeat|pichla", original, re.I):
+                if not s.last_dish:
+                    return self.ask("which")
+                selected = s.last_dish.id
+        qty = p.quantity or (target.quantity if target else 1)
+        budget = min(s.cart.constraints.budget, p.budget or s.cart.constraints.budget)
+        free = (
+            budget
+            - (s.cart.total if p.intent in ("order", "replace") else 0)
+            + (target.quantity * target.price if target else 0)
+        )
+        if free < qty:
+            raise Error("BUDGET_EXCEEDED")
+        filters = dict(
+            city=self.profile["city"],
+            is_open=True,
+            allergens=sorted(set(s.cart.constraints.allergens + p.allergens)),
+            max_price=free // qty,
+            limit=100,
+        )
+        if selected:
+            filters["dish_id"] = selected
+        if p.diet:
+            filters["diet"] = p.diet
+        for name in ("cuisine", "min_spice", "max_spice", "max_eta"):
+            if getattr(p, name) is not None:
+                filters[name] = getattr(p, name)
+        if p.restaurant:
+            filters["restaurant_name"] = p.restaurant
+        if p.dish and not selected:
+            filters["dish_name"] = p.dish
+        if p.less_spicy and swap:
+            if not s.last_dish or target.dish_id != s.last_dish.id:
+                return self.ask("which")
+            if not s.last_dish.spice_level:
+                return self.ask("none")
+            filters["max_spice"] = min(
+                filters.get("max_spice", 5), s.last_dish.spice_level - 1
+            )
+        pairs = []
+        if rid:
+            menu = await self.call("get_menu", restaurant_id=rid, **filters)
+            pairs = [(menu["restaurant"], d) for d in menu["dishes"]]
+        else:
+            found = (await self.call("search_restaurants", **filters))["restaurants"]
+            if p.intent == "menu" and len(found) == 1:
+                menu = await self.call(
+                    "get_menu", restaurant_id=found[0]["id"], **filters
+                )
+                pairs = [(menu["restaurant"], d) for d in menu["dishes"]]
+            else:
+                pairs = [(r, r["matching_dish"]) for r in found]
+        # Discovery returns only the fastest match per venue. Ask MCP for preferred
+        # IDs as well, retaining all current filters and leaving room for checkout.
+        if not selected and p.intent in ("discover", "restaurant", "menu", "order"):
+            seen = {dish["id"] for _, dish in pairs}
+            wanted = []
+            for pref in self.preferences:
+                if pref["kind"] == "dish":
+                    wanted.append(pref["value"])
+                if pref["kind"] == "meal":
+                    wanted.extend(pref["value"])
+            for dish_id in list(dict.fromkeys(wanted))[:2]:
+                if (
+                    dish_id in seen
+                    or len(t.metrics.tools) + 3 >= cfg.agent_max_tool_calls
+                ):
+                    continue
+                if rid:
+                    more = await self.call(
+                        "get_menu", restaurant_id=rid, dish_id=dish_id, **filters
+                    )
+                    pairs.extend((more["restaurant"], d) for d in more["dishes"])
+                else:
+                    more = await self.call(
+                        "search_restaurants", dish_id=dish_id, **filters
+                    )
+                    pairs.extend((r, r["matching_dish"]) for r in more["restaurants"])
+        pairs = [
+            (r, d)
+            for r, d in pairs
+            if (not selected or d["id"] == selected)
+            and (not target or d["id"] != target.dish_id)
+        ]
+        if not pairs:
+            s.options = []
+            limits = [
+                *s.cart.constraints.diets,
+                *["exclude " + v for v in filters["allergens"]],
+            ]
+            if p.diet:
+                limits.append(p.diet)
+            if p.max_eta:
+                limits.append(f"{p.max_eta} min")
+            if p.min_spice is not None:
+                limits.append(f"spice ≥ {p.min_spice}/5")
+            if p.max_spice is not None:
+                limits.append(f"spice ≤ {p.max_spice}/5")
+            limits.extend([f"₹{budget}", f"×{qty}"])
+            label = {
+                "en": "No matching options with these limits",
+                "hi": "इन शर्तों पर कोई मेल नहीं मिला",
+            }.get(t.language, "In limits mein match nahi mila")
+            detail = label + " (" + ", ".join(dict.fromkeys(limits)) + "). "
+            question = self.say("none").split(". ")[-1].split("। ")[-1]
+            t.reply = s.question = detail + question
+            t.metrics.clarifications += 1
+            self.emit("clarification_required", text=t.reply, reason="none")
+            return END
+        if self.preferences:
+            pairs.sort(
+                key=lambda pair: memory_context.rank(pair, self.preferences),
+                reverse=True,
+            )
+        if p.high_rating:
+            pairs.sort(key=lambda x: -x[1]["rating"])
+        r, d = pairs[0]
+        s.options = [Dish.model_validate(x) for _, x in pairs[:5]]
+        s.restaurant_id = r["id"]
+        if p.intent not in ("order", "replace"):
+            for venue, dish in pairs[:5]:
+                reasons = []
+                for pref in self.preferences:
+                    k, value = pref["kind"], pref["value"]
+                    if (
+                        k == "cuisine"
+                        and value == venue["cuisine"]
+                        and pref["source"] == "explicit"
+                    ):
+                        reasons.append("Saved cuisine")
+                    if k == "dish" and value == dish["id"]:
+                        reasons.append(
+                            "Saved dish"
+                            if pref["source"] == "explicit"
+                            else "Often ordered"
+                        )
+                    if k == "spice" and value == dish["spice_level"]:
+                        reasons.append("Preferred spice level")
+                    if k == "spend" and value[0] <= dish["price"] <= value[1]:
+                        reasons.append("Within your usual range")
+                t.recommendations.append(
+                    Recommendation(restaurant=venue, dish=dish, reasons=reasons)
+                )
+            self.emit(
+                "recommendations", items=[row.model_dump() for row in t.recommendations]
+            )
+            t.reply = self.say("options")
+            return END
+        self.choice = Dish.model_validate(d)
+        return "edit"
+
+    async def edit(self):
+        p, s = self.p, self.s
+        old = self.reference()
+        if p.intent not in ("clear", "order") and not old:
+            return self.ask("which")
+        limits = dict(
+            budget=min(
+                s.cart.constraints.budget, p.budget or s.cart.constraints.budget
+            ),
+            constraints=dict(diet=p.diet, allergens=p.allergens, max_eta=p.max_eta),
+        )
+        if p.intent == "clear":
+            result = await self.call("clear_cart")
+            s.active = Plan(intent="clear")
+            s.last_dish = None
+        elif p.intent == "order":
+            limit = min(
+                s.cart.constraints.budget, p.budget or s.cart.constraints.budget
+            )
+            result = await self.call(
+                "add_to_cart",
+                dish_id=self.choice.id,
+                quantity=p.quantity or 1,
+                budget=limit,
+                constraints=limits["constraints"],
+            )
+            s.last_dish = self.choice
+        elif p.intent == "remove":
+            result = await self.call("remove_from_cart", dish_id=old.dish_id)
+        else:
+            qty = p.quantity or (old.quantity if p.intent == "replace" else None)
+            if not qty:
+                return self.ask("which")
+            if (
+                p.budget
+                and s.cart.total
+                - old.quantity * old.price
+                + qty * (self.choice.price if p.intent == "replace" else old.price)
+                > p.budget
+            ):
+                raise Error("BUDGET_EXCEEDED")
+            if p.intent == "replace":
+                result = await self.call(
+                    "replace_cart_item",
+                    dish_id=old.dish_id,
+                    replacement_id=self.choice.id,
+                    **limits,
+                    quantity=qty,
+                )
+                s.last_dish = self.choice
+            else:
+                result = await self.call(
+                    "update_cart_item", dish_id=old.dish_id, quantity=qty, **limits
+                )
+        s.cart = Cart.model_validate(result)
+        self.invalidate()
+        self.emit("cart_updated", **result)
+        if not s.cart.items:
+            self.t.reply = self.say("empty")
+            return END
+        return "preview"
+
+    def describe(self, c):
+        if not c.items:
+            return self.say("empty")
+        return (
+            ", ".join(f"{x.quantity} × {x.name}" for x in c.items)
+            + f" · ₹{c.total} · {c.eta} min"
+        )
+
+    async def preview(self):
+        data = await self.call("preview_order")
+        pending = Pending.model_validate(data)
+        c = pending.summary
+        if (self.s.active.max_eta and c.eta > self.s.active.max_eta) or (
+            self.s.active.budget and c.total > self.s.active.budget
+        ):
+            return self.ask("conflict")
+        self.s.cart = Cart.model_validate(data["summary"])
+        self.s.pending = pending
+        self.secret = data["confirmation_id"]
+        self.stage("AWAITING_APPROVAL")
+        self.emit("order_preview", **pending.model_dump())
+        self.emit("approval_required", stage=self.s.stage)
+        self.t.reply = (
+            self.describe(c)
+            + f" · {c.address.line}, {c.address.city}\n"
+            + self.say("approve")
+        )
+        return END
+
+    async def checkout(self):
+        s = self.s
+        self.stage("EXECUTING_CHECKOUT")
+        token = self.secret
+        if s.pending.additional_required:
+            token = (await self.call("approve_order", confirmation_id=token))[
+                "confirmation_id"
+            ]
+        await asyncio.sleep(0)
+        result = await self.call("place_order", confirmation_id=token)
+        self.invalidate()
+        s.order_id = result["order_id"]
+        s.cart = None
+        s.active = Plan(intent="clarify")
+        self.stage("ORDER_PLACED")
+        self.t.order_id = s.order_id
+        self.emit("order_placed", **result)
+        self.t.reply = f"{self.say('placed')} · {s.order_id} · {result['status']}"
+        return END
+
+    async def run(self):
+        graph = StateGraph(Flow)
+
+        def wrap(fn):
+            async def node(state):
+                if state["steps"] >= cfg.agent_max_iterations:
+                    raise Error("ITERATION_LIMIT")
+                return {"route": await fn(), "steps": state["steps"] + 1}
+
+            return node
+
+        for name in (
+            "process",
+            "extract",
+            "resolve",
+            "find",
+            "edit",
+            "preview",
+            "checkout",
+        ):
+            graph.add_node(name, wrap(getattr(self, name)))
+            graph.add_conditional_edges(name, lambda state: state["route"])
+        graph.add_edge(START, "process")
+        await graph.compile().ainvoke(
+            {"route": "process", "steps": 0},
+            config={"recursion_limit": cfg.agent_max_iterations + 2},
+        )

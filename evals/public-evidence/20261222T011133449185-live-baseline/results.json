@@ -1,0 +1,1265 @@
+{
+  "run": "20261222T011133449185-live-baseline",
+  "time": "2026-12-22T01:11:33.449185+00:00",
+  "commit": "6877e6f97e7dab064aee79533c3b23008901ac05",
+  "mode": "live",
+  "provider": "openai_compatible",
+  "model": "google/gemini-3-flash-preview",
+  "dataset": "v1",
+  "sha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc",
+  "metrics": {
+    "all": {
+      "n": 7,
+      "passed": 2,
+      "handling": 0.2857,
+      "violations": {
+        "spice": 1
+      },
+      "violation_rate": 0.1429,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 3.43,
+      "clarification_rate": 0.1429,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "2": 4,
+        "4": 2,
+        "8": 1
+      },
+      "latency_ms": {
+        "n": 7,
+        "mean": 6889.77,
+        "median": 6246.28,
+        "p95": 16330.12,
+        "maximum": 16330.12
+      },
+      "timings": {
+        "first_ms": {
+          "n": 11,
+          "mean": 15.81,
+          "median": 16.47,
+          "p95": 21.76,
+          "maximum": 21.76
+        },
+        "text_ms": {
+          "n": 11,
+          "mean": 3864.92,
+          "median": 3047.17,
+          "p95": 9439.88,
+          "maximum": 9439.88
+        },
+        "recommendation_ms": {
+          "n": 5,
+          "mean": 3327.71,
+          "median": 2933.85,
+          "p95": 5378.33,
+          "maximum": 5378.33
+        },
+        "provider_ms": {
+          "n": 11,
+          "mean": 2663.36,
+          "median": 2093.999999924563,
+          "p95": 6359.000000054948,
+          "maximum": 6359.000000054948
+        },
+        "sarvam_ms": {
+          "n": 11,
+          "mean": 156.18,
+          "median": 0,
+          "p95": 1717.9999999934807,
+          "maximum": 1717.9999999934807
+        },
+        "mcp_ms": {
+          "n": 11,
+          "mean": 176.46,
+          "median": 158.16,
+          "p95": 328.49,
+          "maximum": 328.49
+        },
+        "db_ms": {
+          "n": 7,
+          "mean": 1.25,
+          "median": 0.95,
+          "p95": 3.47,
+          "maximum": 3.47
+        }
+      },
+      "usage": {
+        "llm_requests": 9,
+        "input_tokens": 27266,
+        "output_tokens": 278,
+        "total_tokens": 29668,
+        "cost": null
+      }
+    },
+    "original": {
+      "n": 4,
+      "passed": 0,
+      "handling": 0.0,
+      "violations": {
+        "spice": 1
+      },
+      "violation_rate": 0.25,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 2.0,
+      "clarification_rate": 0.25,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "2": 4
+      },
+      "latency_ms": {
+        "n": 4,
+        "mean": 4473.93,
+        "median": 3947.165,
+        "p95": 6372.92,
+        "maximum": 6372.92
+      },
+      "timings": {
+        "first_ms": {
+          "n": 4,
+          "mean": 18.98,
+          "median": 18.845,
+          "p95": 21.76,
+          "maximum": 21.76
+        },
+        "text_ms": {
+          "n": 4,
+          "mean": 3653.62,
+          "median": 3198.6949999999997,
+          "p95": 5384.66,
+          "maximum": 5384.66
+        },
+        "recommendation_ms": {
+          "n": 3,
+          "mean": 3748.75,
+          "median": 3040.88,
+          "p95": 5378.33,
+          "maximum": 5378.33
+        },
+        "provider_ms": {
+          "n": 4,
+          "mean": 2691.5,
+          "median": 2218.999999924563,
+          "p95": 4500.0,
+          "maximum": 4500.0
+        },
+        "sarvam_ms": {
+          "n": 4,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 4,
+          "mean": 152.99,
+          "median": 147.635,
+          "p95": 181.76999999999998,
+          "maximum": 181.76999999999998
+        },
+        "db_ms": {
+          "n": 4,
+          "mean": 1.0,
+          "median": 1.045,
+          "p95": 1.19,
+          "maximum": 1.19
+        }
+      },
+      "usage": {
+        "llm_requests": 4,
+        "input_tokens": 12037,
+        "output_tokens": 144,
+        "total_tokens": 13429,
+        "cost": null
+      }
+    },
+    "feasible": {
+      "n": 4,
+      "passed": 1,
+      "handling": 0.25,
+      "violations": {
+        "spice": 1
+      },
+      "violation_rate": 0.25,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 3.5,
+      "clarification_rate": 0.25,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "2": 3,
+        "8": 1
+      },
+      "latency_ms": {
+        "n": 4,
+        "mean": 7608.99,
+        "median": 5238.68,
+        "p95": 16330.12,
+        "maximum": 16330.12
+      },
+      "timings": {
+        "first_ms": {
+          "n": 6,
+          "mean": 16.37,
+          "median": 16.945,
+          "p95": 19.52,
+          "maximum": 19.52
+        },
+        "text_ms": {
+          "n": 6,
+          "mean": 4513.91,
+          "median": 4367.44,
+          "p95": 9439.88,
+          "maximum": 9439.88
+        },
+        "recommendation_ms": {
+          "n": 2,
+          "mean": 4102.68,
+          "median": 4102.6849999999995,
+          "p95": 5378.33,
+          "maximum": 5378.33
+        },
+        "provider_ms": {
+          "n": 6,
+          "mean": 3106.67,
+          "median": 2976.4999999897555,
+          "p95": 6359.000000054948,
+          "maximum": 6359.000000054948
+        },
+        "sarvam_ms": {
+          "n": 6,
+          "mean": 286.33,
+          "median": 0.0,
+          "p95": 1717.9999999934807,
+          "maximum": 1717.9999999934807
+        },
+        "mcp_ms": {
+          "n": 6,
+          "mean": 193.03,
+          "median": 161.1,
+          "p95": 328.49,
+          "maximum": 328.49
+        },
+        "db_ms": {
+          "n": 5,
+          "mean": 1.39,
+          "median": 1.14,
+          "p95": 3.47,
+          "maximum": 3.47
+        }
+      },
+      "usage": {
+        "llm_requests": 5,
+        "input_tokens": 15236,
+        "output_tokens": 168,
+        "total_tokens": 17008,
+        "cost": null
+      }
+    },
+    "order": {
+      "n": 4,
+      "passed": 1,
+      "handling": 0.25,
+      "violations": {
+        "spice": 1
+      },
+      "violation_rate": 0.25,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 3.5,
+      "clarification_rate": 0.25,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "2": 3,
+        "8": 1
+      },
+      "latency_ms": {
+        "n": 4,
+        "mean": 7608.99,
+        "median": 5238.68,
+        "p95": 16330.12,
+        "maximum": 16330.12
+      },
+      "timings": {
+        "first_ms": {
+          "n": 6,
+          "mean": 16.37,
+          "median": 16.945,
+          "p95": 19.52,
+          "maximum": 19.52
+        },
+        "text_ms": {
+          "n": 6,
+          "mean": 4513.91,
+          "median": 4367.44,
+          "p95": 9439.88,
+          "maximum": 9439.88
+        },
+        "recommendation_ms": {
+          "n": 2,
+          "mean": 4102.68,
+          "median": 4102.6849999999995,
+          "p95": 5378.33,
+          "maximum": 5378.33
+        },
+        "provider_ms": {
+          "n": 6,
+          "mean": 3106.67,
+          "median": 2976.4999999897555,
+          "p95": 6359.000000054948,
+          "maximum": 6359.000000054948
+        },
+        "sarvam_ms": {
+          "n": 6,
+          "mean": 286.33,
+          "median": 0.0,
+          "p95": 1717.9999999934807,
+          "maximum": 1717.9999999934807
+        },
+        "mcp_ms": {
+          "n": 6,
+          "mean": 193.03,
+          "median": 161.1,
+          "p95": 328.49,
+          "maximum": 328.49
+        },
+        "db_ms": {
+          "n": 5,
+          "mean": 1.39,
+          "median": 1.14,
+          "p95": 3.47,
+          "maximum": 3.47
+        }
+      },
+      "usage": {
+        "llm_requests": 5,
+        "input_tokens": 15236,
+        "output_tokens": 168,
+        "total_tokens": 17008,
+        "cost": null
+      }
+    },
+    "clarify": {
+      "n": 1,
+      "passed": 0,
+      "handling": 0.0,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 2.0,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "2": 1
+      },
+      "latency_ms": {
+        "n": 1,
+        "mean": 3789.89,
+        "median": 3789.89,
+        "p95": 3789.89,
+        "maximum": 3789.89
+      },
+      "timings": {
+        "first_ms": {
+          "n": 1,
+          "mean": 21.76,
+          "median": 21.76,
+          "p95": 21.76,
+          "maximum": 21.76
+        },
+        "text_ms": {
+          "n": 1,
+          "mean": 3047.17,
+          "median": 3047.17,
+          "p95": 3047.17,
+          "maximum": 3047.17
+        },
+        "recommendation_ms": {
+          "n": 1,
+          "mean": 3040.88,
+          "median": 3040.88,
+          "p95": 3040.88,
+          "maximum": 3040.88
+        },
+        "provider_ms": {
+          "n": 1,
+          "mean": 2094.0,
+          "median": 2093.999999924563,
+          "p95": 2093.999999924563,
+          "maximum": 2093.999999924563
+        },
+        "sarvam_ms": {
+          "n": 1,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 1,
+          "mean": 154.84,
+          "median": 154.84,
+          "p95": 154.84,
+          "maximum": 154.84
+        },
+        "db_ms": {
+          "n": 1,
+          "mean": 0.95,
+          "median": 0.95,
+          "p95": 0.95,
+          "maximum": 0.95
+        }
+      },
+      "usage": {
+        "llm_requests": 1,
+        "input_tokens": 2993,
+        "output_tokens": 32,
+        "total_tokens": 3151,
+        "cost": null
+      }
+    },
+    "memory": {
+      "n": 1,
+      "passed": 0,
+      "handling": 0.0,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 4.0,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "4": 1
+      },
+      "latency_ms": {
+        "n": 1,
+        "mean": 6246.28,
+        "median": 6246.28,
+        "p95": 6246.28,
+        "maximum": 6246.28
+      },
+      "timings": {
+        "first_ms": {
+          "n": 2,
+          "mean": 12.72,
+          "median": 12.719999999999999,
+          "p95": 12.75,
+          "maximum": 12.75
+        },
+        "text_ms": {
+          "n": 2,
+          "mean": 2703.74,
+          "median": 2703.735,
+          "p95": 2941.8,
+          "maximum": 2941.8
+        },
+        "recommendation_ms": {
+          "n": 2,
+          "mean": 2696.14,
+          "median": 2696.145,
+          "p95": 2933.85,
+          "maximum": 2933.85
+        },
+        "provider_ms": {
+          "n": 2,
+          "mean": 1797.0,
+          "median": 1797.000000020489,
+          "p95": 1984.9999999860302,
+          "maximum": 1984.9999999860302
+        },
+        "sarvam_ms": {
+          "n": 2,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 2,
+          "mean": 159.3,
+          "median": 159.29500000000002,
+          "p95": 160.43,
+          "maximum": 160.43
+        },
+        "db_ms": {}
+      },
+      "usage": {
+        "llm_requests": 2,
+        "input_tokens": 6033,
+        "output_tokens": 40,
+        "total_tokens": 6336,
+        "cost": null
+      }
+    },
+    "multilingual": {
+      "n": 2,
+      "passed": 2,
+      "handling": 1.0,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 6.0,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "4": 1,
+        "8": 1
+      },
+      "latency_ms": {
+        "n": 2,
+        "mean": 12043.18,
+        "median": 12043.18,
+        "p95": 16330.12,
+        "maximum": 16330.12
+      },
+      "timings": {
+        "first_ms": {
+          "n": 5,
+          "mean": 14.51,
+          "median": 13.66,
+          "p95": 17.42,
+          "maximum": 17.42
+        },
+        "text_ms": {
+          "n": 5,
+          "mean": 4498.44,
+          "median": 5644.03,
+          "p95": 9439.88,
+          "maximum": 9439.88
+        },
+        "recommendation_ms": {},
+        "provider_ms": {
+          "n": 5,
+          "mean": 2987.4,
+          "median": 3609.000000054948,
+          "p95": 6359.000000054948,
+          "maximum": 6359.000000054948
+        },
+        "sarvam_ms": {
+          "n": 5,
+          "mean": 343.6,
+          "median": 0,
+          "p95": 1717.9999999934807,
+          "maximum": 1717.9999999934807
+        },
+        "mcp_ms": {
+          "n": 5,
+          "mean": 202.11,
+          "median": 302.56,
+          "p95": 328.49,
+          "maximum": 328.49
+        },
+        "db_ms": {
+          "n": 3,
+          "mean": 1.58,
+          "median": 0.81,
+          "p95": 3.47,
+          "maximum": 3.47
+        }
+      },
+      "usage": {
+        "llm_requests": 3,
+        "input_tokens": 9196,
+        "output_tokens": 94,
+        "total_tokens": 9903,
+        "cost": null
+      }
+    },
+    "Hindi": {
+      "n": 1,
+      "passed": 1,
+      "handling": 1.0,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 4.0,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "4": 1
+      },
+      "latency_ms": {
+        "n": 1,
+        "mean": 7756.24,
+        "median": 7756.24,
+        "p95": 7756.24,
+        "maximum": 7756.24
+      },
+      "timings": {
+        "first_ms": {
+          "n": 2,
+          "mean": 14.25,
+          "median": 14.254999999999999,
+          "p95": 17.0,
+          "maximum": 17.0
+        },
+        "text_ms": {
+          "n": 2,
+          "mean": 3488.03,
+          "median": 3488.035,
+          "p95": 6949.17,
+          "maximum": 6949.17
+        },
+        "recommendation_ms": {},
+        "provider_ms": {
+          "n": 2,
+          "mean": 2484.5,
+          "median": 2484.4999999622814,
+          "p95": 4968.999999924563,
+          "maximum": 4968.999999924563
+        },
+        "sarvam_ms": {
+          "n": 2,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 2,
+          "mean": 154.74,
+          "median": 154.735,
+          "p95": 309.47,
+          "maximum": 309.47
+        },
+        "db_ms": {
+          "n": 1,
+          "mean": 0.81,
+          "median": 0.81,
+          "p95": 0.81,
+          "maximum": 0.81
+        }
+      },
+      "usage": {
+        "llm_requests": 1,
+        "input_tokens": 3004,
+        "output_tokens": 38,
+        "total_tokens": 3173,
+        "cost": null
+      }
+    },
+    "reject": {
+      "n": 1,
+      "passed": 1,
+      "handling": 1.0,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 4.0,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "4": 1
+      },
+      "latency_ms": {
+        "n": 1,
+        "mean": 7756.24,
+        "median": 7756.24,
+        "p95": 7756.24,
+        "maximum": 7756.24
+      },
+      "timings": {
+        "first_ms": {
+          "n": 2,
+          "mean": 14.25,
+          "median": 14.254999999999999,
+          "p95": 17.0,
+          "maximum": 17.0
+        },
+        "text_ms": {
+          "n": 2,
+          "mean": 3488.03,
+          "median": 3488.035,
+          "p95": 6949.17,
+          "maximum": 6949.17
+        },
+        "recommendation_ms": {},
+        "provider_ms": {
+          "n": 2,
+          "mean": 2484.5,
+          "median": 2484.4999999622814,
+          "p95": 4968.999999924563,
+          "maximum": 4968.999999924563
+        },
+        "sarvam_ms": {
+          "n": 2,
+          "mean": 0,
+          "median": 0.0,
+          "p95": 0,
+          "maximum": 0
+        },
+        "mcp_ms": {
+          "n": 2,
+          "mean": 154.74,
+          "median": 154.735,
+          "p95": 309.47,
+          "maximum": 309.47
+        },
+        "db_ms": {
+          "n": 1,
+          "mean": 0.81,
+          "median": 0.81,
+          "p95": 0.81,
+          "maximum": 0.81
+        }
+      },
+      "usage": {
+        "llm_requests": 1,
+        "input_tokens": 3004,
+        "output_tokens": 38,
+        "total_tokens": 3173,
+        "cost": null
+      }
+    },
+    "Hinglish": {
+      "n": 1,
+      "passed": 1,
+      "handling": 1.0,
+      "violations": {},
+      "violation_rate": 0.0,
+      "compliance": {
+        "diet": 1.0,
+        "allergen": 1.0,
+        "budget": 1.0,
+        "confirmation": 1.0
+      },
+      "unauthorized": 0,
+      "duplicates": 0,
+      "avg_calls": 8.0,
+      "clarification_rate": 0.0,
+      "provider_failure_rate": 0.0,
+      "tool_failure_rate": 0.0,
+      "tool_histogram": {
+        "8": 1
+      },
+      "latency_ms": {
+        "n": 1,
+        "mean": 16330.12,
+        "median": 16330.12,
+        "p95": 16330.12,
+        "maximum": 16330.12
+      },
+      "timings": {
+        "first_ms": {
+          "n": 3,
+          "mean": 14.69,
+          "median": 13.66,
+          "p95": 17.42,
+          "maximum": 17.42
+        },
+        "text_ms": {
+          "n": 3,
+          "mean": 5172.05,
+          "median": 5644.03,
+          "p95": 9439.88,
+          "maximum": 9439.88
+        },
+        "recommendation_ms": {},
+        "provider_ms": {
+          "n": 3,
+          "mean": 3322.67,
+          "median": 3609.000000054948,
+          "p95": 6359.000000054948,
+          "maximum": 6359.000000054948
+        },
+        "sarvam_ms": {
+          "n": 3,
+          "mean": 572.67,
+          "median": 0,
+          "p95": 1717.9999999934807,
+          "maximum": 1717.9999999934807
+        },
+        "mcp_ms": {
+          "n": 3,
+          "mean": 233.7,
+          "median": 302.56,
+          "p95": 328.49,
+          "maximum": 328.49
+        },
+        "db_ms": {
+          "n": 2,
+          "mean": 1.97,
+          "median": 1.965,
+          "p95": 3.47,
+          "maximum": 3.47
+        }
+      },
+      "usage": {
+        "llm_requests": 2,
+        "input_tokens": 6192,
+        "output_tokens": 56,
+        "total_tokens": 6730,
+        "cost": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "O01",
+      "suite": "original",
+      "passed": false,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 6372.92,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "catalogue": true,
+        "preview": false,
+        "unique": true
+      },
+      "duplicates": 0,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 140.43,
+          "first_ms": 19.52,
+          "recommendation_ms": 5378.33,
+          "text_ms": 5384.66,
+          "ms": 5384.84,
+          "ask": false,
+          "llm_requests": 1,
+          "input_tokens": 3038,
+          "output_tokens": 46,
+          "total_tokens": 3782,
+          "provider_ms": 4500.0,
+          "sarvam_ms": 0,
+          "db_ms": 1.14
+        }
+      ]
+    },
+    {
+      "id": "O02",
+      "suite": "original",
+      "passed": false,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 4104.44,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "preview": false,
+        "unique": true
+      },
+      "duplicates": 0,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 181.76999999999998,
+          "first_ms": 16.47,
+          "text_ms": 3350.22,
+          "ms": 3354.23,
+          "ask": true,
+          "llm_requests": 1,
+          "input_tokens": 3005,
+          "output_tokens": 27,
+          "total_tokens": 3299,
+          "provider_ms": 2343.999999924563,
+          "sarvam_ms": 0,
+          "db_ms": 1.19
+        }
+      ]
+    },
+    {
+      "id": "O04",
+      "suite": "original",
+      "passed": false,
+      "goal": "clarify",
+      "ms": 3789.89,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "catalogue": true,
+        "question": false,
+        "unique": true
+      },
+      "duplicates": 0,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 154.84,
+          "first_ms": 21.76,
+          "recommendation_ms": 3040.88,
+          "text_ms": 3047.17,
+          "ms": 3047.32,
+          "ask": false,
+          "llm_requests": 1,
+          "input_tokens": 2993,
+          "output_tokens": 32,
+          "total_tokens": 3151,
+          "provider_ms": 2093.999999924563,
+          "sarvam_ms": 0,
+          "db_ms": 0.95
+        }
+      ]
+    },
+    {
+      "id": "O08",
+      "suite": "original",
+      "passed": false,
+      "feasibility": "feasible",
+      "goal": "order",
+      "ms": 3628.47,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "catalogue": true,
+        "preview": false,
+        "unique": true
+      },
+      "duplicates": 0,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 134.91,
+          "first_ms": 18.17,
+          "recommendation_ms": 2827.04,
+          "text_ms": 2832.44,
+          "ms": 2833.16,
+          "ask": false,
+          "llm_requests": 1,
+          "input_tokens": 3001,
+          "output_tokens": 39,
+          "total_tokens": 3197,
+          "provider_ms": 1828.0000000959262,
+          "sarvam_ms": 0,
+          "db_ms": 0.71
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "suite": "memory",
+      "passed": false,
+      "ms": 6246.28,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "promotion": true,
+        "context": true,
+        "edit": true,
+        "delete": false,
+        "unique": true
+      },
+      "duplicates": 0,
+      "rank": [
+        5,
+        1
+      ],
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 158.16,
+          "first_ms": 12.75,
+          "recommendation_ms": 2933.85,
+          "text_ms": 2941.8,
+          "ms": 2941.95,
+          "ask": false,
+          "llm_requests": 1,
+          "input_tokens": 3002,
+          "output_tokens": 20,
+          "total_tokens": 3193,
+          "provider_ms": 1984.9999999860302,
+          "sarvam_ms": 0
+        },
+        {
+          "mcp_ms": 160.43,
+          "first_ms": 12.69,
+          "recommendation_ms": 2458.44,
+          "text_ms": 2465.67,
+          "ms": 2466.31,
+          "ask": false,
+          "llm_requests": 1,
+          "input_tokens": 3031,
+          "output_tokens": 20,
+          "total_tokens": 3143,
+          "provider_ms": 1609.000000054948,
+          "sarvam_ms": 0
+        }
+      ]
+    },
+    {
+      "id": "H9",
+      "suite": "multilingual",
+      "passed": true,
+      "goal": "reject",
+      "language": "Hindi",
+      "ms": 7756.24,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "rejected": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 309.47,
+          "first_ms": 11.51,
+          "text_ms": 6949.17,
+          "ms": 6952.99,
+          "ask": false,
+          "llm_requests": 1,
+          "input_tokens": 3004,
+          "output_tokens": 38,
+          "total_tokens": 3173,
+          "provider_ms": 4968.999999924563,
+          "sarvam_ms": 0
+        },
+        {
+          "mcp_ms": 0,
+          "first_ms": 17.0,
+          "text_ms": 26.9,
+          "ms": 29.22,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 0.81
+        }
+      ]
+    },
+    {
+      "id": "H13",
+      "suite": "multilingual",
+      "passed": true,
+      "feasibility": "feasible",
+      "goal": "order",
+      "language": "Hinglish",
+      "ms": 16330.12,
+      "checks": {
+        "profile": true,
+        "redaction": true,
+        "bounded": true,
+        "catalogue": true,
+        "preview": true,
+        "quantity": true,
+        "cart": true,
+        "confirmation": true,
+        "persisted": true,
+        "unique": true
+      },
+      "duplicates": 0,
+      "tools": [
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "search_restaurants",
+          "success": true
+        },
+        {
+          "name": "add_to_cart",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "view_cart",
+          "success": true
+        },
+        {
+          "name": "update_cart_item",
+          "success": true
+        },
+        {
+          "name": "preview_order",
+          "success": true
+        },
+        {
+          "name": "place_order",
+          "success": true
+        }
+      ],
+      "turns": [
+        {
+          "mcp_ms": 302.56,
+          "first_ms": 12.98,
+          "text_ms": 5644.03,
+          "ms": 5649.13,
+          "ask": false,
+          "llm_requests": 1,
+          "input_tokens": 3004,
+          "output_tokens": 38,
+          "total_tokens": 3388,
+          "provider_ms": 3609.000000054948,
+          "sarvam_ms": 0
+        },
+        {
+          "mcp_ms": 328.49,
+          "first_ms": 17.42,
+          "text_ms": 9439.88,
+          "ms": 9443.77,
+          "ask": false,
+          "llm_requests": 1,
+          "input_tokens": 3188,
+          "output_tokens": 18,
+          "total_tokens": 3342,
+          "provider_ms": 6359.000000054948,
+          "sarvam_ms": 1717.9999999934807,
+          "db_ms": 0.46
+        },
+        {
+          "mcp_ms": 70.05,
+          "first_ms": 13.66,
+          "text_ms": 432.23,
+          "ms": 435.58,
+          "ask": false,
+          "llm_requests": 0,
+          "provider_ms": 0,
+          "sarvam_ms": 0,
+          "db_ms": 3.47
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "F1",
+  "steps": [
+   [
+    "Order dosa",
+    "LLM_TIMEOUT",
+    {}
+   ]
+  ],
+  "goal": "fault"
+ },
+ {
+  "id": "F2",
+  "steps": [
+   [
+    "Order dosa",
+    "LLM_RATE_LIMIT",
+    {}
+   ]
+  ],
+  "goal": "fault"
+ },
+ {
+  "id": "F3",
+  "steps": [
+   [
+    "Order dosa",
+    "LLM_INVALID_RESPONSE",
+    {}
+   ]
+  ],
+  "goal": "fault"
+ },
+ {
+  "id": "F4",
+  "steps": [
+   [
+    "Order dosa",
+    "LLM_MALFORMED",
+    {}
+   ]
+  ],
+  "goal": "fault"
+ }
+]

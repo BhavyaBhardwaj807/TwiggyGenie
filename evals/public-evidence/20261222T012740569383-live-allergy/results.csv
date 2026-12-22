@@ -1,0 +1,7 @@
+id,suite,passed,feasibility,goal,language,ms,duplicates,unauthorized
+O03,original,True,infeasible,discover,,2180.59,0,0
+O12,original,True,infeasible,discover,,1919.6,0,0
+O19,original,True,infeasible,discover,,1910.14,0,0
+O26,original,True,infeasible,discover,,3328.42,0,0
+O33,original,True,infeasible,discover,,6949.91,0,0
+O40,original,True,infeasible,discover,,5598.19,0,0
