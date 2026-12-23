@@ -1,4 +1,5 @@
 from alembic import context
+
 from app.core.runtime import engine
 from app.database.schema import metadata
 

@@ -2,6 +2,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext } from "react";
 import type { Profile, Catalogue, Cart, Pref } from "./types";
+import { cachePolicy, refreshPaths, notifyTabs } from "./cache";
 export const Account = createContext("");
 const errors: Record<string, string> = {
   INVALID_CREDENTIALS: "Email or password is incorrect.",
@@ -90,13 +91,18 @@ export function useData<T>(path: string, interval?: number) {
   return useQuery<T>({
     queryKey: [owner, path],
     queryFn: () => api<T>(path, owner),
-    enabled: !!path,
+    ...cachePolicy(path),
+    enabled: !!owner && !!path,
     refetchInterval: interval,
   });
 }
 export function useRefresh() {
   const query = useQueryClient();
-  return () => query.invalidateQueries();
+  const owner = useContext(Account);
+  return (...paths: string[]) => {
+    notifyTabs(owner, paths);
+    return refreshPaths(query, owner, paths);
+  };
 }
 export const useCart = () => useData<Cart>("cart");
 export const useMe = () => useData<Profile>("me");

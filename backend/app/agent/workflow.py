@@ -170,6 +170,8 @@ class Workflow:
                 if count > 999:
                     raise Error("INVALID_QUANTITY")
                 p = Plan(intent="quantity", quantity=count)
+        elif reset := policy.reset_search(t.original, s.active):
+            p = reset
         elif re.fullmatch(r"Add D[0-9]{4}", t.original):
             if not any(d.id == t.original[4:] for d in s.options):
                 raise Error("STALE_TURN")
@@ -311,8 +313,13 @@ class Workflow:
         )
         if selected:
             filters["dish_id"] = selected
-        if p.diet:
-            filters["diet"] = p.diet
+        # MCP already applies the authenticated diet. Preserve stricter cart
+        # restrictions in discovery and in every diagnostic search as well.
+        diets = set(s.cart.constraints.diets) | {p.diet}
+        for diet in ("jain", "veg", "eggetarian"):
+            if diet in diets:
+                filters["diet"] = diet
+                break
         for name in ("cuisine", "min_spice", "max_spice", "max_eta"):
             if getattr(p, name) is not None:
                 filters[name] = getattr(p, name)
@@ -343,7 +350,11 @@ class Workflow:
                 pairs = [(r, r["matching_dish"]) for r in found]
         # Discovery returns only the fastest match per venue. Ask MCP for preferred
         # IDs as well, retaining all current filters and leaving room for checkout.
-        if not selected and p.intent in ("discover", "restaurant", "menu", "order"):
+        if (
+            pairs
+            and not selected
+            and p.intent in ("discover", "restaurant", "menu", "order")
+        ):
             seen = {dish["id"] for _, dish in pairs}
             wanted = []
             for pref in self.preferences:
@@ -387,6 +398,8 @@ class Workflow:
                 limits.append(f"spice ≥ {p.min_spice}/5")
             if p.max_spice is not None:
                 limits.append(f"spice ≤ {p.max_spice}/5")
+            if p.cuisine:
+                limits.append(p.cuisine)
             limits.extend([f"₹{budget}", f"×{qty}"])
             label = {
                 "en": "No matching options with these limits",
@@ -394,6 +407,12 @@ class Workflow:
             }.get(t.language, "In limits mein match nahi mila")
             detail = label + " (" + ", ".join(dict.fromkeys(limits)) + "). "
             question = self.say("none").split(". ")[-1].split("। ")[-1]
+            if (
+                not selected
+                and not rid
+                and p.intent in ("discover", "restaurant", "order")
+            ):
+                detail += await self.explain_miss(filters)
             t.reply = s.question = detail + question
             t.metrics.clarifications += 1
             self.emit("clarification_required", text=t.reply, reason="none")
@@ -439,6 +458,32 @@ class Workflow:
             return END
         self.choice = Dish.model_validate(d)
         return "edit"
+
+    async def explain_miss(self, filters):
+        """Probe one dimension at a time. Never modify active constraints or the bag."""
+        probes = [
+            (("min_spice", "max_spice"), "spice"),
+            (("dish_name",), "dish"),
+            (("cuisine",), "cuisine"),
+            (("restaurant_name",), "restaurant"),
+        ]
+        for keys, label in probes:
+            if not any(k in filters for k in keys):
+                continue
+            if len(self.t.metrics.tools) >= cfg.agent_max_tool_calls:
+                break
+            query = {k: v for k, v in filters.items() if k not in keys}
+            query["limit"] = 2
+            matches = (await self.call("search_restaurants", **query))["restaurants"]
+            if not matches:
+                continue
+            if label == "dish":
+                names = ", ".join(
+                    dict.fromkeys(r["matching_dish"]["name"] for r in matches)
+                )
+                return self.say("miss_dish").format(names=names) + " "
+            return self.say("miss_" + label) + " "
+        return ""
 
     async def edit(self):
         p, s = self.p, self.s

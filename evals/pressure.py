@@ -12,13 +12,14 @@ from contextlib import ExitStack
 from contextvars import ContextVar
 
 import httpx
-from app.core.runtime import engine
-from app.main import app
 from journey import _TLS, Task, ms, persisted
 from reporting import stats
 from scenarios import ROOT, base
 from sqlalchemy import event
 from sqlalchemy.pool import QueuePool
+
+from app.core.runtime import engine
+from app.main import app
 
 clock = time.perf_counter
 samples = defaultdict(list)

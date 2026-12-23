@@ -3,12 +3,13 @@
 import asyncio
 
 import httpx
+from pydantic import BaseModel
+
 from app.agent.gateway import complete, headers, requests_client
 from app.agent.models import Plan
 from app.agent.policy import signals
 from app.agent.providers import translate
 from app.core.runtime import Error, cfg
-from pydantic import BaseModel
 
 
 class Echo(BaseModel):

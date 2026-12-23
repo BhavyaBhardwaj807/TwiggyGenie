@@ -36,9 +36,10 @@ os.environ.update(
 
 @pytest.fixture(scope="session", autouse=True)
 def setup():
+    from sqlalchemy.orm import Session
+
     from app.core.runtime import engine
     from scripts.seed import seed
-    from sqlalchemy.orm import Session
 
     try:
         command.upgrade(Config("alembic.ini"), "head")

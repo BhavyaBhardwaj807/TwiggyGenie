@@ -23,6 +23,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Account, api, useMe, useData, useCart, explain } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import type { Summary } from "@/lib/types";
+import { listenForChanges } from "@/lib/cache";
 import { Brand } from "./brand";
 import { Button } from "./ui/button";
 import CartPanel from "./cart";
@@ -143,7 +144,9 @@ function Frame({ children }: { children: React.ReactNode }) {
     { open, show } = useUi(),
     cart = useCart().data,
     me = useMe(),
-    qc = useQueryClient();
+    qc = useQueryClient(),
+    owner = useContext(Account);
+  useEffect(() => listenForChanges(qc, owner), [qc, owner]);
   useEffect(() => {
     const c = new BroadcastChannel("twiggy-account");
     c.onmessage = () => {
@@ -235,7 +238,9 @@ export default function Shell({
           queries: {
             staleTime: 20000,
             retry: false,
-            refetchOnWindowFocus: "always",
+            gcTime: 5 * 60_000,
+            refetchOnMount: true,
+            refetchOnWindowFocus: true,
           },
           mutations: { retry: false },
         },

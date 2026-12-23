@@ -4,12 +4,12 @@ import time
 
 import httpx
 import pytest
+from sqlalchemy.orm import Session
+
 from app.agent import context, providers
 from app.agent.models import Plan
 from app.core.runtime import engine
 from app.database.schema import conversations, dishes, orders, preferences, restaurants
-from sqlalchemy.orm import Session
-
 from tests.test_mcp import headers, token
 from tests.test_mcp import url as url
 

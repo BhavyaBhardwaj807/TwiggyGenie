@@ -2,12 +2,13 @@ import json
 from pathlib import Path
 from typing import Literal
 
-from app.core.runtime import engine
-from app.database.schema import dishes, restaurants
-from app.guardrails.service import normalize
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+
+from app.core.runtime import engine
+from app.database.schema import dishes, restaurants
+from app.guardrails.service import normalize
 
 
 class Record(BaseModel):

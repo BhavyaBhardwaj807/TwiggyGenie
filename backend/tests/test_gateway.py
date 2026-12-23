@@ -4,9 +4,10 @@ import secrets
 
 import httpx
 import pytest
+from pydantic import SecretStr
+
 from app.agent import gateway
 from app.core.runtime import Error, cfg
-from pydantic import SecretStr
 
 
 @pytest.mark.parametrize(
@@ -95,8 +96,9 @@ def test_native_mode_and_json_fallback():
 
 
 def test_encryption_scope(monkeypatch):
-    from app.agent.api import cipher
     from cryptography.fernet import InvalidToken
+
+    from app.agent.api import cipher
 
     plaintext = secrets.token_bytes(32)
     encrypted = cipher("owner", "thread").encrypt(plaintext)

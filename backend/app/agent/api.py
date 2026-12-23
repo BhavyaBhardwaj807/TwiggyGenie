@@ -145,19 +145,21 @@ def save(state, mid, secret):
         cipher(state.user_id, key).encrypt(secret.encode()).decode() if secret else None
     )
     with engine.begin() as con:
+        updated = time.time()
         r = con.execute(
             c.update()
             .filter_by(id=key, user_id=state.user_id, lease=mid)
             .values(
                 state=state.model_dump(mode="json"),
                 vault=vault,
-                updated=time.time(),
+                updated=updated,
                 lease=None,
                 until=0,
             )
         )
         if r.rowcount != 1:
             raise Error("LEASE_LOST")
+    return updated
 
 
 async def run_turn(state, secret, user, token, message, mid, emit):
@@ -203,12 +205,22 @@ async def run_turn(state, secret, user, token, message, mid, emit):
         turn.metrics.latency_ms = 1000 * (time.monotonic() - start)
         state.messages.append(turn)
         checkpoint = time.monotonic()
-        await asyncio.shield(run_in_threadpool(save, state, mid, flow.secret))
+        updated = await asyncio.shield(run_in_threadpool(save, state, mid, flow.secret))
         turn.metrics.checkpoint_ms = (time.monotonic() - checkpoint) * 1000
     for chunk in re.findall(r"\S+\s*", turn.reply):
         emit("text_delta", text=chunk)
         await asyncio.sleep(0)
-    emit("done", stage=state.stage, metrics=turn.metrics.model_dump())
+    # Publish ordering and preview state only after the leased checkpoint commits.
+    emit(
+        "done",
+        stage=state.stage,
+        metrics=turn.metrics.model_dump(),
+        updated=updated,
+        title=state.messages[0].original,
+        order_id=turn.order_id,
+        intent=turn.intent,
+        pending=state.pending.model_dump() if state.pending else None,
+    )
 
 
 @router.post("/{key}/messages", response_class=StreamingResponse)

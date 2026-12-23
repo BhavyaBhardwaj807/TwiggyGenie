@@ -5,13 +5,14 @@ import time
 import uuid
 
 import httpx
+from scenarios import D, R
+from sqlalchemy import select
+
 from app.agent import providers
 from app.agent.models import Plan
 from app.core.runtime import Error, cfg, engine
 from app.database.schema import order_items, orders
 from app.guardrails.service import eta, rules
-from scenarios import D, R
-from sqlalchemy import select
 from tests.test_mcp import headers
 
 _TLS = httpx.create_ssl_context(trust_env=False)

@@ -5,11 +5,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 import httpx
 import pytest
+from pydantic import SecretStr
+
 from app.agent import policy, providers
 from app.agent.models import Plan, Turn
 from app.core.runtime import Error, cfg, engine
-from pydantic import SecretStr
-
 from tests.test_mcp import headers, token
 from tests.test_mcp import url as url
 

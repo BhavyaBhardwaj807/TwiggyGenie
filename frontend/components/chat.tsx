@@ -37,7 +37,15 @@ import { readEvents } from "@/lib/sse";
 import { Button } from "./ui/button";
 import { Mark } from "./brand";
 import { Food, Review, Trace } from "./results";
-const root = "chat/conversations";
+import {
+  cacheCart,
+  streamCart,
+  streamPreview,
+  checkpoint,
+  conversations as root,
+  notifyTabs,
+  refreshPaths,
+} from "@/lib/cache";
 const prompts = [
   ["Order something spicy under ₹300", Flame],
   ["Find Jain food near me", Leaf],
@@ -159,16 +167,7 @@ export default function Chat({ id }: { id?: string }) {
   useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
   }, [live, latest?.id, pending]);
-  useEffect(() => {
-    const channel = new BroadcastChannel("twiggy-cart");
-    channel.onmessage = () => {
-      void qc.invalidateQueries();
-    };
-    return () => {
-      channel.close();
-      controller.current?.abort();
-    };
-  }, [qc]);
+  useEffect(() => () => controller.current?.abort(), [id]);
   async function send(text: string) {
     if (!text.trim() || useUi.getState().busy || (id && !thread)) return;
     const ac = new AbortController();
@@ -187,7 +186,10 @@ export default function Chat({ id }: { id?: string }) {
       recommendations: [],
     };
     setLive(part);
-    let key = id;
+    let key = id,
+      committed = false;
+    const refresh = new Set<string>(),
+      changed = new Set<string>();
     try {
       if (!key) key = (await api<Summary>(root, owner, "POST")).conversation_id;
       if (ac.signal.aborted) return;
@@ -230,23 +232,45 @@ export default function Chat({ id }: { id?: string }) {
             setStatus(String(data.text));
             break;
           case "cart_updated":
+            if (!streamCart(qc, owner, data)) refresh.add("cart");
+            changed.add("cart");
+            break;
           case "order_placed":
-            void qc.invalidateQueries({ queryKey: [owner, "cart"] });
+            refresh.add("cart");
+            refresh.add("me/preferences");
+            refresh.add("orders");
             break;
-          case "order_preview":
-            setPending(data as unknown as Preview);
+          case "order_preview": {
+            const preview = streamPreview(data);
+            cacheCart(qc, owner, preview.summary);
+            setPending(preview);
             break;
+          }
           case "approval_required":
             setStatus("Review required");
             break;
           case "order_status":
+            refresh.add("orders");
+            refresh.add("orders/" + data.order_id);
             setStatus(String(data.status));
             break;
           case "text_delta":
             part.reply += String(data.text);
             setStatus("");
             break;
+          case "done":
+            committed = checkpoint(
+              qc,
+              owner,
+              e.conversation_id,
+              part,
+              data,
+              latest?.id ?? "",
+            );
+            if (data.intent === "remember") refresh.add("me/preferences");
+            break;
           case "error":
+            refresh.add("cart");
             part.error = String(data.code);
             break;
         }
@@ -256,10 +280,14 @@ export default function Chat({ id }: { id?: string }) {
       if (!ac.signal.aborted) setError(explain(e));
     } finally {
       if (!ac.signal.aborted) {
-        const channel = new BroadcastChannel("twiggy-cart");
-        channel.postMessage("updated");
-        channel.close();
-        await qc.invalidateQueries();
+        changed.add(root);
+        if (key) changed.add(root + "/" + key);
+        if (!committed) {
+          for (const path of [...changed, "cart", "orders", "me/preferences"])
+            refresh.add(path);
+        }
+        notifyTabs(owner, [...changed, ...refresh]);
+        await refreshPaths(qc, owner, [...refresh]);
         if (!id && key) router.replace("/chat/" + key);
         setLive(undefined);
         setPending(undefined);

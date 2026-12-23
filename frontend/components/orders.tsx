@@ -122,7 +122,7 @@ export default function Orders({ id }: { id?: string }) {
                         } catch (e) {
                           set(explain(e));
                         } finally {
-                          await refresh();
+                          await refresh("orders", path);
                           lock(false);
                         }
                       }}

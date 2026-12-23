@@ -1,0 +1,2 @@
+# Keep repository-wide checks aligned with the backend CI job.
+extend = "backend/ruff.toml"

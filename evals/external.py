@@ -2,9 +2,10 @@ import asyncio
 import time
 
 import httpx
+from journey import ms, persisted
+
 from app.core.runtime import cfg, engine
 from app.database.schema import restaurants
-from journey import ms, persisted
 from tests.test_mcp import client, token
 
 tools = [

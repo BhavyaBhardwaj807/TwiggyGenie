@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { Cart, Preview, Profile } from "./types";
+import { cacheCart, notifyTabs } from "./cache";
 import { Account, api, explain } from "./api";
 import { useUi } from "./store";
 export function validPreview(
@@ -40,14 +41,12 @@ export function useEdit() {
     set("");
     try {
       const c = await api<Cart>("cart" + path, owner, method, data);
-      qc.setQueryData([owner, "cart"], c);
-      const channel = new BroadcastChannel("twiggy-cart");
-      channel.postMessage("updated");
-      channel.close();
+      cacheCart(qc, owner, c);
+      notifyTabs(owner, ["cart"]);
     } catch (e) {
       set(explain(e));
-    } finally {
       await qc.invalidateQueries({ queryKey: [owner, "cart"] });
+    } finally {
       lock(false);
     }
   }

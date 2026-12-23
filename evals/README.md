@@ -120,3 +120,7 @@ For latency fields, context_ms includes the authoritative cart read and overlaps
 ## Public evidence
 
 The [snapshot index](public-evidence/INDEX.md) links sanitized historical runs. Case IDs, outcomes, checks, tool names and aggregate measurements support comparisons. Original requests, profiles, plans and detailed responses remain local in ignored reports/. Screenshots show synthetic fixtures. See [required inputs](../data/README.md) before reproducing runs.
+
+## Browser performance
+
+See [chat request counts, latency samples and PostgreSQL replay](CHAT_PERFORMANCE.md) for the controlled before-and-after comparison and browser reproduction commands.

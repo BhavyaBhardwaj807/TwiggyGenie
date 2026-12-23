@@ -118,6 +118,123 @@ def signals(text):
     return budget, eta, q, diet, allergens
 
 
+FREE_SPICE = r"(?:any (?:spice|heat)(?: level)?(?: is (?:fine|ok|okay))?|no spice preference|remove (?:the )?spice (?:limit|filter)|spice (?:level )?doesn['’]t matter)"
+FREE_CUISINE = r"(?:any cuisine(?: is (?:fine|ok|okay))?|no cuisine preference|remove (?:the )?cuisine (?:limit|filter))"
+
+
+def filter_only(text):
+    return re.fullmatch(f"(?:{FREE_SPICE}|{FREE_CUISINE})", clean(text))
+
+
+def reset_search(text, prior):
+    # A filter-only follow-up can browse again, never repeat a write.
+    if filter_only(text):
+        return Plan(
+            intent="discover",
+            dish=prior.dish,
+            restaurant=prior.restaurant,
+            cuisine=prior.cuisine,
+            min_spice=prior.min_spice,
+            max_spice=prior.max_spice,
+        )
+
+
+def search_preferences(turn, p, prior):
+    from app.users.memory import CUISINES
+
+    if p.intent not in {"discover", "restaurant", "menu", "order", "replace"}:
+        return
+    text = clean(turn.original)
+    cues = text + " " + clean(turn.normalized)
+    free_spice = re.search(r"\b" + FREE_SPICE + r"\b", text)
+    free_cuisine = re.search(r"\b" + FREE_CUISINE + r"\b", text)
+    named = [
+        c
+        for c in CUISINES
+        if re.search(r"\b" + re.escape(c.lower().removesuffix("s")) + r"s?\b", cues)
+    ]
+    follow = bool(
+        re.search(
+            r"^(?:more|less|same|other|cheaper|another|something (?:cheaper|less|more))\b",
+            text,
+        )
+        or filter_only(text)
+    )
+    # A fresh topic must not inherit extracted filters from old turns.
+    if free_cuisine and not named:
+        p.cuisine = None
+    elif (
+        len(named) == 1
+        and named[0]
+        in {"Chinese", "South Indian", "North Indian", "Street Food", "Desserts"}
+        and not re.search(r"\b(?:no|not|avoid|without)\s+" + named[0].lower(), text)
+    ):
+        p.cuisine = named[0]
+        if (p.dish or "").lower() in {p.cuisine.lower(), p.cuisine.lower() + " food"}:
+            p.dish = None
+        elif p.dish and p.dish == prior.dish and p.dish.lower() not in cues:
+            p.dish = None
+    elif (
+        not follow
+        and p.cuisine
+        and p.cuisine.lower() not in cues
+        and p.cuisine == prior.cuisine
+    ):
+        p.cuisine = None
+    elif follow and not p.cuisine and not named:
+        p.cuisine = prior.cuisine
+    apply_spice(
+        text,
+        cues,
+        p,
+        prior,
+        free_spice,
+        follow and (not named or prior.cuisine in named),
+    )
+
+
+def apply_spice(text, cues, p, prior, free_spice, carry):
+    spice_words = re.sub(FREE_SPICE, "", text)
+    exact = re.search(
+        r"\b(?:spice|heat)(?: level)?(?: of| is| at)? ([0-5])\b", spice_words
+    )
+    lower = re.search(
+        r"\b(?:spice|heat)(?: level)? (?:at least|min(?:imum)?) ([0-5])\b", spice_words
+    )
+    upper = re.search(
+        r"\b(?:spice|heat)(?: level)? (?:at most|max(?:imum)?|up to) ([0-5])\b",
+        spice_words,
+    )
+    if lower or upper:
+        p.min_spice = int(lower[1]) if lower else None
+        p.max_spice = int(upper[1]) if upper else None
+    elif exact:
+        p.min_spice = p.max_spice = int(exact[1])
+    elif re.search(r"\b(?:zero spice|no spice|no heat)\b", spice_words):
+        p.min_spice, p.max_spice = None, 0
+    elif re.search(
+        r"\b(?:mild|not spicy|non[- ]spicy|no spicy|avoid spicy)\b", spice_words
+    ) and not re.search(r"\b(?:not mild|avoid mild)\b", text):
+        p.min_spice = None
+        p.max_spice = min(1, p.max_spice if p.max_spice is not None else 1)
+    elif re.search(r"\b(?:spicy|teekha)\b", spice_words) and not re.search(
+        r"less|not|mild|avoid|no spicy|isn't|without|non.spicy", text
+    ):
+        p.min_spice = max(4, p.min_spice or 0)
+        if p.max_spice == prior.max_spice and not re.search(
+            r"\d\s*/\s*5|max|at most", text
+        ):
+            p.max_spice = None
+    elif free_spice and not re.search(r"spic|heat|mild|mirch", spice_words):
+        p.min_spice = p.max_spice = None
+    elif (
+        not re.search(r"spic|hot|mild|teekh|mirch|तीख|मिर्च|heat|chill?i|bland", cues)
+        and not p.less_spicy
+    ):
+        p.min_spice = prior.min_spice if carry else None
+        p.max_spice = prior.max_spice if carry else None
+
+
 def reconcile(turn, p, prior):
     a = signals(turn.original)
     if turn.normalized != turn.original:
@@ -152,10 +269,11 @@ def reconcile(turn, p, prior):
             p.diet = "eggetarian"
     p.allergens = sorted(set(p.allergens + prior.allergens) | a[4])
     p.diet = p.diet or prior.diet
-    for key in ("budget", "max_eta", "max_spice", "min_spice"):
+    search_preferences(turn, p, prior)
+    for key in ("budget", "max_eta"):
         values = [v for v in (getattr(p, key), getattr(prior, key)) if v is not None]
         if values:
-            setattr(p, key, (max if key == "min_spice" else min)(values))
+            setattr(p, key, min(values))
     return Plan.model_validate(p.model_dump())
 
 
@@ -249,14 +367,6 @@ def ground(text, p, prior):
         )
     ):
         p.intent = "order"
-    if (
-        p.intent in {"order", "discover"}
-        and re.search(r"\bspicy\b", text, re.I)
-        and not re.search(
-            r"less|not|mild|avoid|no spicy|isn't|without|non.spicy", text, re.I
-        )
-    ):
-        p.min_spice = max(4, p.min_spice or 0)
     if p.intent == "discover" and re.fullmatch(
         r"(?:something|anything)(?: (?:nice|good|tasty|delicious))?[.!?]*", text, re.I
     ):
@@ -312,6 +422,26 @@ def line(lang, key):
             "Please clarify your food restrictions and limit before I change anything.",
             "Pehle apni restrictions aur limit confirm karoge?",
             "पहले अपनी पाबंदियाँ और सीमा स्पष्ट करें।",
+        ),
+        "miss_dish": (
+            "The requested dish is unavailable under these limits. Other dishes that fit: {names}.",
+            "In limits mein yeh dish nahi mili. Yeh options fit hain: {names}.",
+            "इन शर्तों पर यह व्यंजन नहीं मिला। ये विकल्प उपलब्ध हैं: {names}।",
+        ),
+        "miss_spice": (
+            "The spice level rules out available matches. To change it, say “any spice level is fine”.",
+            "Spice level ki wajah se match nahi mila. Badalne ke liye “any spice level is fine” bol sakte hain.",
+            "तीखेपन की सीमा के कारण मेल नहीं मिला। इसे हटाने के लिए “any spice level is fine” लिखें।",
+        ),
+        "miss_cuisine": (
+            "The requested cuisine rules out available matches. You could try a different cuisine.",
+            "Is cuisine mein match nahi mila. Koi aur cuisine try karein?",
+            "इस प्रकार के खाने का मेल नहीं मिला। कोई और प्रकार आज़माएँ?",
+        ),
+        "miss_restaurant": (
+            "The requested restaurant rules out available matches. You could try another restaurant.",
+            "Is restaurant mein match nahi mila. Koi aur restaurant try karein?",
+            "इस रेस्तरां में मेल नहीं मिला। कोई और रेस्तरां आज़माएँ?",
         ),
         "none": (
             "No matching options. Which other dish would you like with the same restrictions?",

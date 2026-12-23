@@ -89,7 +89,7 @@ function Form({
         } catch (e) {
           set(explain(e));
         } finally {
-          await refresh();
+          await refresh("me", "cart", "me/preferences");
         }
       })}
     >

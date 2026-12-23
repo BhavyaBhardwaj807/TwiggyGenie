@@ -106,6 +106,7 @@ def main():
             if os.getenv("TWIGGY_PROFILE") == "before":
                 os.environ["DB_POOL_SIZE"] = "0"
             import journey
+
             from app.core.runtime import cfg, engine
             from scripts.seed import seed
             from tests.test_mcp import url as serve

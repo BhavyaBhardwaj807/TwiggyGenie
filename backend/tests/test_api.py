@@ -3,11 +3,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 import jwt
 import pytest
+from fastapi.testclient import TestClient
+
 from app.core.runtime import Error, cfg, engine
 from app.database.schema import orders
 from app.guardrails.service import check, eta
 from app.main import app
-from fastapi.testclient import TestClient
 
 base = dict(city="Bengaluru", diet="nonveg", allergens=[], budget=5000)
 item = dict(dish_id="D0001", quantity=1)
@@ -212,8 +213,9 @@ def test_bad_seed(tmp_path):
     import json
     from pathlib import Path
 
-    from scripts.seed import seed
     from sqlalchemy.orm import Session
+
+    from scripts.seed import seed
 
     d = json.loads(
         Path("../data/twiggy_genie_v1/dishes.json").read_text(encoding="utf8")
@@ -233,8 +235,9 @@ def test_bad_seed(tmp_path):
 
 
 def test_snapshot():
-    from app.database.schema import order_items
     from sqlalchemy.exc import DBAPIError
+
+    from app.database.schema import order_items
 
     c = user()
     c.post(items, json=item)

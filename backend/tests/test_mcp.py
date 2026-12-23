@@ -8,11 +8,12 @@ import httpx
 import jwt
 import pytest
 import uvicorn
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
+
 from app.core.runtime import cfg, engine
 from app.database.schema import orders
 from app.main import app
-from mcp import ClientSession
-from mcp.client.streamable_http import streamable_http_client
 
 pytestmark = pytest.mark.anyio
 

@@ -9,11 +9,11 @@ from contextlib import asynccontextmanager, contextmanager
 
 import httpx
 import pytest
+from pydantic import SecretStr
+
 from app.agent import client, policy, providers
 from app.agent.models import Plan, Turn
 from app.core.runtime import Error, cfg
-from pydantic import SecretStr
-
 from tests.test_agent import chat as chat
 from tests.test_mcp import headers, token
 from tests.test_mcp import url as url
@@ -215,8 +215,9 @@ def test_unclear_exclusion(chat, text):
 
 
 def test_db_snapshot_interruption(chat, monkeypatch):
-    from app.agent import context
     from sqlalchemy.exc import OperationalError
+
+    from app.agent import context
 
     def outage(*args):
         raise OperationalError("fixture", None, Exception())
