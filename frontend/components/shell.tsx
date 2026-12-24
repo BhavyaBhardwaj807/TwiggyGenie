@@ -24,6 +24,7 @@ import { Account, api, useMe, useData, useCart, explain } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import type { Summary } from "@/lib/types";
 import { listenForChanges } from "@/lib/cache";
+import { useSpeechSession } from "./voice";
 import { Brand } from "./brand";
 import { Button } from "./ui/button";
 import CartPanel from "./cart";
@@ -146,6 +147,7 @@ function Frame({ children }: { children: React.ReactNode }) {
     me = useMe(),
     qc = useQueryClient(),
     owner = useContext(Account);
+  useSpeechSession(owner);
   useEffect(() => listenForChanges(qc, owner), [qc, owner]);
   useEffect(() => {
     const c = new BroadcastChannel("twiggy-account");

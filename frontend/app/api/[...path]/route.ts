@@ -36,9 +36,28 @@ async function route(
   };
   if (!auth) headers.authorization = "Bearer " + jwt;
   try {
-    const body =
-      method === "GET" || method === "DELETE" ? undefined : await req.text();
-    if (body && body.length > 16384) return fail("INVALID_REQUEST", 413);
+    const upload = path === "voice/transcribe";
+    if (upload) headers["content-type"] = req.headers.get("content-type") ?? "";
+    const limit = upload ? 970000 : 65536;
+    let body: Blob | undefined;
+    if (req.body && method !== "GET" && method !== "DELETE") {
+      const reader = req.body.getReader();
+      const chunks: ArrayBuffer[] = [];
+      let bytes = 0;
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        bytes += value.byteLength;
+        if (bytes > limit) {
+          await reader.cancel();
+          return fail("INVALID_REQUEST", 413);
+        }
+        chunks.push(new Uint8Array(value).buffer);
+      }
+      body = new Blob(chunks);
+      if (!upload && (await body.text()).length > 16384)
+        return fail("INVALID_REQUEST", 413);
+    }
     const upstream = await fetch(
       backend + "/api/" + path + req.nextUrl.search,
       {
@@ -78,6 +97,7 @@ async function route(
       headers: {
         "Content-Type":
           upstream.headers.get("content-type") ?? "application/json",
+        "Server-Timing": upstream.headers.get("Server-Timing") ?? "",
         "Cache-Control": "private, no-store, no-transform",
         "X-Accel-Buffering": "no",
       },

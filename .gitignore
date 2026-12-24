@@ -86,3 +86,10 @@ Thumbs.db
 /screenshots/
 !/backend/.env.example
 !/frontend/.env.example
+
+# Local speech fixtures
+*.wav
+*.ogg
+*.mp3
+*.m4a
+*.flac

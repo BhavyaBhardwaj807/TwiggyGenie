@@ -35,6 +35,7 @@ import type {
 } from "@/lib/types";
 import { readEvents } from "@/lib/sse";
 import { Button } from "./ui/button";
+import { VoiceInput, Speak, queueReply, AutoSpeech } from "./voice";
 import { Mark } from "./brand";
 import { Food, Review, Trace } from "./results";
 import {
@@ -89,10 +90,12 @@ function Welcome({ start }: { start: (s: string) => void }) {
   );
 }
 function Bubble({
+  conversation,
   turn,
   send,
   active,
 }: {
+  conversation?: string;
   turn: Turn;
   send: (s: string) => void;
   active: boolean;
@@ -106,6 +109,9 @@ function Bubble({
         <Mark size={26} />
         <div>
           <strong>Genie</strong>
+          {conversation && (
+            <Speak conversation={conversation} message={turn.id} />
+          )}
           <Trace tools={turn.metrics.tools} />
           {turn.error ? (
             <p role="alert">{explain(turn.error)}</p>
@@ -259,6 +265,8 @@ export default function Chat({ id }: { id?: string }) {
             setStatus("");
             break;
           case "done":
+            if (data.updated && !part.error)
+              queueReply(owner, e.conversation_id, mid);
             committed = checkpoint(
               qc,
               owner,
@@ -339,6 +347,7 @@ export default function Chat({ id }: { id?: string }) {
             messages.map((t) => (
               <Bubble
                 key={t.id}
+                conversation={id}
                 turn={t}
                 active={latest === t && !busy}
                 send={send}
@@ -370,6 +379,11 @@ export default function Chat({ id }: { id?: string }) {
             void send(draft.trim());
           }}
         >
+          <VoiceInput
+            key={(id ?? "new") + (latest?.id ?? "")}
+            disabled={busy || !!draft || (!!id && !thread)}
+            send={send}
+          />
           <textarea
             aria-label="Message Genie"
             ref={input}
@@ -398,9 +412,12 @@ export default function Chat({ id }: { id?: string }) {
           </Button>
         </form>
         <small aria-live="polite">
-          {busy
-            ? "Working on your request…"
-            : "Review your bag before confirming. No real payment."}
+          <AutoSpeech /> ·{" "}
+          {busy ? (
+            <span>Working on your request…</span>
+          ) : (
+            "Voice is processed by Sarvam AI. Review before confirming. No real payment."
+          )}
         </small>
       </div>
     </main>

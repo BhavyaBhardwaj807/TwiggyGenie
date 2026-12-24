@@ -1,0 +1,97 @@
+{
+  "event": "simulation_failed",
+  "chain": [
+    {
+      "type": "OperationalError",
+      "code": null,
+      "frames": [
+        [
+          "<stdin>",
+          12,
+          "<module>"
+        ],
+        [
+          "service.py",
+          23,
+          "tick"
+        ],
+        [
+          "service.py",
+          14,
+          "advance"
+        ],
+        [
+          "runtime.py",
+          152,
+          "change"
+        ],
+        [
+          "session.py",
+          2373,
+          "execute"
+        ],
+        [
+          "session.py",
+          2280,
+          "_execute_internal"
+        ],
+        [
+          "base.py",
+          1464,
+          "execute"
+        ],
+        [
+          "elements.py",
+          526,
+          "_execute_on_connection"
+        ],
+        [
+          "base.py",
+          1686,
+          "_execute_clauseelement"
+        ],
+        [
+          "base.py",
+          1891,
+          "_execute_context"
+        ],
+        [
+          "base.py",
+          2019,
+          "_exec_single_context"
+        ],
+        [
+          "base.py",
+          2381,
+          "_handle_dbapi_exception"
+        ],
+        [
+          "base.py",
+          2000,
+          "_exec_single_context"
+        ],
+        [
+          "default.py",
+          964,
+          "do_execute"
+        ]
+      ]
+    },
+    {
+      "type": "OperationalError",
+      "code": "SQLITE_BUSY",
+      "frames": [
+        [
+          "base.py",
+          2000,
+          "_exec_single_context"
+        ],
+        [
+          "default.py",
+          964,
+          "do_execute"
+        ]
+      ]
+    }
+  ]
+}

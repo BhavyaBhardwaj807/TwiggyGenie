@@ -2,7 +2,9 @@ import json
 import logging
 import threading
 import time
-from contextlib import asynccontextmanager
+import traceback
+from contextlib import asynccontextmanager, contextmanager
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Query, Request
@@ -38,17 +40,43 @@ from app.users.service import (
     profile,
     update,
 )
+from app.voice import voice
 
 log = logging.getLogger("uvicorn.error")
+
+
+def simulation_error(exc):
+    # Exclude SQL, parameters, exception messages, source lines and local values.
+    chain = []
+    while exc:
+        chain.append(
+            dict(
+                type=type(exc).__name__,
+                code=getattr(exc, "sqlite_errorname", None)
+                or getattr(exc, "sqlstate", None),
+                frames=[
+                    (Path(f.filename).name, f.lineno, f.name)
+                    for f in traceback.extract_tb(exc.__traceback__)
+                ],
+            )
+        )
+        exc = exc.__cause__ or exc.__context__
+    return dict(event="simulation_failed", chain=chain)
+
+
+def simulation_step():
+    # Use the same SQLite writer reservation as request transactions. PostgreSQL
+    # continues to use row-level FOR UPDATE SKIP LOCKED in tick.
+    with contextmanager(db)() as session:
+        tick(session)
 
 
 def worker(stop):
     while not stop.wait(1):
         try:
-            with Session(engine) as s, s.begin():
-                tick(s)
-        except SQLAlchemyError:
-            log.error('{"event":"simulation_failed"}')
+            simulation_step()
+        except SQLAlchemyError as exc:
+            log.error(json.dumps(simulation_error(exc)))
 
 
 @asynccontextmanager
@@ -63,13 +91,14 @@ async def lifespan(app):
             yield
     finally:
         stop.set()
-    if thread.is_alive():
-        thread.join(2)
+        if thread.is_alive():
+            thread.join()
 
 
 app = FastAPI(title="Twiggy Genie", lifespan=lifespan)
 app.add_route("/mcp", endpoint)
 app.include_router(router)
+app.include_router(voice)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cfg.cors_origins,

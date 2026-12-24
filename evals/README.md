@@ -124,3 +124,11 @@ The [snapshot index](public-evidence/INDEX.md) links sanitized historical runs. 
 ## Browser performance
 
 See [chat request counts, latency samples and PostgreSQL replay](CHAT_PERFORMANCE.md) for the controlled before-and-after comparison and browser reproduction commands.
+
+## Phase 6 speech
+
+See [synthetic and live browser voice evaluation](VOICE.md) for reproducible commands, real provider measurements and limits.
+
+## Phase 6.1 release checks
+
+The original synthetic voice suite reached 21/22 tasks (previously 19/22). The separate held-out set reached 11/12. Both ordinal misses required clarification. These results do not establish physical microphone or regional accent reliability. See the [release report](RELEASE61.md) and [human speaker checklist](MICROPHONE.md). Recording sends audio to Sarvam, and playback sends assistant text. Provider retention terms require review before public use.

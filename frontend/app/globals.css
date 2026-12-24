@@ -1367,3 +1367,17 @@ progress::-webkit-progress-value {
     scroll-behavior: auto !important;
   }
 }
+
+.voiceMic,.speak button,.voiceBox button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:36px;color:#a03813;border-radius:18px;background:var(--peach);cursor:pointer}
+.voiceMic{margin-bottom:5px}
+.voiceMic:disabled{opacity:.45}
+.speak{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:middle}
+.speak button{background:transparent;min-height:30px;min-width:30px}
+.speak button:hover,.voiceMic:hover{background:var(--peach)}
+.composer form:has(.voiceBox){flex-wrap:wrap}
+.voiceBox{display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:100%;font-size:13px}
+.voiceBox span,.voiceBox textarea{flex-basis:100%}
+.voiceBox button{padding:6px 12px;font-weight:600}
+.voiceBox meter{width:84px}
+.voiceBox textarea{border:1px solid #cead97;border-radius:12px}
+.voiceBox:has(meter) span{color:#b52618;font-weight:bold}

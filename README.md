@@ -1,5 +1,33 @@
 # Twiggy Genie
 
+## Phase 6 voice ordering
+
+Use Chrome on localhost, 127.0.0.1 or HTTPS and allow microphone access for this site. Start with an empty composer. Tap the mic, speak, stop, check the transcript and press **Send reviewed transcript**. Retry records a new clip and discard sends nothing. Verify names, negation, allergies, quantities and budgets every time. Switch freely between typed and reviewed speech. Text still works when voice fails.
+
+Recording ends after 25 seconds or when stopped or cancelled. The browser converts audio to mono WAV. Sarvam AI processes clips and short spoken summaries. Twiggy Genie does not retain raw recordings in application storage. This makes no guarantee about Sarvam retention. Submitted transcripts become ordinary chat messages. Do not speak credentials. The speaker control reads an assistant summary. Automatic playback is opt-in. Audio itself never approves checkout.
+
+### Existing Windows workspace
+
+After the [clean setup](#clean-setup-in-windows-powershell), use the same development servers. In PowerShell at the repository root update dependencies and run voice tests against isolated fixtures with the authorized dataset installed. Keep the existing backend/.env and add missing options from [the example](backend/.env.example). Set SARVAM_ENABLED and VOICE_ENABLED true. Use the backend SARVAM_API_KEY and AI Credits LLM_API_KEY. Do not set them in browser configuration.
+
+~~~powershell
+$env:Path="$PWD\.venv311\Scripts;$env:Path"
+python -m pip install -r backend/requirements.txt
+Set-Location frontend
+npm.cmd ci
+npm.cmd run build
+npm.cmd run test:e2e
+Set-Location ..
+~~~
+
+The [voice evaluation guide](evals/VOICE.md) covers live tests, costs, timing and limitations. [Recording](specs/voice-ordering/SPEC.md) and [speech](specs/spoken-assistant-responses/SPEC.md) describe the contracts. Existing checkout requires review and two distinct approvals above ₹2,000.
+
+### Shared meals and context
+
+Try “We are four people. Two are vegetarian, one is Jain, and one eats eggs. Total budget is ₹1200.” Choose one suggestion to add four portions. For explicit subgroup preferences try “Group of 3. Two are veg without peanuts prefer mild, one is Jain. Budget 600”. Use an empty bag. The [group grammar](specs/group-ordering/SPEC.md) supports one shared compatible meal, with the owner's stricter constraints preserved.
+
+[Context ranking](specs/context-aware-recommendations/SPEC.md) uses Indian city time. Optional WEATHER_ENABLED=true sends only rounded city-centre coordinates to [Open-Meteo](https://open-meteo.com/en/docs). Weather is off by default. Results continue without it when unavailable. Review provider usage and attribution terms before deployment.
+
 [Phase 5.1 evidence](evals/PHASE51.md) records 39/40 live cases. O06 missed the required explanation. The separate X3 language case stopped on conflicting translations. These measurements used local fixtures.
 
 **New checkout** — Read the [dataset requirements](data/README.md) and follow [clean setup](#clean-setup-in-windows-powershell) before starting the frontend in a second terminal. The first startup block below is only for an existing pgserver installation.
@@ -305,3 +333,7 @@ The [serial controlled reference](evals/public-evidence/20261222T013053770732-co
 The [release report](evals/PHASE51.md) and [reproduction commands](evals/README.md#phase-51-reproducibility) preserve the historical Phase 5 comparisons. The new complete live run handled 39/40 requests including 17/17 feasible, 16/17 infeasible and 6/6 clarification-only. Mean latency was 4.06 s and p95 was 8.76 s. No mandatory violations were detected. The separate language probe passed H13 and failed X3 safely on translation disagreement. The expanded controlled suite passed 133/134 on first exposure and 134/134 in regression. All 32 direct MCP scenarios passed.
 
 The Windows local database pool change eliminated the observed account timeouts in the repeat experiment. All 864 measured operations passed including six 20-user bursts. Single-connection queuing limits parallel SQL throughput. This local result is not a production capacity estimate.
+
+## Phase 6.1 release checks
+
+The original synthetic voice suite reached 21/22 tasks (previously 19/22). The separate held-out set reached 11/12. Both ordinal misses required clarification. These results do not establish physical microphone or regional accent reliability. See the [release report](evals/RELEASE61.md) and [human speaker checklist](evals/MICROPHONE.md). Recording sends audio to Sarvam, and playback sends assistant text. Provider retention terms require review before public use.

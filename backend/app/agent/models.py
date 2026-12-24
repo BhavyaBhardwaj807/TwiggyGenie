@@ -2,6 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from app.agent.party import Party
 from app.guardrails.service import Diet, normalize
 from app.mcp.models import Cart, Dish, Restaurant, Summary
 
@@ -90,6 +91,7 @@ class Turn(BaseModel):
 
 
 class State(BaseModel):
+    group: Party | None = None
     conversation_id: str
     user_id: str
     stage: Literal[

@@ -6,7 +6,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 
 from app.agent import context as memory_context
-from app.agent import policy, providers
+from app.agent import party, policy, providers, weather
 from app.agent.models import Pending, Plan, Recommendation
 from app.core.runtime import Error, cfg
 from app.mcp.models import Cart, Dish
@@ -94,6 +94,9 @@ class Workflow:
         elif (
             t.language != "en"
             and not policy.cart_phrase(t.original)
+            and not policy.filter_only(t.original)
+            and not policy.exclusion_only(t.original)
+            and not policy.blocked(t.original)
             and cfg.sarvam_enabled
             and cfg.sarvam_api_key.get_secret_value()
         ):
@@ -139,7 +142,29 @@ class Workflow:
             t.intent = "reject"
             t.reply = self.say("stop")
             return END
-        if t.original == "Review my cart":
+        if exclusions := policy.exclusion_only(t.original):
+            t.intent = "clarify"
+            active = self.s.active
+            active.allergens = sorted(set(active.allergens) | exclusions)
+            return self.clarification(
+                "इनसे बचेंगे। क्या ढूँढूँ?"
+                if t.language == "hi"
+                else "I'll exclude "
+                + ", ".join(sorted(exclusions))
+                + " from searches. What should I find?",
+                reason="allergy",
+            )
+        if policy.past_selection(t.original):
+            index = policy.reference_index(t.original)
+            t.intent = "clarify"
+            if index is not None and index < len(self.s.options):
+                return self.clarification(
+                    f"Did you mean to add {self.s.options[index].name}? Nothing changed. Say ‘add the {['first', 'second'][index]} one’ to add it.",
+                    keep_options=True,
+                    reason="which",
+                )
+            return self.ask("which")
+        if policy.clean(t.original) == "review my cart":
             t.intent = "preview"
             return "preview"
         return "extract"
@@ -150,6 +175,37 @@ class Workflow:
         context = await memory_context.build(s, self.profile, self.call, self.previous)
         t.metrics.context_ms = (time.monotonic() - started) * 1000
         self.preferences = context["preferences"]
+        try:
+            group = party.parse(t.original)
+        except ValueError:
+            return self.clarification(
+                "Please specify every subgroup, dietary needs and a shared budget. I can offer one compatible dish from one restaurant."
+            )
+        if group:
+            if s.cart.items:
+                return self.clarification(
+                    "Your bag already contains items. Clear it first to plan one shared meal from one restaurant."
+                )
+            budget = min(
+                group.budget, s.active.budget or group.budget, s.cart.constraints.budget
+            )
+            p = Plan(
+                intent="discover",
+                quantity=group.portions,
+                budget=budget,
+                diet=group.diet,
+                allergens=group.allergens,
+            )
+            t.intent = "discover"
+            # Intersect with the previous safety envelope, not with food words
+            # from another subgroup's soft preference.
+            self.p = policy.reconcile(
+                t.model_copy(update={"original": "", "normalized": ""}), p, s.active
+            )
+            s.active = self.p
+            s.group = group
+            s.question = None
+            return "resolve"
         action = policy.cart_phrase(t.original)
         if action:
             items = s.cart.items
@@ -221,8 +277,28 @@ class Workflow:
             or (self.p.diet and self.p.diet not in s.cart.constraints.diets)
         ):
             return self.ask("conflict")
+        if s.group and p.intent in {"discover", "menu", "restaurant", "order"}:
+            if p.intent == "order" and (
+                s.cart.items or (p.quantity not in (None, 1, s.group.portions))
+            ):
+                return self.clarification(
+                    "This group needs one shared meal. Clear the bag before choosing a different option."
+                )
+            self.p.quantity = s.group.portions
+        if s.group and p.intent in {"replace", "quantity"}:
+            return self.clarification(
+                "Keep one portion per person. Clear the bag to change the group size."
+            )
         s.active = self.p
         return "resolve"
+
+    def clarification(self, text, keep_options=False, reason="group"):
+        if not keep_options:
+            self.s.options = []
+        self.t.metrics.clarifications += 1
+        self.s.question = self.t.reply = text
+        self.emit("clarification_required", text=text, reason=reason)
+        return END
 
     async def resolve(self):
         p, s, t = self.p, self.s, self.t
@@ -302,6 +378,10 @@ class Workflow:
             - (s.cart.total if p.intent in ("order", "replace") else 0)
             + (target.quantity * target.price if target else 0)
         )
+        if s.group and free < qty:
+            return self.clarification(
+                "The shared budget cannot cover one portion per person. Try a smaller group in a new chat."
+            )
         if free < qty:
             raise Error("BUDGET_EXCEEDED")
         filters = dict(
@@ -348,6 +428,36 @@ class Workflow:
                 pairs = [(menu["restaurant"], d) for d in menu["dishes"]]
             else:
                 pairs = [(r, r["matching_dish"]) for r in found]
+        alternative = None
+        if (
+            not pairs
+            and not rid
+            and not s.group
+            and p.intent == "discover"
+            and not selected
+            and filters.get("allergens")
+            and not p.restaurant
+        ):
+            # A stray leading word can obscure a dish. Offer a literal suffix
+            # as a question only, retaining every safety filter.
+            phrase = re.fullmatch(
+                r"[a-zA-Z]{3,20} ([a-zA-Z -]{3,40}) without (?:peanuts?|gluten|dairy|soy|eggs?)",
+                policy.clean(original),
+            )
+            if phrase and len(t.metrics.tools) < cfg.agent_max_tool_calls:
+                candidate = phrase[1].strip()
+                found = (
+                    await self.call(
+                        "search_restaurants", **{**filters, "dish_name": candidate}
+                    )
+                )["restaurants"]
+                pairs = [
+                    (r, r["matching_dish"])
+                    for r in found
+                    if candidate in r["matching_dish"]["name"].lower()
+                ]
+                if pairs:
+                    alternative = candidate
         # Discovery returns only the fastest match per venue. Ask MCP for preferred
         # IDs as well, retaining all current filters and leaving room for checkout.
         if (
@@ -413,15 +523,34 @@ class Workflow:
                 and p.intent in ("discover", "restaurant", "order")
             ):
                 detail += await self.explain_miss(filters)
+            if s.group:
+                detail += f"No single restaurant has a shared option for {s.group.portions} portions under these restrictions. Try another dish. "
             t.reply = s.question = detail + question
             t.metrics.clarifications += 1
             self.emit("clarification_required", text=t.reply, reason="none")
             return END
+        meal = climate = None
+        if p.intent == "discover" and not (
+            p.dish or p.cuisine or p.restaurant or p.high_rating or selected
+        ):
+            meal = party.meal(self.profile["city"])
+            climate = await weather.hint(self.profile["city"])
+
+            def contextual(pair):
+                return sum(
+                    any(term in pair[1]["name"].lower() for term in signal[1])
+                    for signal in (meal, climate)
+                    if signal
+                )
+
+            pairs.sort(key=contextual, reverse=True)
         if self.preferences:
             pairs.sort(
                 key=lambda pair: memory_context.rank(pair, self.preferences),
                 reverse=True,
             )
+        if s.group:
+            pairs.sort(key=lambda x: party.score(s.group, x), reverse=True)
         if p.high_rating:
             pairs.sort(key=lambda x: -x[1]["rating"])
         r, d = pairs[0]
@@ -430,6 +559,14 @@ class Workflow:
         if p.intent not in ("order", "replace"):
             for venue, dish in pairs[:5]:
                 reasons = []
+                if climate and any(term in dish["name"].lower() for term in climate[1]):
+                    reasons.append("Suggested for " + climate[0] + " · Open-Meteo")
+                if meal and any(term in dish["name"].lower() for term in meal[1]):
+                    reasons.append("Suggested for " + meal[0])
+                if s.group:
+                    reasons.append(
+                        f"{qty} portions · ₹{dish['price'] * qty} total · {s.group.diet} compatible"
+                    )
                 for pref in self.preferences:
                     k, value = pref["kind"], pref["value"]
                     if (
@@ -455,6 +592,13 @@ class Workflow:
                 "recommendations", items=[row.model_dump() for row in t.recommendations]
             )
             t.reply = self.say("options")
+            if alternative:
+                t.reply = s.question = (
+                    f"Did you mean {alternative}? These matches keep your exclusions. Nothing was added."
+                )
+                t.metrics.clarifications += 1
+            if s.group:
+                t.reply = f"{s.group.people} people ({s.group.label()}). Choose one shared dish, {qty} portions, up to ₹{budget} total. Add selects all {qty} portions."
             return END
         self.choice = Dish.model_validate(d)
         return "edit"
@@ -499,6 +643,7 @@ class Workflow:
         if p.intent == "clear":
             result = await self.call("clear_cart")
             s.active = Plan(intent="clear")
+            s.group = None
             s.last_dish = None
         elif p.intent == "order":
             limit = min(
@@ -559,6 +704,19 @@ class Workflow:
         data = await self.call("preview_order")
         pending = Pending.model_validate(data)
         c = pending.summary
+        if set(self.s.active.allergens) - set(c.constraints.allergens):
+            return self.ask("allergy")
+        group = self.s.group
+        if group and (
+            len(c.items) != 1
+            or c.items[0].quantity != group.portions
+            or group.diet not in c.constraints.diets
+            or set(group.allergens) - set(c.constraints.allergens)
+            or c.total > group.budget
+        ):
+            return self.clarification(
+                "This bag does not match the group. Clear it and choose one compatible shared dish."
+            )
         if (self.s.active.max_eta and c.eta > self.s.active.max_eta) or (
             self.s.active.budget and c.total > self.s.active.budget
         ):
@@ -590,6 +748,7 @@ class Workflow:
         s.order_id = result["order_id"]
         s.cart = None
         s.active = Plan(intent="clarify")
+        s.group = None
         self.stage("ORDER_PLACED")
         self.t.order_id = s.order_id
         self.emit("order_placed", **result)

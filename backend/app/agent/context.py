@@ -167,6 +167,8 @@ async def build(state, user, call, workflow):
     state.cart = cart
     profile, prefs, past = await run_in_threadpool(snapshot, user["id"], cart)
     active = state.active.model_dump(exclude={"dish", "restaurant", "cuisine"})
+    if state.group:
+        active["group"] = state.group.model_dump()
     active["topics"] = facts(
         " ".join(
             x or ""

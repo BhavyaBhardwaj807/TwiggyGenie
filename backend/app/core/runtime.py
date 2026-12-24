@@ -60,6 +60,15 @@ class Settings(BaseSettings):
 
     llm_input_per_million: NonNegativeFloat | None = None
     llm_output_per_million: NonNegativeFloat | None = None
+    weather_enabled: bool = False
+    voice_enabled: bool = True
+    sarvam_stt_model: str = "saaras:v4"
+    sarvam_tts_model: str = "bulbul:v3"
+    sarvam_speaker: str = "shubh"
+    voice_timeout: float = Field(15, ge=1, le=60)
+    voice_seconds: int = Field(25, ge=1, le=30)
+    voice_bytes: int = Field(960044, ge=1000, le=960044)
+    voice_per_minute: int = Field(24, ge=1, le=120)
     sarvam_enabled: bool = True
     sarvam_api_key: SecretStr = SecretStr("")
     sarvam_translation_model: str = "mayura:v1"
