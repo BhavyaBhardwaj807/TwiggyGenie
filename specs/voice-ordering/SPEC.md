@@ -14,7 +14,7 @@ Use getUserMedia, MediaRecorder, an audio meter, a timer and browser conversion 
 
 ## Business rules
 
-Only the separate Send reviewed transcript button submits speech. A transcript cannot place an order. The existing server owns preview expiry, conversation and version binding, replay checks, high-value second approval and revalidation. Speech recognition is not identity verification. Use HTTPS or localhost. Notify users of Sarvam processing.
+Append speech to the existing composer, preserving unsent text. Only Send or Enter submits the edited draft. A transcript cannot place an order. The existing server owns preview expiry, conversation and version binding, replay checks, high-value second approval and revalidation. Speech recognition is not identity verification. Use HTTPS or localhost. Notify users of Sarvam processing.
 
 ## API contracts
 

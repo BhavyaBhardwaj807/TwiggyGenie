@@ -25,6 +25,7 @@ def search(s, u, f, key=None, include_match=False):
     for col, val in [
         (r.c.id, key),
         (d.c.id, f.dish_id),
+        (d.c.veg_type, f.veg_type),
         (r.c.city, f.city),
         (r.c.cuisine, f.cuisine),
         (r.c.is_open, f.is_open),

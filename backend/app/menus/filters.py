@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import Field, field_validator
 
 from app.guardrails.service import Diet, normalize
@@ -10,6 +12,7 @@ class Filters(Input):
     dish_id: str | None = None
     dish_name: str = ""
     cuisine: str | None = None
+    veg_type: Literal["veg", "egg", "nonveg"] | None = None
     diet: Diet | None = None
     jain: bool = False
     allergens: list[str] = []

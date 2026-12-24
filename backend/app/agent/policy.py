@@ -70,6 +70,24 @@ def uncertain_allergy(text):
     )
 
 
+def requested_kind(text):
+    """A dish category is narrower than the set permitted by a profile."""
+    t = clean(text)
+    if re.search(
+        r"\b(no|not|avoid|exclude|without|don't|nahi|nahin|mat|bina|except|only veg|or|and)\b|नहीं|बिना|मत |और|या ",
+        t,
+    ):
+        return None
+    if re.search(r"\bnon[ -]?veg(?:etarian)?\b|नॉन[ -]?वेज|मांसाहारी", t):
+        return "nonveg"
+    if re.fullmatch(
+        r"(?:show me |show |find |suggest |i want )?(?:some )?eggs?(?: dishes| options| food| meals)?(?: please)?",
+        t,
+    ):
+        return "egg"
+    return None
+
+
 def signals(text):
     t = (
         text.lower()
@@ -500,9 +518,9 @@ def line(lang, key):
             "तीखेपन की सीमा के कारण मेल नहीं मिला। इसे हटाने के लिए “any spice level is fine” लिखें।",
         ),
         "miss_cuisine": (
-            "The requested cuisine rules out available matches. You could try a different cuisine.",
-            "Is cuisine mein match nahi mila. Koi aur cuisine try karein?",
-            "इस प्रकार के खाने का मेल नहीं मिला। कोई और प्रकार आज़माएँ?",
+            "I couldn’t find {cuisine} food in {city} matching your filters ({diet}). Would you like to see these alternatives from other cuisines? {names}",
+            "{city} mein aapke filters ({diet}) ke saath {cuisine} nahi mila. Doosri cuisines se ye options dikhaun? {names}",
+            "{city} में आपकी शर्तों ({diet}) के हिसाब से {cuisine} खाना नहीं मिला। क्या मैं दूसरे व्यंजनों के ये विकल्प दिखाऊँ? {names}",
         ),
         "miss_restaurant": (
             "The requested restaurant rules out available matches. You could try another restaurant.",

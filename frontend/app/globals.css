@@ -1368,16 +1368,43 @@ progress::-webkit-progress-value {
   }
 }
 
-.voiceMic,.speak button,.voiceBox button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:36px;color:#a03813;border-radius:18px;background:var(--peach);cursor:pointer}
-.voiceMic{margin-bottom:5px}
-.voiceMic:disabled{opacity:.45}
-.speak{display:inline-flex;align-items:center;gap:4px;margin-left:8px;vertical-align:middle}
-.speak button{background:transparent;min-height:30px;min-width:30px}
-.speak button:hover,.voiceMic:hover{background:var(--peach)}
-.composer form:has(.voiceBox){flex-wrap:wrap}
-.voiceBox{display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:100%;font-size:13px}
-.voiceBox span,.voiceBox textarea{flex-basis:100%}
-.voiceBox button{padding:6px 12px;font-weight:600}
-.voiceBox meter{width:84px}
-.voiceBox textarea{border:1px solid #cead97;border-radius:12px}
-.voiceBox:has(meter) span{color:#b52618;font-weight:bold}
+
+.composer form{position:relative;gap:8px;align-items:center}
+.voiceMic,.speak button,.voiceStatus button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;color:#913811;border-radius:50%;background:var(--peach);cursor:pointer}
+.voiceMic[aria-pressed=false]{background:#f4f2ed;color:#615b54}
+.voiceMic[aria-pressed=true],.voiceMic[aria-label="Stop recording"]{background:#b44118;color:white}
+.voiceMic:disabled{opacity:.5}
+.speak,.cartDecision{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;vertical-align:middle}
+.cartDecision{gap:8px;margin-top:8px}
+.speak{margin-left:8px}
+.speak button{background:transparent;min-height:30px;min-width:30px;font-size:12px}
+.speak button:hover,.voiceMic:hover{box-shadow:0 0 0 2px #ebad90}
+.voiceStatus{position:absolute;bottom:100%;left:6px;right:6px;display:flex;align-items:center;gap:6px;padding:0 6px;background:var(--peach);border-radius:12px;color:#862d10;font-size:13px}
+.voiceStatus button{margin-left:auto;min-height:30px;min-width:30px}
+.voiceStatus meter{width:48px}
+.composer form:has(.voiceStatus){padding-top:36px}
+.composer .voiceStatus{top:4px;bottom:auto}
+@media(max-width:540px){.composer form{gap:4px;padding:8px}.composer textarea{font-size:16px}.voiceMic{min-width:36px;min-height:36px}.composer form:has(.voiceStatus){padding-top:46px}}
+
+.safe button, .restrictionForm button[type="button"] {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 4px;
+}
+.restrictionForm { padding: 24px 0; font-size: 14px; }
+.restrictionForm .choices label { padding: 8px; }
+.restrictionForm .btn { width: 100%; margin: 10px 0; }
+.restrictionForm p { font-size: 13px; }
+.drawer .restrictionForm { padding-top: 52px; }
+
+.restrictionForm .removeAllergies {
+  flex-direction: row;
+  align-items: center;
+  color: #913811;
+}
+
+.otherBags,.otherBags>div{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.otherBags p,.otherBags small{font-size:13px;line-height:1.5;margin:5px 0 10px}
+.cartBody:has(.otherBags) .emptyBag{min-height:0;height:auto;padding:12px}

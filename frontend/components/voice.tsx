@@ -1,11 +1,17 @@
 "use client";
-import { useContext, useEffect, useRef, useState } from "react";
-import { Mic, Volume2, Pause, Play, Square, VolumeX } from "lucide-react";
+import {
+  createContext,
+  useSyncExternalStore,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { Mic, Volume2, Pause, Play, Square, VolumeX, X } from "lucide-react";
 import { Account, request } from "@/lib/api";
 
 let recording = false;
-let active: object | undefined;
-let silence: (() => void) | undefined;
+
 const micError =
   "Microphone unavailable. Check permission and HTTPS, or type instead.";
 
@@ -61,17 +67,17 @@ function release(s: Session) {
 
 export function VoiceInput({
   disabled,
-  send,
+  insert,
 }: {
   disabled: boolean;
-  send: (text: string) => void;
+  insert: (text: string) => void;
 }) {
+  const player = useContext(Speech)!;
   const owner = useContext(Account),
     session = useRef<Session | null>(null),
     meter = useRef<HTMLMeterElement>(null);
   const [state, set] = useState("idle"),
     [seconds, elapsed] = useState(0),
-    [text, edit] = useState(""),
     [note, notify] = useState("");
   useEffect(
     () => () => {
@@ -90,14 +96,14 @@ export function VoiceInput({
       release(s);
     }
     session.current = null;
-    edit("");
+
     notify("");
     set("idle");
     elapsed(0);
   }
   async function start() {
     discard();
-    silence?.();
+    player.stop();
     recording = true;
     const s: Session = { abort: new AbortController() };
     session.current = s;
@@ -150,13 +156,9 @@ export function VoiceInput({
           const data = await r.json();
           if (!r.ok) throw Error(data.error?.code);
           if (s.abort.signal.aborted) return;
-          edit(data.text);
-          notify(
-            (data.language ?? "Language unknown") +
-              (data.warnings.length ? " · Uncertain language" : "") +
-              " · Check allergies, quantity and price before sending.",
-          );
-          set("review");
+          if (typeof data.text !== "string" || !data.text.trim()) throw Error();
+          insert(data.text.trim());
+          discard();
         } catch (e) {
           if (!s.abort.signal.aborted) {
             notify(
@@ -188,235 +190,271 @@ export function VoiceInput({
       }
     }
   }
-  if (state === "idle")
-    return (
+  const capturing = state === "recording";
+  return (
+    <>
       <button
         type="button"
         className="voiceMic"
-        disabled={disabled}
-        title="Record up to 25 seconds · Audio processed by Sarvam AI"
-        aria-label="Record voice"
-        onClick={start}
+        disabled={
+          disabled || !(capturing || state === "idle" || state === "error")
+        }
+        title={
+          capturing
+            ? "Stop recording"
+            : "Record up to 25 seconds · Audio processed by Sarvam AI"
+        }
+        aria-label={capturing ? "Stop recording" : "Record voice"}
+        onClick={capturing ? () => release(session.current!) : start}
       >
-        <Mic size={20} />
+        {capturing ? (
+          <Square size={16} fill="currentColor" />
+        ) : (
+          <Mic size={20} />
+        )}
       </button>
-    );
-  return (
-    <section className="voiceBox" aria-label="Voice review">
-      <span role="status">
-        {state === "permission"
-          ? "Requesting microphone…"
-          : state === "recording"
-            ? "● Recording " + seconds + "s / 25s"
-            : state === "processing"
-              ? "Transcribing with Sarvam AI…"
-              : note}
-      </span>
-      {state === "recording" && (
-        <>
-          <meter ref={meter} aria-label="Microphone level" min={0} max={160} />
-          <button type="button" onClick={() => release(session.current!)}>
-            Stop recording
-          </button>
-        </>
-      )}
-      {state === "review" && (
-        <>
-          <textarea
-            aria-label="Review transcript"
-            maxLength={1000}
-            value={text}
-            onChange={(e) => edit(e.target.value)}
-          />
+      {state !== "idle" && (
+        <span className="voiceStatus" role="status">
+          {capturing ? (
+            <>
+              <meter
+                ref={meter}
+                aria-label="Microphone level"
+                min={0}
+                max={160}
+              />{" "}
+              Recording {seconds}s
+            </>
+          ) : state === "permission" ? (
+            "Requesting microphone…"
+          ) : state === "processing" ? (
+            "Transcribing…"
+          ) : (
+            note
+          )}
           <button
             type="button"
-            disabled={disabled || !text.trim()}
-            onClick={() => {
-              const value = text.trim();
-              discard();
-              send(value);
-            }}
+            aria-label="Cancel"
+            title="Cancel"
+            onClick={discard}
           >
-            Send reviewed transcript
+            <X size={16} />
           </button>
-        </>
+        </span>
       )}
-      {(state === "review" || state === "error") && (
-        <button type="button" onClick={start}>
-          Retry recording
-        </button>
-      )}
-      <button type="button" onClick={discard}>
-        {state === "review" ? "Discard" : "Cancel"}
-      </button>
-    </section>
+    </>
   );
 }
 
-// Remember opt-in only for this mounted account. Never autoplay history.
-let opted = "";
-let queued = "";
-export function queueReply(
-  owner: string,
-  conversation: string,
-  message: string,
-) {
-  queued = opted === owner ? [owner, conversation, message].join("/") : "";
+type Track = { conversation: string; message: string };
+type Status =
+  "idle" | "loading" | "playing" | "paused" | "ended" | "blocked" | "error";
+type Snapshot = {
+  enabled: boolean;
+  current?: Track;
+  status: Status;
+  muted: boolean;
+};
+const initial: Snapshot = { enabled: false, status: "idle", muted: false };
+
+// One player per authenticated shell. Only SSE completion enqueues speech.
+export class Player {
+  constructor(readonly owner: string) {}
+  listeners = new Set<() => void>();
+  subscribe = (fn: () => void) => {
+    this.listeners.add(fn);
+    return () => {
+      this.listeners.delete(fn);
+    };
+  };
+  state = initial;
+  snapshot = () => this.state;
+  update(patch: Partial<Snapshot>) {
+    this.state = { ...this.state, ...patch };
+    this.listeners.forEach((fn) => fn());
+  }
+  queue: Track[] = [];
+  seen = new Set<string>();
+  // Keep a small, conversation-local replay cache. Never persist audio.
+  clips = new Map<string, Blob>();
+  scope?: string;
+  reset() {
+    this.stop();
+    this.seen.clear();
+    this.clips.clear();
+    this.scope = undefined;
+  }
+  audio?: HTMLAudioElement;
+  abort?: AbortController;
+  automatic = false;
+  get key() {
+    return "twiggy.speech." + this.owner;
+  }
+  restore() {
+    try {
+      this.update({ enabled: localStorage.getItem(this.key) === "1" });
+    } catch {
+      /* Session only. */
+    }
+  }
+  toggle() {
+    const enabled = !this.state.enabled;
+    this.update({ enabled });
+    try {
+      localStorage.setItem(this.key, enabled ? "1" : "0");
+    } catch {
+      /* Storage may be disabled. */
+    }
+    if (!enabled) {
+      this.queue = [];
+      if (this.automatic) this.stop();
+    }
+  }
+  stop() {
+    this.queue = [];
+    this.release();
+    this.update({ current: undefined, status: "idle", muted: false });
+  }
+  release() {
+    this.abort?.abort();
+    if (this.audio) {
+      this.audio.onended = null;
+      this.audio.pause();
+      URL.revokeObjectURL(this.audio.src);
+      this.audio = undefined;
+    }
+  }
+  enqueue(track: Track) {
+    const key = track.conversation + "/" + track.message;
+    if (!this.state.enabled || this.seen.has(key) || recording) return;
+    this.seen.add(key);
+    this.queue.push(track);
+    this.next();
+  }
+  next() {
+    if (["playing", "loading", "paused"].includes(this.state.status)) return;
+    const track = this.queue.shift();
+    if (track) void this.play(track, true);
+  }
+  toggleMute() {
+    const muted = !this.state.muted;
+    if (this.audio) this.audio.muted = muted;
+    this.update({ muted });
+  }
+  async play(track: Track, automatic = false) {
+    if (recording) return;
+    if (this.scope && this.scope !== track.conversation) this.reset();
+    this.scope = track.conversation;
+    const same =
+      this.state.current?.conversation === track.conversation &&
+      this.state.current?.message === track.message;
+    if (same && ["loading", "playing"].includes(this.state.status)) return;
+    if (!same) this.release();
+    if (!same || this.state.status !== "paused") this.automatic = automatic;
+    const ac = (this.abort = new AbortController());
+    this.update({
+      current: track,
+      status: "loading",
+      muted: same && this.state.muted,
+    });
+    try {
+      if (!this.audio) {
+        let blob = this.clips.get(track.message);
+        if (!blob) {
+          const r = await request(
+            "voice/synthesize",
+            this.owner,
+            "POST",
+            { conversation_id: track.conversation, message_id: track.message },
+            ac.signal,
+          );
+          blob = await r.blob();
+          if (ac.signal.aborted) return;
+          if (this.clips.size >= 5)
+            this.clips.delete(this.clips.keys().next().value!);
+          this.clips.set(track.message, blob);
+        }
+        this.audio = new Audio(URL.createObjectURL(blob));
+      }
+      this.audio.muted = this.state.muted;
+      this.audio.onended = () => {
+        this.update({ status: "ended" });
+        this.next();
+      };
+      await this.audio.play();
+      if (!ac.signal.aborted) this.update({ status: "playing" });
+    } catch (e) {
+      if (ac.signal.aborted) return;
+      const blocked = e instanceof DOMException && e.name === "NotAllowedError";
+      if (!blocked) {
+        this.clips.delete(track.message);
+        this.release();
+      }
+      this.update({ status: blocked ? "blocked" : "error" });
+      this.next();
+    }
+  }
 }
-export function useSpeechSession(owner: string) {
-  useEffect(
-    () => () => {
-      opted = "";
-      queued = "";
-      silence?.();
-    },
-    [owner],
+export const Speech = createContext<Player | null>(null);
+function usePlayer() {
+  const player = useContext(Speech)!;
+  const state = useSyncExternalStore(
+    player.subscribe,
+    player.snapshot,
+    () => initial,
   );
+  return { player, ...state };
 }
 export function AutoSpeech() {
-  const owner = useContext(Account);
-  const [on, toggle] = useState(() => opted === owner);
+  const { player, enabled } = usePlayer();
+  const label = enabled ? "Disable spoken replies" : "Enable spoken replies";
   return (
-    <label>
-      <input
-        type="checkbox"
-        checked={on}
-        onChange={(e) => {
-          toggle(e.target.checked);
-          opted = e.target.checked ? owner : "";
-          if (!e.target.checked) {
-            queued = "";
-            silence?.();
-          }
-        }}
-      />{" "}
-      Read new replies aloud
-    </label>
+    <button
+      type="button"
+      className="voiceMic"
+      aria-pressed={enabled}
+      aria-label={label}
+      title={label}
+      onClick={() => player.toggle()}
+    >
+      {enabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
+    </button>
   );
 }
-
-export function Speak({
-  conversation,
-  message,
-}: {
-  conversation: string;
-  message: string;
-}) {
-  const owner = useContext(Account),
-    trigger = useRef<HTMLButtonElement | null>(null),
-    clip = useRef<HTMLAudioElement | null>(null),
-    abort = useRef<AbortController | null>(null);
-  const [status, set] = useState("idle"),
-    [muted, mute] = useState(false);
-  useEffect(() => {
-    const id = [owner, conversation, message].join("/");
-    const task = setTimeout(() => {
-      if (queued === id && opted === owner) {
-        queued = "";
-        trigger.current?.click();
-      }
-    }, 0);
-    return () => clearTimeout(task);
-  }, [owner, conversation, message]);
-  function stop() {
-    abort.current?.abort();
-    const a = clip.current;
-    if (a) {
-      a.pause();
-      a.currentTime = 0;
-    }
-    set("idle");
-    if (active === clip) {
-      silence = undefined;
-      active = undefined;
-    }
-  }
-  useEffect(
-    () => () => {
-      abort.current?.abort();
-      const a = clip.current;
-      if (a) {
-        a.pause();
-        URL.revokeObjectURL(a.src);
-      }
-      if (active === clip) {
-        silence = undefined;
-        active = undefined;
-      }
-    },
-    [],
-  );
-  async function play() {
-    if (recording) return;
-    silence?.();
-    active = clip;
-    silence = stop;
-    set("loading");
-    const ac = (abort.current = new AbortController());
-    try {
-      if (!clip.current) {
-        const r = await request(
-          "voice/synthesize",
-          owner,
-          "POST",
-          { conversation_id: conversation, message_id: message },
-          ac.signal,
-        );
-        const blob = await r.blob();
-        if (ac.signal.aborted) return;
-        const audio = new Audio(URL.createObjectURL(blob));
-        clip.current = audio;
-        audio.onended = () => set("ended");
-      }
-      const a = clip.current;
-      a.muted = muted;
-      await a.play();
-      if (!ac.signal.aborted) set("playing");
-    } catch {
-      if (!ac.signal.aborted) set("error");
-    }
-  }
+export function Speak({ conversation, message }: Track) {
+  const { player, current, muted, status: active } = usePlayer();
+  const status =
+    current?.conversation === conversation && current.message === message
+      ? active
+      : "idle";
+  const label =
+    status === "paused"
+      ? "Resume response"
+      : status === "ended"
+        ? "Replay response"
+        : "Play response";
   return (
     <span className="speak">
       {status === "playing" ? (
         <button
           aria-label="Pause response"
           onClick={() => {
-            clip.current?.pause();
-            set("paused");
+            player.audio?.pause();
+            player.update({ status: "paused" });
           }}
         >
           <Pause size={16} />
         </button>
       ) : (
         <button
-          ref={trigger}
+          title={label}
+          aria-label={label}
           disabled={status === "loading"}
-          aria-label={
-            status === "paused"
-              ? "Resume response"
-              : status === "ended"
-                ? "Replay response"
-                : "Play response"
-          }
-          onClick={
-            status === "paused"
-              ? async () => {
-                  if (!recording) {
-                    try {
-                      await clip.current?.play();
-                      set("playing");
-                    } catch {
-                      set("error");
-                    }
-                  }
-                }
-              : play
-          }
+          onClick={() => void player.play({ conversation, message })}
         >
           {status === "loading" ? (
-            "Loading…"
-          ) : status === "paused" ? (
+            "Preparing audio…"
+          ) : status === "paused" || status === "blocked" ? (
             <Play size={16} />
           ) : (
             <Volume2 size={16} />
@@ -424,7 +462,7 @@ export function Speak({
         </button>
       )}
       {["playing", "paused", "loading"].includes(status) && (
-        <button aria-label="Stop response" onClick={stop}>
+        <button aria-label="Stop response" onClick={() => player.stop()}>
           <Square size={15} />
         </button>
       )}
@@ -432,15 +470,17 @@ export function Speak({
         <button
           aria-label={muted ? "Unmute response" : "Mute response"}
           onClick={() => {
-            clip.current!.muted = !muted;
-            mute(!muted);
+            player.toggleMute();
           }}
         >
           <VolumeX size={16} />
         </button>
       )}
+      {status === "blocked" && (
+        <small role="status">Playback blocked. Tap Play.</small>
+      )}
       {status === "error" && (
-        <small role="alert">Audio unavailable. Read the reply below.</small>
+        <small role="alert">Audio unavailable. Try Play again.</small>
       )}
     </span>
   );

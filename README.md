@@ -2,9 +2,17 @@
 
 ## Phase 6 voice ordering
 
-Use Chrome on localhost, 127.0.0.1 or HTTPS and allow microphone access for this site. Start with an empty composer. Tap the mic, speak, stop, check the transcript and press **Send reviewed transcript**. Retry records a new clip and discard sends nothing. Verify names, negation, allergies, quantities and budgets every time. Switch freely between typed and reviewed speech. Text still works when voice fails.
+Use Chrome on localhost, 127.0.0.1 or HTTPS and allow microphone access for this site. Tap the microphone, speak and stop. The transcript appends to your draft. Edit it in the message box and use **Send** or Enter. Cancelling leaves your draft untouched. Verify names, negation, allergies, quantities and budgets every time. Switch freely between typed and reviewed speech. Text still works when voice fails.
 
-Recording ends after 25 seconds or when stopped or cancelled. The browser converts audio to mono WAV. Sarvam AI processes clips and short spoken summaries. Twiggy Genie does not retain raw recordings in application storage. This makes no guarantee about Sarvam retention. Submitted transcripts become ordinary chat messages. Do not speak credentials. The speaker control reads an assistant summary. Automatic playback is opt-in. Audio itself never approves checkout.
+Recording ends after 25 seconds or when stopped or cancelled. The browser converts audio to mono WAV. Sarvam AI processes clips and short spoken summaries. Twiggy Genie does not retain raw recordings in application storage. This makes no guarantee about Sarvam retention. Submitted transcripts become ordinary chat messages. Do not speak credentials. The speaker control reads an assistant summary. The speaker beside the microphone toggles automatic playback for new replies. It starts off and remembers your choice per account in this browser. If the browser blocks audio, tap Play on the reply. Audio itself never approves checkout.
+
+### Resetting restrictions mid-chat
+
+Open **Your bag → Edit**. Select a diet, specify medical allergies or choose **No allergies**, and enter a new budget. Confirm any removal of a saved allergy. **Save restrictions** replaces the profile settings and clears the current chat’s previous filters, group plan and checkout approval. The transcript stays visible. Request fresh recommendations before adding from a card. Compatible bag items stay in place. A conflicting bag can only be emptied by explicitly choosing **Clear bag and save**. Cancel leaves the original settings intact.
+
+### Adding a recommendation
+
+Each Add button selects the exact menu item shown, including on earlier recommendations. If another restaurant is already in the bag, choose **Keep my cart** or **Replace cart**. Replacement rechecks the item and current restrictions before committing. A new preview still requires separate checkout approval.
 
 ### Existing Windows workspace
 
@@ -137,7 +145,7 @@ From backend, run `python -m pytest -q`, `ruff check .` and `ruff format --check
 
 ## Limitations
 
-One replaceable address and one restaurant per cart. Registration and evaluation initially use city centres. PUT /api/me/address replaces the current address. Coordinates (latitude, longitude) are Bengaluru (12.9716,77.5946), Mumbai (19.076,72.8777), Delhi (28.6139,77.209), Pune (18.5204,73.8567), Chennai (13.0827,80.2707) and Hyderabad (17.385,78.4867). No delivery radius, payment capture, taxes or fees. Item subtotal is payable. No distributed throttling or token revocation. Voice is outside Phase 4. Use a private database directory outside cloud sync for operational deployments.
+One replaceable address and one restaurant per order. Choose **Add to separate bag** on a recommendation from another restaurant to save the current bag and start another. Switch between up to ten bags under **Other bags**. Prices and restrictions are checked again when switching. Budgets, reviews and checkouts apply to the active bag only. Registration and evaluation initially use city centres. PUT /api/me/address replaces the current address. Coordinates (latitude, longitude) are Bengaluru (12.9716,77.5946), Mumbai (19.076,72.8777), Delhi (28.6139,77.209), Pune (18.5204,73.8567), Chennai (13.0827,80.2707) and Hyderabad (17.385,78.4867). No delivery radius, payment capture, taxes or fees. Item subtotal is payable. No distributed throttling or token revocation. Voice is outside Phase 4. Use a private database directory outside cloud sync for operational deployments.
 
 ## Phase 2 — remote MCP
 

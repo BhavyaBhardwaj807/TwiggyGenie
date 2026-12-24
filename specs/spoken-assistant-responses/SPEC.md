@@ -10,7 +10,7 @@ A diner can listen, pause, resume, replay, mute or stop, and keep typing during 
 
 ## Functional requirements
 
-Request synthesis only on demand. Stop previous output on new playback or recording. Reuse audio within the mounted message and revoke object URLs when it unmounts.
+Request synthesis on manual playback or once per completed SSE reply after opt-in. Queue new automatic replies, stop playback on recording, and clear the bounded replay cache on conversation change. The speaker icon remembers opt-in per account in the current browser.
 
 ## Business rules
 
@@ -30,7 +30,7 @@ Uncommitted messages have no playback action. Handle missing messages, 429, malf
 
 ## Acceptance criteria
 
-Actual playback starts after a user action. Verify pause, resume and stop, one concurrent clip and no order from playback.
+Verify automatic playback after opt-in, manual fallback when blocked and no playback on history load. Verify pause, resume and stop, one concurrent clip and no order from playback.
 
 ## Test cases
 

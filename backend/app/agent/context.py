@@ -52,9 +52,12 @@ def facts(text):
 
 
 def history(state):
-    older = state.messages[:-HISTORY]
+    messages = state.messages[state.reset_since :]
+    older = messages[:-HISTORY]
     turns = []
-    for t in state.messages[-HISTORY:]:
+    for index, t in enumerate(
+        messages[-HISTORY:], max(state.reset_since, len(state.messages) - HISTORY)
+    ):
         if t.intent in ("confirm", "reject", "remember"):
             continue
         budget, eta, quantity, diet, excluded = policy.signals(t.original[:1000])
@@ -66,11 +69,17 @@ def history(state):
                 budget=budget,
                 max_eta=eta,
                 quantity=quantity,
-                diet=diet,
+                diet=diet if index >= state.diet_since else None,
                 allergens=sorted(excluded),
                 failed=bool(t.error),
             )
         )
+        if index < state.diet_since:
+            for role in ("user", "assistant"):
+                terms = turns[-1][role].get("terms", [])
+                turns[-1][role]["terms"] = [
+                    x for x in terms if x not in {"veg", "nonveg", "vegetarian", "jain"}
+                ]
     return dict(
         older_turns=len(older),
         summary=dict(
@@ -175,7 +184,7 @@ async def build(state, user, call, workflow):
             for x in (state.active.dish, state.active.restaurant, state.active.cuisine)
         )
     )
-    basket = cart.model_dump(exclude={"items"})
+    basket = cart.model_dump(exclude={"items", "saved_bags"})
     basket["line_count"] = len(cart.items)
     basket["items"] = [
         dict(dish_id=x.dish_id, quantity=x.quantity, price=x.price, **facts(x.name))

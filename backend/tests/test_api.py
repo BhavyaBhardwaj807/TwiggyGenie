@@ -246,3 +246,99 @@ def test_snapshot():
         with engine.begin() as con:
             con.execute(order_items.update().filter_by(parent=key).values(price=1))
     assert c.get(order + "/" + key).json()["items"][0]["price"] == 343
+
+
+def test_profile_restrictions_reset_only_empty_bag():
+    c = user()
+    assert c.post(items, json={**item, "budget": 500}).is_success
+    assert c.delete(items + "/" + item["dish_id"]).is_success
+    before = c.get(cart).json()
+    assert before["constraints"]["budget"] == 500
+    settings = dict(
+        diet="veg",
+        allergens=["soy"],
+        budget=1000,
+        reset_empty_version=before["version"],
+    )
+    assert c.put("/api/me", json=settings).status_code == 200
+    after = c.get(cart).json()
+    assert after["constraints"] == dict(diets=["veg"], allergens=["soy"], budget=1000)
+    assert c.put("/api/me", json=settings).status_code == 409
+    assert c.post(items, json=item).is_success
+    full = c.get(cart).json()
+    settings.update(reset_empty_version=full["version"], diet="jain")
+    assert c.put("/api/me", json=settings).status_code == 409
+    assert c.get(cart).json() == full
+    assert c.get("/api/me").json()["diet"] == "veg"
+
+
+@pytest.mark.parametrize("diet", ["eggetarian", "nonveg"])
+def test_replace_personal_diet_after_last_item_removed(diet):
+    from app.database.schema import carts, conversations
+
+    c = user(diet="veg", allergens=["egg"])
+    chat = c.post("/api/chat/conversations").json()["conversation_id"]
+    with engine.begin() as con:
+        state = con.scalar(
+            conversations.select()
+            .with_only_columns(conversations.c.state)
+            .filter_by(id=chat)
+        )
+        state["active"]["diet"] = "jain"
+        con.execute(conversations.update().filter_by(id=chat).values(state=state))
+        con.execute(
+            carts.update()
+            .filter_by(user_id=state["user_id"])
+            .values(
+                budget=500,
+                constraints={
+                    "diets": ["veg", "jain"],
+                    "allergens": ["soy"],
+                    "max_eta": 45,
+                },
+            )
+        )
+    settings = dict(
+        diet=diet,
+        budget=1000,
+        allergens=["egg"],
+        replace_diet_version=0,
+        conversation_id=chat,
+    )
+    assert c.put("/api/me", json=settings).is_success
+    limits = c.get(cart).json()["constraints"]
+    assert limits == dict(diets=[diet], allergens=["egg", "soy"], budget=500)
+    assert c.get("/api/chat/conversations/" + chat).json()["active"]["diet"] is None
+    assert c.put("/api/me", json=settings).status_code == 409
+
+
+def test_full_reset_is_atomic_and_requires_explicit_removals():
+    c = user(allergens=["soy"])
+    assert c.post(items, json=item).is_success
+    before = c.get(cart).json()
+    previous = preview(c)
+    path = "/api/me/restrictions"
+    payload = dict(
+        version=before["version"], settings=dict(diet="veg", budget=1, allergens=[])
+    )
+    assert code(c.put(path, json=payload)) == "ALLERGY_CONFIRMATION_REQUIRED"
+    payload["remove_allergens"] = ["soy"]
+    assert code(c.put(path, json=payload)) == "BUDGET_EXCEEDED"
+    assert c.get(cart).json() == before
+    assert c.get("/api/me").json()["allergens"] == ["soy"]
+    assert c.put(path, json={**payload, "clear_bag": True}).is_success
+    assert c.get(cart).json()["items"] == []
+    assert code(c.post(order, json=previous)) == "CART_CHANGED"
+    assert code(c.put(path, json=payload)) == "CART_CHANGED"
+
+
+def test_reset_rejects_foreign_conversation():
+    foreign = user().post("/api/chat/conversations").json()["conversation_id"]
+    c = user()
+    req = dict(
+        version=0,
+        conversation_id=foreign,
+        settings=dict(diet="jain", budget=200, allergens=[]),
+    )
+    assert c.put("/api/me/restrictions", json=req).status_code == 404
+    assert c.get("/api/me").json()["diet"] == "nonveg"

@@ -32,8 +32,8 @@ async function record(page: Page, name: string) {
   await page.waitForTimeout(500 + Buffer.from(data, "base64").length / 32);
   const start = Date.now();
   await button(page, "Stop recording").click();
-  const box = page.getByLabel("Review transcript");
-  await expect(box).toBeVisible({ timeout: 30000 });
+  const box = page.getByLabel("Message Genie");
+  await expect(box).not.toHaveValue("", { timeout: 30000 });
   console.log(
     name,
     "stop-to-review",
@@ -45,7 +45,7 @@ async function record(page: Page, name: string) {
 async function submit(p: Page) {
   const res = p.waitForResponse((r) => r.url().endsWith("/messages"));
   const start = Date.now();
-  await button(p, "Send reviewed transcript").click();
+  await button(p, "Send message").click();
   const r = await res;
   const events = (await r.text())
     .split("\n")
@@ -106,7 +106,8 @@ async function setup(p: Page) {
             xhr.setRequestHeader(k, v),
           );
           const entry: Record<string, number> = {
-            conversion: performance.getEntriesByName("voice-conversion").at(-1)!.duration,
+            conversion: performance.getEntriesByName("voice-conversion").at(-1)!
+              .duration,
           };
           metrics.push(entry);
           xhr.upload.onload = () => {
@@ -168,22 +169,33 @@ async function setup(p: Page) {
 test("live voice discovery through persisted checkout", async ({ page: p }) => {
   test.setTimeout(240000);
   await setup(p);
+  let syntheses = 0;
+  p.on("request", (r) => {
+    if (r.url().endsWith("/voice/synthesize")) syntheses++;
+  });
+  await button(p, "Enable spoken replies").click();
   const begin = Date.now();
   const box = await record(p, "dosa");
   await expect(box).toHaveValue(/डोसा|dosa/i);
   await expect(p.locator(".turn")).toHaveCount(0);
-  await p.screenshot({ path: "../screenshots/voice-review.png" });
+  await p.screenshot({ path: "../screenshots/voice-draft.png" });
   const ev = await submit(p);
   expect(ev.at(-1).data.metrics.llm_requests).toBeGreaterThan(0);
   expect(ev.at(-1).data.metrics.sarvam).toBe("translated");
   await expect(p.locator(".food").first()).toBeVisible();
   const play = Date.now();
-  await button(p, "Play response").first().click();
+
   await expect(button(p, "Pause response")).toBeVisible();
   console.log("playable", Date.now() - play, "total", Date.now() - begin);
+  await p.screenshot({ path: "../.bootstrap/playing-62.png" });
   await button(p, "Pause response").click();
   await button(p, "Resume response").click();
+  await button(p, "Disable spoken replies").click();
+  await expect(button(p, "Pause response")).toHaveCount(0);
+  await button(p, "Play response").first().click();
+  await expect(button(p, "Pause response")).toBeVisible();
   await button(p, "Stop response").click();
+  expect(syntheses).toBe(1);
   await p.screenshot({ path: "../screenshots/voice-response.png" });
   await record(p, "first");
   await submit(p);

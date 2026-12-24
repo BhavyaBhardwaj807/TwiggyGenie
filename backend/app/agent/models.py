@@ -77,7 +77,17 @@ class Recommendation(BaseModel):
     reasons: list[str] = []
 
 
+class Selection(BaseModel, extra="forbid"):
+    source: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,64}$")
+    dish_id: str = Field(min_length=1, max_length=128)
+    restaurant_id: str = Field(min_length=1, max_length=128)
+    version: int = Field(strict=True, ge=0)
+    action: Literal["add", "switch", "separate", "keep"] = "add"
+
+
 class Turn(BaseModel):
+    conflict: Selection | None = None
+    limits: Plan | None = None
     recommendations: list[Recommendation] = []
     order_id: str | None = None
     id: str
@@ -91,6 +101,8 @@ class Turn(BaseModel):
 
 
 class State(BaseModel):
+    reset_since: int = 0
+    diet_since: int = 0
     group: Party | None = None
     conversation_id: str
     user_id: str
@@ -114,6 +126,7 @@ class State(BaseModel):
 
 
 class Message(BaseModel):
+    selection: Selection | None = None
     expected_turn: str | None = Field(None, max_length=64)
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     text: str = Field(min_length=1, max_length=1000)

@@ -19,10 +19,11 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from app.agent.api import router
+from app.agent.models import State
 from app.auth.service import authenticate, login, register, token
-from app.carts.service import cart, mutate, summary
-from app.core.runtime import Error, cfg, db, engine, uid
-from app.database.schema import dishes, orders
+from app.carts.service import cart, empty, manage_bag, mutate, saved_only, summary
+from app.core.runtime import Error, cfg, change, db, engine, uid
+from app.database.schema import cart_items, carts, conversations, dishes, orders
 from app.database.schema import restaurants as venues
 from app.mcp.server import endpoint, manager
 from app.menus.filters import Filters
@@ -237,9 +238,143 @@ def me(s: S, u: U):
     return profile(s, u)
 
 
+class ProfileEdit(Profile):
+    replace_diet_version: StrictInt | None = Field(None, ge=0, exclude=True)
+    conversation_id: str | None = Field(None, pattern=r"^[a-f0-9]{32}$", exclude=True)
+    reset_empty_version: StrictInt | None = Field(None, ge=0, exclude=True)
+
+
 @app.put("/api/me")
-def edit(s: S, u: U, p: Profile):
+def edit(s: S, u: U, p: ProfileEdit):
+    if p.reset_empty_version is not None:
+        # Authentication holds the account lock throughout this transaction.
+        current = cart(s, u)
+        if (
+            current["version"] != p.reset_empty_version
+            or summary(s, u, current)["items"]
+        ):
+            raise Error("CART_CHANGED")
+        empty(s, current)
+    elif p.replace_diet_version is not None or p.diet != u["diet"]:
+        current = cart(s, u)
+        if (
+            p.replace_diet_version is not None
+            and current["version"] != p.replace_diet_version
+        ):
+            raise Error("CART_CHANGED")
+        # Removing the last item leaves order limits behind. Retire just the
+        # obsolete diet, retaining allergies, budget and delivery limits.
+        if not s.scalar(
+            select(cart_items.c.id).filter_by(parent=current["id"]).limit(1)
+        ):
+            limits = current["constraints"] or {}
+            if limits.get("diets"):
+                change(
+                    s,
+                    carts,
+                    current["id"],
+                    constraints={**limits, "diets": []},
+                    version=current["version"] + 1,
+                )
+            if p.conversation_id:
+                row = (
+                    s.execute(
+                        conversations.select()
+                        .filter_by(id=p.conversation_id, user_id=u["id"])
+                        .with_for_update()
+                    )
+                    .mappings()
+                    .first()
+                )
+                if not row:
+                    raise Error("CONVERSATION_NOT_FOUND", 404)
+                if row["until"] > time.time():
+                    raise Error("CONVERSATION_BUSY")
+                state = row["state"]
+                if not state.get("group"):
+                    change(
+                        s,
+                        conversations,
+                        row["id"],
+                        state={
+                            **state,
+                            "diet_since": len(state["messages"]),
+                            "active": {**state["active"], "diet": None},
+                        },
+                    )
     return update(s, u, p)
+
+
+class RestrictionReset(Input):
+    settings: Profile
+    version: StrictInt = Field(ge=0)
+    conversation_id: str | None = Field(None, pattern=r"^[a-f0-9]{32}$")
+    expected_turn: str = Field("", max_length=64)
+    clear_bag: bool = Field(False, strict=True)
+    remove_allergens: list[str] = Field(default_factory=list)
+
+
+@app.put("/api/me/restrictions")
+def replace_restrictions(s: S, u: U, p: RestrictionReset):
+    # One account-locked transaction. A failed bag check rolls everything back.
+    current = cart(s, u)
+    if current["version"] != p.version:
+        raise Error("CART_CHANGED")
+    row = None
+    if p.conversation_id:
+        row = (
+            s.execute(
+                conversations.select()
+                .filter_by(id=p.conversation_id, user_id=u["id"])
+                .with_for_update()
+            )
+            .mappings()
+            .first()
+        )
+        if not row:
+            raise Error("CONVERSATION_NOT_FOUND", 404)
+        if row["until"] > time.time():
+            raise Error("CONVERSATION_BUSY")
+        messages = row["state"]["messages"]
+        if (messages[-1]["id"] if messages else "") != p.expected_turn:
+            raise Error("STALE_TURN")
+    removed = set(u["allergens"]) - set(p.settings.allergens)
+    if removed != set(p.remove_allergens):
+        raise Error("ALLERGY_CONFIRMATION_REQUIRED")
+    settings = Profile.model_validate(p.settings.model_dump(exclude={"name"}))
+    saved = update(s, u, settings)
+    if p.clear_bag:
+        empty(s, current)
+    else:
+        change(
+            s,
+            carts,
+            current["id"],
+            constraints=saved_only(current),
+            budget=None,
+            version=current["version"] + 1,
+        )
+    updated = summary(s, {**u, **settings.model_dump(exclude={"name"})}, cart(s, u))
+    if row:
+        # Keep the visible transcript, but start a new ordering context.
+        state = State(
+            user_id=u["id"],
+            conversation_id=row["id"],
+            messages=messages,
+            reset_since=len(messages),
+            stage="CART_READY" if updated["items"] else "BROWSING",
+            cart=updated,
+        )
+        change(
+            s,
+            conversations,
+            row["id"],
+            state=state.model_dump(mode="json"),
+            vault=None,
+            lease=None,
+            until=0,
+        )
+    return saved
 
 
 @app.put("/api/me/address")
@@ -272,6 +407,17 @@ class Item(Quantity):
 @app.get("/api/cart")
 def view(s: S, u: U):
     return summary(s, u, cart(s, u))
+
+
+class BagAction(Input):
+    index: StrictInt = Field(ge=0, le=8)
+    version: StrictInt = Field(ge=0)
+    discard: bool = Field(False, strict=True)
+
+
+@app.post("/api/cart/bags")
+def select_bag(s: S, u: U, p: BagAction):
+    return manage_bag(s, u, **p.model_dump())
 
 
 @app.post("/api/cart/items")

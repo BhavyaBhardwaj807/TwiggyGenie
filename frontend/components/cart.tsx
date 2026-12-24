@@ -10,6 +10,10 @@ import {
   RefreshCw,
 } from "lucide-react";
 import {
+  Account,
+  api,
+  label,
+  useRefresh,
   useCart,
   useMe,
   useCatalogue,
@@ -19,16 +23,215 @@ import {
 } from "@/lib/api";
 import { useEdit } from "@/lib/cart";
 import { useUi } from "@/lib/store";
-import type { Dish } from "@/lib/types";
-import { useState } from "react";
+import type { Dish, Profile, Thread } from "@/lib/types";
+import { useContext, useState } from "react";
+import { useParams } from "next/navigation";
 import { Button } from "./ui/button";
+function Restrictions({
+  profile,
+  version,
+  conversation,
+  expected,
+  close,
+}: {
+  profile: Profile;
+  version: number;
+  conversation?: string;
+  expected: string;
+  close: () => void;
+}) {
+  const owner = useContext(Account),
+    refresh = useRefresh();
+  const { busy, lock, show } = useUi();
+  const [error, setError] = useState("");
+  const [conflict, setConflict] = useState(false);
+  const [allergies, setAllergies] = useState<string[]>([]);
+  const [none, setNone] = useState(false);
+  const removed = profile.allergens.filter((a) => !allergies.includes(a));
+  const [snapshot] = useState({ version, expected });
+  return (
+    <form
+      className="restrictionForm"
+      onChange={() => {
+        setError("");
+        setConflict(false);
+      }}
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (useUi.getState().busy) return;
+        const data = new FormData(e.currentTarget);
+        if (!none && !allergies.length) {
+          setError("Select your allergies or choose No allergies.");
+          return;
+        }
+        const clear =
+          conflict &&
+          (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") ===
+            "clear";
+        const paths = [
+          "me",
+          "cart",
+          ...(conversation ? ["chat/conversations/" + conversation] : []),
+        ];
+        lock(true);
+        setError("");
+        try {
+          await api("me/restrictions", owner, "PUT", {
+            settings: {
+              diet: data.get("diet"),
+              allergens: allergies,
+              budget: Number(data.get("budget")),
+            },
+            remove_allergens: removed,
+            version: snapshot.version,
+            conversation_id: conversation,
+            expected_turn: snapshot.expected,
+            clear_bag: clear,
+          });
+          await refresh(...paths);
+          close();
+          show(null);
+        } catch (err) {
+          const code = err instanceof Error ? err.message : "";
+          const incompatible = [
+            "ALLERGEN_CONFLICT",
+            "DIET_VIOLATION",
+            "BUDGET_EXCEEDED",
+            "RESTAURANT_CLOSED",
+            "UNSAFE_METADATA",
+          ].includes(code);
+          setConflict(incompatible);
+          setError(
+            incompatible
+              ? "Your bag is unchanged. " +
+                  explain(err) +
+                  " Remove conflicting items or clear the bag to save."
+              : code === "INVALID_REQUEST"
+                ? "Choose a diet, confirm allergies and enter a whole budget in rupees."
+                : explain(err),
+          );
+          if (
+            [
+              "CART_CHANGED",
+              "STALE_TURN",
+              "ALLERGY_CONFIRMATION_REQUIRED",
+            ].includes(code)
+          )
+            await refresh(...paths);
+        } finally {
+          lock(false);
+        }
+      }}
+    >
+      <div className="spread">
+        <h2>Set restrictions</h2>
+        <button type="button" disabled={busy} onClick={close}>
+          Cancel
+        </button>
+      </div>
+      <p>
+        Saving replaces your profile restrictions and resets this chat’s
+        filters, group plan and checkout preview. Compatible bag items stay.
+      </p>
+      <label>
+        Dietary preference
+        <select name="diet" required defaultValue="">
+          <option disabled value="">
+            Choose a diet
+          </option>
+          {Object.entries(diets)
+            .filter(([key]) => key !== "egg")
+            .map(([key, name]) => (
+              <option key={key} value={key}>
+                {name}
+              </option>
+            ))}
+        </select>
+      </label>
+      <fieldset>
+        <legend>Medical allergies</legend>
+        <div className="choices">
+          {[
+            "peanut",
+            "tree_nut",
+            "dairy",
+            "egg",
+            "soy",
+            "gluten",
+            "shellfish",
+          ].map((key) => (
+            <label key={key}>
+              <input
+                type="checkbox"
+                checked={allergies.includes(key)}
+                onChange={(e) => {
+                  setNone(false);
+                  setAllergies(
+                    e.target.checked
+                      ? [...allergies, key]
+                      : allergies.filter((a) => a !== key),
+                  );
+                }}
+              />
+              {label(key)}
+            </label>
+          ))}
+          <label>
+            <input
+              type="checkbox"
+              checked={none}
+              onChange={(e) => {
+                setNone(e.target.checked);
+                setAllergies([]);
+              }}
+            />
+            No allergies
+          </label>
+        </div>
+        {(none || allergies.length > 0) && removed.length > 0 && (
+          <label key={removed.join(",")} className="removeAllergies">
+            <input type="checkbox" required />
+            Remove saved allergies for {removed.map(label).join(", ")}
+          </label>
+        )}
+      </fieldset>
+      <label>
+        Default budget (₹)
+        <input
+          name="budget"
+          type="number"
+          min="1"
+          max="100000000"
+          step="1"
+          required
+          placeholder="Enter amount"
+        />
+      </label>
+      {error && <p role="alert">{error}</p>}
+      <Button type="submit" disabled={busy}>
+        Save restrictions
+      </Button>
+      {conflict && (
+        <Button variant="outline" type="submit" value="clear" disabled={busy}>
+          Clear bag and save
+        </Button>
+      )}
+    </form>
+  );
+}
+
 export default function CartPanel() {
+  const conversation = useParams<{ id?: string[] }>().id?.[0];
+  const thread = useData<Thread>(
+    conversation ? "chat/conversations/" + conversation : "",
+  ).data;
   const cart = useCart(),
     c = cart.data,
     profile = useMe().data,
     cat = useCatalogue().data,
     show = useUi((s) => s.show),
     { edit, error, busy } = useEdit(),
+    [editing, setEditing] = useState(false),
     [swap, choose] = useState("");
   const menu = useData<Dish[]>(
     swap && c?.restaurant_id
@@ -38,6 +241,23 @@ export default function CartPanel() {
   const venue = cat?.restaurants.find((v) => v.id === c?.restaurant_id),
     limit = c?.constraints.budget ?? profile?.budget ?? 0,
     total = c?.total ?? 0;
+  const extraDiets = [
+    ...new Set([...(c?.constraints.diets ?? []), thread?.active?.diet]),
+  ].filter((d): d is string => !!d && d !== profile?.diet);
+  const canReplace = !!c && !cart.isError && !c.items.length && !thread?.group;
+  if (editing && profile && c)
+    return (
+      <div className="cartPanel">
+        <Restrictions
+          key={conversation ?? "new"}
+          profile={profile}
+          version={c.version}
+          conversation={conversation}
+          expected={thread?.messages.at(-1)?.id ?? ""}
+          close={() => setEditing(false)}
+        />
+      </div>
+    );
   return (
     <div className="cartPanel">
       <header>
@@ -154,6 +374,28 @@ export default function CartPanel() {
             </div>
           </>
         )}
+        {!!c?.saved_bags?.length && (
+          <section aria-label="Other bags" className="otherBags">
+            <h3>Other bags</h3>
+            <small>Each bag checks out separately. Switching saves your current items.</small>
+            {c.saved_bags.map((bag, index) => (
+              <div key={index}>
+                <strong>{bag.name}</strong>
+                <p>{bag.items.map(x => x.quantity + " × " + x.name).join(", ")}</p>
+                <div className="spread">
+                  <Button variant="outline" disabled={busy}
+                    onClick={() => edit("/bags", "POST", { index, version: c.version })}>
+                    Switch bag
+                  </Button>
+                  <button disabled={busy} onClick={() => {
+                    if (window.confirm("Remove the saved bag from " + bag.name + "?"))
+                      edit("/bags", "POST", { index, version: c.version, discard: true });
+                  }}>Remove bag</button>
+                </div>
+              </div>
+            ))}
+          </section>
+        )}
         {cart.isError && (
           <Button
             variant="outline"
@@ -167,17 +409,35 @@ export default function CartPanel() {
       </div>
       <div className="bagFoot">
         <div className="safe">
-          <strong>
-            <ShieldCheck /> Your restrictions
-          </strong>
+          <div className="spread">
+            <strong>
+              <ShieldCheck /> Your restrictions
+            </strong>
+            <button
+              aria-label="Edit restrictions"
+              disabled={!profile || !c || busy || (!!conversation && !thread)}
+              onClick={() => setEditing(true)}
+            >
+              Edit
+            </button>
+          </div>
           <p>
-            {(c?.constraints.diets ?? [profile?.diet ?? ""])
-              .map((x) => diets[x])
-              .join(" · ")}
+            {diets[profile?.diet ?? ""]}
             {(c?.constraints.allergens ?? profile?.allergens ?? []).map(
               (a) => " · No " + a.replace("_", " "),
             )}
           </p>
+          {profile && extraDiets.length > 0 && (
+            <p>
+              {thread?.group ? "Group" : "Order"} filter ·{" "}
+              {extraDiets.map((d) => diets[d]).join(" · ")}
+              {canReplace && (
+                <button disabled={busy} onClick={() => setEditing(true)}>
+                  Reset restrictions
+                </button>
+              )}
+            </p>
+          )}
         </div>
         <div className="spread">
           <span>Budget</span>

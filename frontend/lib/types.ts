@@ -15,6 +15,7 @@ export type Line = {
   quantity: number;
 };
 export type Cart = {
+  saved_bags?: { name: string; items: Line[] }[];
   restaurant_id: string | null;
   items: Line[];
   total: number;
@@ -63,7 +64,15 @@ export type Preview = {
   summary: Cart;
 };
 export type Tool = { name: string; success?: boolean; duration?: number };
+export type Selection = {
+  source: string;
+  dish_id: string;
+  restaurant_id: string;
+  version: number;
+  action: "add" | "switch" | "separate" | "keep";
+};
 export type Turn = {
+  conflict?: Selection;
   id: string;
   original: string;
   reply: string;
@@ -73,6 +82,9 @@ export type Turn = {
   error?: string;
 };
 export type Thread = {
+  reset_since?: number;
+  active?: { diet?: string | null };
+  group?: unknown;
   conversation_id: string;
   messages: Turn[];
   pending: Preview | null;

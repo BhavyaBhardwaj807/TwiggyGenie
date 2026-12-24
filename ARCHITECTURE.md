@@ -88,8 +88,8 @@ flowchart TD
   Capture --> WAV[Browser PCM16 WAV]
   WAV --> Guard[Same-origin Next proxy and authenticated API]
   Guard --> STT[Bounded audio validation and Saaras]
-  STT --> Draft[Editable private draft]
-  Draft -->|Reviewed submission| Chat[Existing conversation endpoint]
+  STT --> Draft[Existing chat composer]
+  Draft -->|Send or Enter| Chat[Existing conversation endpoint]
   Typed[Typed text] --> Chat
   Chat --> Agent[LangGraph with Mayura and AI Credits]
   Agent --> Tools[Authenticated MCP and commerce guardrails]
@@ -126,6 +126,12 @@ The simulator opens a fresh request-style transaction per tick. SQLite reserves 
 
 English and fully parsed literal controls skip translation. A tightly matched standalone exclusion can only tighten constraints and request a dish. Other multilingual requests retain translation and disagreement checks. A failed discovery can ask about a literal dish suffix using authenticated MCP under the same restrictions. Past-tense ordinal statements require a new imperative. A preview cannot proceed if the cart lacks an active allergen exclusion.
 
-Speech is requested independently after text. The mounted response reuses its in-memory audio for replay and revokes its object URL on cleanup. There is no shared speech cache. Authentication precedes bounded reads. Default limits are 25 seconds, 960,044 WAV bytes, 8,192 bytes of multipart overhead and 24 combined requests per account per minute per process. The canonical PCM validator also checks duration. Multipart files are scoped to the form context. No raw recording is written to application storage. Submitted messages remain in normal conversation history.
+Speech is requested independently after text. The authenticated shell serializes automatic playback from committed SSE completions, deduplicated by conversation and message ID. It reuses up to five in-memory clips within one conversation and revokes object URLs on cleanup. Only the per-account opt-in is stored locally. There is no shared speech cache. Authentication precedes bounded reads. Default limits are 25 seconds, 960,044 WAV bytes, 8,192 bytes of multipart overhead and 24 combined requests per account per minute per process. The canonical PCM validator also checks duration. Multipart files are scoped to the form context. No raw recording is written to application storage. Submitted messages remain in normal conversation history.
 
 Before deployment enforce HTTPS, proxy body and request timeouts, a shared atomic quota across workers, provider spending and concurrency limits, secret rotation, log redaction and retention agreements for audio and synthesized text. Review temporary file permissions and monitor sanitized simulation errors and connection pool waits. Per-process quotas do not limit aggregate traffic across replicas.
+
+## Recommendation selections
+
+The chat message can include a selection with source turn, dish ID, restaurant ID, observed cart version and action (add, keep or switch). The conversation lease and expected turn still apply. LangGraph resolves the pair against the authenticated conversation's recorded recommendations and generates the displayed message from the saved dish. It combines the source restrictions with current constraints and sends a versioned add_to_cart request over authenticated MCP. No reasoning call or catalogue search is needed. Older pre-upgrade cards without saved limits can require fresh results.
+
+A restaurant conflict records the choice in the assistant turn. Keep and switch require that exact outstanding conflict. The switch operation rechecks the original cart version and restaurant, validates catalogue identity, price, location, opening status and safety limits, then replaces the lines in a single database transaction. Failed validation rolls back the operation. The usual preview and deterministic checkout approval still follow. Cart updates use the existing versioned SSE cache path.

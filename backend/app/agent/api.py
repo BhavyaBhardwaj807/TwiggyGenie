@@ -167,6 +167,7 @@ async def run_turn(state, secret, user, token, message, mid, emit):
     turn = Turn(id=mid, original=message.text, normalized=message.text, language="en")
     client = Client(token, turn.metrics, emit)
     flow = Workflow(state, turn, secret, client, emit, user)
+    flow.selection = message.selection
     try:
         async with asyncio.timeout(cfg.agent_timeout_seconds):
             await flow.run()
@@ -203,6 +204,8 @@ async def run_turn(state, secret, user, token, message, mid, emit):
             )
     finally:
         turn.metrics.latency_ms = 1000 * (time.monotonic() - start)
+        if turn.recommendations:
+            turn.limits = state.active.model_copy(deep=True)
         state.messages.append(turn)
         checkpoint = time.monotonic()
         updated = await asyncio.shield(run_in_threadpool(save, state, mid, flow.secret))
@@ -217,6 +220,10 @@ async def run_turn(state, secret, user, token, message, mid, emit):
         metrics=turn.metrics.model_dump(),
         updated=updated,
         title=state.messages[0].original,
+        active_diet=state.active.diet,
+        group_order=bool(state.group),
+        original=turn.original,
+        conflict=turn.conflict.model_dump() if turn.conflict else None,
         order_id=turn.order_id,
         intent=turn.intent,
         pending=state.pending.model_dump() if state.pending else None,
