@@ -14,7 +14,7 @@ Support card additions, quantity changes, replacement, removal, clearing and rev
 
 ## Business rules
 
-Keep one restaurant. Recheck budget, diet, availability and allergies on the server.
+Keep one restaurant per bag. On an individual order, a conflicting recommendation can start a separate bag with explicit consent. Preserve up to nine inactive bags on the account. Version-check switches and removals, revalidate restored items, invalidate old previews and check out only the active bag. Recheck budget, diet, availability and allergies on the server.
 
 ## API contracts
 

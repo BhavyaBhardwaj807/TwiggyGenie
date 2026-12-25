@@ -79,3 +79,59 @@ The MCP client builds its normal verified CA context once per process to avoid s
 ## Local database concurrency
 
 On Windows the bundled PostgreSQL endpoint on loopback port 55439 incurred physical connection creation times up to 19.83 seconds in the three-repeat burst test. Pool capacity now defaults to one persistent connection without overflow for that endpoint, allowing queued short transactions to reuse it. Set DB_POOL_SIZE=0 for previous SQLAlchemy defaults or a positive fixed size for an explicit PostgreSQL capacity. Other endpoints retain prior defaults. Each bearer subject, transaction and MCP session stays isolated. [Phase 5.1 evidence](evals/PHASE51.md) documents the resulting local throughput limits and timing scopes.
+
+## Phase 6 speech and recommendation context
+
+~~~mermaid
+flowchart TD
+  Mic[Tap to record] --> Capture[MediaRecorder and Web Audio meter]
+  Capture --> WAV[Browser PCM16 WAV]
+  WAV --> Guard[Same-origin Next proxy and authenticated API]
+  Guard --> STT[Bounded audio validation and Saaras]
+  STT --> Draft[Existing chat composer]
+  Draft -->|Send or Enter| Chat[Existing conversation endpoint]
+  Typed[Typed text] --> Chat
+  Chat --> Agent[LangGraph with Mayura and AI Credits]
+  Agent --> Tools[Authenticated MCP and commerce guardrails]
+  Tools --> Preview[Versioned preview]
+  Preview -->|Explicit approval and additional approval when required| Checkout[Deterministic checkout]
+  Agent --> Save[Owned PostgreSQL checkpoint and SSE]
+  Save --> Cache[Account-scoped browser cache]
+  Cache -->|Opt-in playback by turn ID| Summary[Authenticated server summary]
+  Summary --> Bulbul[Bulbul WAV]
+  Bulbul --> Player[Exclusive browser playback]
+~~~
+
+Speech is another input method. Transcription has no database writes, approval capability or message dispatch. A disposable in-memory clip is sent to the speech provider. Only the explicit submit handler calls the existing chat sender with a fresh message ID and the latest expected turn. Language processing cannot supply consent. Normal rejection, expiry, duplicate and ownership checks still run. A user may instead press the existing confirmation button. This is human review, not acoustic liveness verification. The application cannot establish who spoke or detect all external loudspeaker replay.
+
+The proxy checks origin, cookie identity and subject, limits reads while streaming and forwards the multipart boundary. The backend verifies authenticated identity before bounded reads. POST /api/voice/transcribe accepts exactly one file, a canonical 44-byte header, mono PCM16 16 kHz WAV, 0.1–25 seconds by default. Both byte count and sample count are checked. The browser timer caps recording at 25 s. The server can configure a lower limit or raise it to 30 s under the byte cap. A silent or malformed clip fails before provider submission. Text, detected language, optional language probability, model, processing milliseconds and warnings return as JSON. Language probability is not word accuracy.
+
+POST /api/voice/synthesize accepts only conversation_id and message_id. It reads an owned persisted assistant turn without opening its checkout vault. The transaction closes before the provider request. Spoken text is built from at most two returned names and prices or a short, fixed status prompt. The response is private no-store WAV. Volume, pause and replay use local audio objects. Starting another clip or a recording stops existing playback. Unmount revokes URLs. There is no persistent raw audio cache. No speech call invalidates the chat or catalogue caches.
+
+VOICE_PER_MINUTE limits combined voice requests per user and backend process. Multi-worker deployments need a shared limiter. VOICE_TIMEOUT bounds upstream calls. Authentication, unsupported audio, oversized requests, provider throttling, outages and timeouts return sanitized failures. No weather, speech or transcription request can invoke an MCP write. Application logs do not include audio, transcripts or keys. Check provider retention before using real voices.
+
+### Provider contract and selection
+
+[Speech recognition REST](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) supports short clips up to 30 seconds, auto detection via unknown and codemix output. [Audio guidance](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api) lists compressed formats and recommends 16 kHz PCM for controlled input. The app uses a narrower WAV contract so duration and size can be verified before forwarding. Saaras v4 and v3 both passed live English and Hindi probes. v4 is the documented current choice. [Bulbul REST](https://docs.sarvam.ai/api-reference/text-to-speech/convert) accepts up to 2,500 characters and returns base64 audios. The verified bulbul:v3 shubh combination accepts en-IN and hi-IN and produced mono WAV at 16 kHz. Mixed responses use hi-IN. See [Bulbul streaming options](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/bulbul-v3-best-practices). WebSocket transcription and streaming synthesis are unnecessary for a complete reviewed clip and short summary. REST speech is independent of agent SSE.
+
+### Shared meals and contextual sorting
+
+The checkpoint holds optional structured group data. A bounded parser handles explicit subgroup counts, one supported exclusion and preference per subgroup and one total budget. The workflow requests a shared compatible dish using the strictest diet and combined exclusions. It caps unit price by the remaining budget divided by portions. The selected dish enters one cart with that quantity. Mismatched group previews require correction. Unknown combinations should be clarified. The group is local to the conversation. Independent dishes, cross-account ordering and split payment are out of scope.
+
+Broad discovery can reorder the matching set by Indian local meal time. A separate opt-in [Open-Meteo](https://open-meteo.com/en/docs) signal uses the public city centre rounded to two decimal places. The API receives no GPS or street address. Rain or showers, heat at or above 30 °C and cold at or below 15 °C act as tie breakers. Only recent readings count. A per-process cache lasts ten minutes, with a 60-second negative cache and 1.5-second overall timeout. Context cannot add ineligible dishes or change the catalogue's open flag. Explicit criteria and preference ranking retain priority.
+
+## Phase 6.1 transaction and speech boundaries
+
+The simulator opens a fresh request-style transaction per tick. SQLite reserves the writer before scanning active rows with BEGIN IMMEDIATE. Otherwise a live SELECT cursor can hold a shared lock while another connection reserves a write, preventing the simulator from upgrading its lock. PostgreSQL continues to use FOR UPDATE SKIP LOCKED. A failed tick rolls back, closes its session and emits exception classes, driver codes and stack frame locations without SQL, values or source lines. The next tick derives progress from persisted creation time and step size. Lifespan shutdown signals and joins the worker before database disposal.
+
+English and fully parsed literal controls skip translation. A tightly matched standalone exclusion can only tighten constraints and request a dish. Other multilingual requests retain translation and disagreement checks. A failed discovery can ask about a literal dish suffix using authenticated MCP under the same restrictions. Past-tense ordinal statements require a new imperative. A preview cannot proceed if the cart lacks an active allergen exclusion.
+
+Speech is requested independently after text. The authenticated shell serializes automatic playback from committed SSE completions, deduplicated by conversation and message ID. It reuses up to five in-memory clips within one conversation and revokes object URLs on cleanup. Only the per-account opt-in is stored locally. There is no shared speech cache. Authentication precedes bounded reads. Default limits are 25 seconds, 960,044 WAV bytes, 8,192 bytes of multipart overhead and 24 combined requests per account per minute per process. The canonical PCM validator also checks duration. Multipart files are scoped to the form context. No raw recording is written to application storage. Submitted messages remain in normal conversation history.
+
+Before deployment enforce HTTPS, proxy body and request timeouts, a shared atomic quota across workers, provider spending and concurrency limits, secret rotation, log redaction and retention agreements for audio and synthesized text. Review temporary file permissions and monitor sanitized simulation errors and connection pool waits. Per-process quotas do not limit aggregate traffic across replicas.
+
+## Recommendation selections
+
+The chat message can include a selection with source turn, dish ID, restaurant ID, observed cart version and action (add, keep or switch). The conversation lease and expected turn still apply. LangGraph resolves the pair against the authenticated conversation's recorded recommendations and generates the displayed message from the saved dish. It combines the source restrictions with current constraints and sends a versioned add_to_cart request over authenticated MCP. No reasoning call or catalogue search is needed. Older pre-upgrade cards without saved limits can require fresh results.
+
+A restaurant conflict records the choice in the assistant turn. Keep and switch require that exact outstanding conflict. The switch operation rechecks the original cart version and restaurant, validates catalogue identity, price, location, opening status and safety limits, then replaces the lines in a single database transaction. Failed validation rolls back the operation. The usual preview and deterministic checkout approval still follow. Cart updates use the existing versioned SSE cache path.

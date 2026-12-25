@@ -23,6 +23,7 @@ def main():
             MCP_SERVER_URL=f"http://127.0.0.1:{port}/mcp",
             RATE="500",
             EVAL_MODE="false",
+            SIMULATOR="true",
             CONFIRMATION_SECONDS="300" if live else "40",
         )
         if not live:

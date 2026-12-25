@@ -76,6 +76,13 @@ def menu(s, u, p):
     return dict(restaurant=one(s, restaurants, id=p.restaurant_id), dishes=dishes)
 
 
+def view_cart(s, u, p):
+    data = summary(s, u, cart(s, u))
+    if data["restaurant_id"]:
+        data["restaurant_name"] = one(s, restaurants, id=data["restaurant_id"])["name"]
+    return data
+
+
 def order(row):
     return {**row, "order_id": row["id"]}
 
@@ -102,7 +109,14 @@ tools = {
         "add",
         "Add quantity. Optional constraints accumulate until clear or checkout. Explicit budgets may only decrease once set.",
         lambda s, u, p: mutate(
-            s, u, "add", p.dish_id, p.quantity, p.budget, constraints=p.constraints
+            s,
+            u,
+            "add",
+            p.dish_id,
+            p.quantity,
+            p.budget,
+            constraints=p.constraints,
+            card=p.card,
         ),
     ),
     "update_cart_item": (
@@ -149,7 +163,7 @@ tools = {
         m.Cart,
         "read",
         "Read current validated cart, unit prices, payable total and active limits.",
-        lambda s, u, p: summary(s, u, cart(s, u)),
+        view_cart,
     ),
     "preview_order": (
         Input,

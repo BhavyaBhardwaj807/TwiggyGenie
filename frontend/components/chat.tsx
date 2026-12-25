@@ -31,10 +31,12 @@ import type {
   Summary,
   Tool,
   Recommendation,
+  Selection,
   Preview,
 } from "@/lib/types";
 import { readEvents } from "@/lib/sse";
 import { Button } from "./ui/button";
+import { VoiceInput, Speak, Speech, AutoSpeech } from "./voice";
 import { Mark } from "./brand";
 import { Food, Review, Trace } from "./results";
 import {
@@ -89,23 +91,34 @@ function Welcome({ start }: { start: (s: string) => void }) {
   );
 }
 function Bubble({
+  conversation,
   turn,
   send,
   active,
+  group,
+  latest,
+  version,
 }: {
+  conversation?: string;
   turn: Turn;
-  send: (s: string) => void;
+  send: (s: string, selection?: Selection) => void;
+  group?: boolean;
+  latest?: boolean;
+  version?: number;
   active: boolean;
 }) {
   return (
     <article className="turn">
       <div className="mine" dir="auto">
-        {/^Add D\d+$/.test(turn.original) ? "Add this dish" : turn.original}
+        {turn.original}
       </div>
       <div className="genie">
         <Mark size={26} />
         <div>
           <strong>Genie</strong>
+          {conversation && (
+            <Speak conversation={conversation} message={turn.id} />
+          )}
           <Trace tools={turn.metrics.tools} />
           {turn.error ? (
             <p role="alert">{explain(turn.error)}</p>
@@ -124,7 +137,16 @@ function Bubble({
                     key={item.dish.id}
                     item={item}
                     onAdd={
-                      active ? () => send("Add " + item.dish.id) : undefined
+                      active && version !== undefined
+                        ? () =>
+                            send("Add " + item.dish.name, {
+                              action: "add",
+                              source: turn.id,
+                              dish_id: item.dish.id,
+                              restaurant_id: item.restaurant.id,
+                              version,
+                            })
+                        : undefined
                     }
                   />
                 ))}
@@ -134,6 +156,44 @@ function Bubble({
                 unavailable.
               </small>
             </>
+          )}
+          {turn.conflict && latest && (
+            <div className="cartDecision">
+              {!group && (
+                <Button
+                  disabled={!active}
+                  onClick={() =>
+                    send("Add to a separate bag", {
+                      ...turn.conflict!,
+                      action: "separate",
+                    })
+                  }
+                >
+                  Add to separate bag
+                </Button>
+              )}
+              <Button
+                disabled={!active}
+                variant="outline"
+                onClick={() =>
+                  send("Keep my cart", { ...turn.conflict!, action: "keep" })
+                }
+              >
+                Keep my cart
+              </Button>
+              <Button
+                variant="outline"
+                disabled={!active}
+                onClick={() =>
+                  send("Switch restaurant and replace cart", {
+                    ...turn.conflict!,
+                    action: "switch",
+                  })
+                }
+              >
+                Replace cart
+              </Button>
+            </div>
           )}
           {turn.order_id && (
             <Link className="trackLink" href={"/orders/" + turn.order_id}>
@@ -147,6 +207,7 @@ function Bubble({
 }
 export default function Chat({ id }: { id?: string }) {
   const owner = useContext(Account),
+    player = useContext(Speech)!,
     qc = useQueryClient(),
     router = useRouter(),
     { busy, lock, show } = useUi(),
@@ -168,14 +229,15 @@ export default function Chat({ id }: { id?: string }) {
     end.current?.scrollIntoView({ block: "end" });
   }, [live, latest?.id, pending]);
   useEffect(() => () => controller.current?.abort(), [id]);
-  async function send(text: string) {
+  async function send(text: string, selection?: Selection) {
+    if (text.length > 1000) return;
     if (!text.trim() || useUi.getState().busy || (id && !thread)) return;
     const ac = new AbortController();
     controller.current = ac;
     lock(true);
     setError("");
     setStatus("Understanding your request…");
-    setDraft("");
+    if (!selection) setDraft("");
     setPending(undefined);
     const mid = crypto.randomUUID();
     const part: Turn = {
@@ -197,7 +259,7 @@ export default function Chat({ id }: { id?: string }) {
         root + "/" + key + "/messages",
         owner,
         "POST",
-        { text, message_id: mid, expected_turn: latest?.id ?? "" },
+        { text, selection, message_id: mid, expected_turn: latest?.id ?? "" },
         ac.signal,
       );
       if (!r.body) throw Error("INTERRUPTED");
@@ -259,6 +321,11 @@ export default function Chat({ id }: { id?: string }) {
             setStatus("");
             break;
           case "done":
+            if (typeof data.original === "string")
+              part.original = data.original;
+            if (data.conflict) part.conflict = data.conflict as Selection;
+            if (data.updated && !part.error)
+              player.enqueue({ conversation: e.conversation_id, message: mid });
             committed = checkpoint(
               qc,
               owner,
@@ -336,11 +403,15 @@ export default function Chat({ id }: { id?: string }) {
               }}
             />
           ) : (
-            messages.map((t) => (
+            messages.map((t, index) => (
               <Bubble
                 key={t.id}
+                conversation={id}
                 turn={t}
-                active={latest === t && !busy}
+                active={!busy && index >= (thread?.reset_since ?? 0)}
+                group={!!thread?.group}
+                latest={latest === t && index >= (thread?.reset_since ?? 0)}
+                version={bag?.version}
                 send={send}
               />
             ))
@@ -370,6 +441,17 @@ export default function Chat({ id }: { id?: string }) {
             void send(draft.trim());
           }}
         >
+          <VoiceInput
+            key={(id ?? "new") + (latest?.id ?? "")}
+            disabled={busy || (!!id && !thread)}
+            insert={(value) => {
+              setDraft(
+                (prev) => prev + (prev && !/\s$/.test(prev) ? " " : "") + value,
+              );
+              input.current?.focus();
+            }}
+          />
+          <AutoSpeech />
           <textarea
             aria-label="Message Genie"
             ref={input}
@@ -390,18 +472,25 @@ export default function Chat({ id }: { id?: string }) {
             }}
           />
           <Button
-            disabled={busy || !draft.trim() || (!!id && !thread)}
+            disabled={
+              busy || draft.length > 1000 || !draft.trim() || (!!id && !thread)
+            }
             aria-label="Send message"
             size="icon"
           >
             <ArrowUp />
           </Button>
         </form>
-        <small aria-live="polite">
-          {busy
-            ? "Working on your request…"
-            : "Review your bag before confirming. No real payment."}
-        </small>
+        {draft.length > 1000 && (
+          <small role="alert">
+            Shorten your message to 1,000 characters to send.
+          </small>
+        )}
+        {busy && (
+          <span className="sr-only" role="status">
+            Working on your request…
+          </span>
+        )}
       </div>
     </main>
   );

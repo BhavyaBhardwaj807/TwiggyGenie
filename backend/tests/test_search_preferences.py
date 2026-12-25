@@ -58,12 +58,15 @@ def test_empty_search_suggests_only_catalogue_results(account, monkeypatch):
 
     monkeypatch.setattr(providers, "reason", missing)
     result = send(account, "Find UnlistedMealXYZ under 500 without peanuts")
-    assert not result["options"] and not result["pending"]
-    reply = result["question"]
-    assert "Other dishes that fit:" in reply
+    assert result["options"] and not result["pending"]
+    reply = result["messages"][-1]["reply"]
+    assert result["messages"][-1]["recommendations"]
     assert "UnlistedMealXYZ" not in reply
     catalogue = account.get("/api/catalogue").json()
     assert any(d["name"] in reply for d in catalogue["dishes"])
+    for item in result["messages"][-1]["recommendations"]:
+        assert item["dish"]["price"] <= 500
+        assert "peanut" not in item["dish"]["allergens"]
     assert result["active"]["budget"] == 500
     assert not account.get("/api/cart").json()["items"]
     tiny = send(account, "Find UnlistedMealXYZ under 1")

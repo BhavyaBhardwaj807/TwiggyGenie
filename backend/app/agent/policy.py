@@ -22,6 +22,7 @@ def approval(text):
         "हां",
         "हाँ कर दो",
         "ऑर्डर कर दो",
+        "order kar do",
     }
 
 
@@ -69,6 +70,24 @@ def uncertain_allergy(text):
     )
 
 
+def requested_kind(text):
+    """A dish category is narrower than the set permitted by a profile."""
+    t = clean(text)
+    if re.search(
+        r"\b(no|not|avoid|exclude|without|don't|nahi|nahin|mat|bina|except|only veg|or|and)\b|नहीं|बिना|मत |और|या ",
+        t,
+    ):
+        return None
+    if re.search(r"\bnon[ -]?veg(?:etarian)?\b|नॉन[ -]?वेज|मांसाहारी", t):
+        return "nonveg"
+    if re.fullmatch(
+        r"(?:show me |show |find |suggest |i want )?(?:some )?eggs?(?: dishes| options| food| meals)?(?: please)?",
+        t,
+    ):
+        return "egg"
+    return None
+
+
 def signals(text):
     t = (
         text.lower()
@@ -100,7 +119,7 @@ def signals(text):
     )
     allergens = set()
     for label, pattern in {
-        "peanut": "peanuts?|groundnuts?|moongphali|moongfali|mungphali|mungfali|मूंगफली",
+        "peanut": "peanuts?|groundnuts?|moongphali|moongfali|mungphali|mungfali|मू[ंँ]ग ?फली",
         "egg": "eggs?|anda|अंडा",
         "dairy": "dairy|milk|doodh|दूध",
         "soy": "soy",
@@ -118,7 +137,7 @@ def signals(text):
     return budget, eta, q, diet, allergens
 
 
-FREE_SPICE = r"(?:any (?:spice|heat)(?: level)?(?: is (?:fine|ok|okay))?|no spice preference|remove (?:the )?spice (?:limit|filter)|spice (?:level )?doesn['’]t matter)"
+FREE_SPICE = r"(?:(?:ab |अब )?(?:spice level|स्पाइस लेवल) (?:matter nahi karta|matter नहीं करता|मैटर नहीं करता)|any (?:spice|heat)(?: level)?(?: is (?:fine|ok|okay))?|no spice preference|remove (?:the )?spice (?:limit|filter)|spice (?:level )?doesn['’]t matter)"
 FREE_CUISINE = r"(?:any cuisine(?: is (?:fine|ok|okay))?|no cuisine preference|remove (?:the )?cuisine (?:limit|filter))"
 
 
@@ -146,7 +165,9 @@ def search_preferences(turn, p, prior):
         return
     text = clean(turn.original)
     cues = text + " " + clean(turn.normalized)
-    free_spice = re.search(r"\b" + FREE_SPICE + r"\b", text)
+    free_spice = re.fullmatch(FREE_SPICE, text) or re.search(
+        r"\b" + FREE_SPICE + r"\b", text
+    )
     free_cuisine = re.search(r"\b" + FREE_CUISINE + r"\b", text)
     named = [
         c
@@ -249,8 +270,10 @@ def reconcile(turn, p, prior):
                 )
             )
 
-        if negated(turn.original) != negated(turn.normalized) or any(
-            x != y and (x or y) for x, y in zip(a, b)
+        if (
+            reference_index(turn.original) != reference_index(turn.normalized)
+            or negated(turn.original) != negated(turn.normalized)
+            or any(x != y and (x or y) for x, y in zip(a, b))
         ):
             raise Error("LANGUAGE_CONFLICT")
     for key, value in zip(("budget", "max_eta", "quantity", "diet"), a[:4]):
@@ -277,9 +300,50 @@ def reconcile(turn, p, prior):
     return Plan.model_validate(p.model_dump())
 
 
+def exclusion_only(text):
+    """A complete standalone restriction can tighten search, never change a cart."""
+    phrase = clean(text)
+    if re.fullmatch(
+        r"(?:मू[ंँ]ग ?फली|दूध|अंडा) (?:बिल्कुल |बिलकुल )?नहीं (?:होना |होनी )?चाहिए|(?:no|avoid|exclude) (?:eggs?|peanuts?|gluten|dairy|milk|soy|shellfish)(?: please)?",
+        phrase,
+    ):
+        return signals(text)[4]
+    return set()
+
+
+def past_selection(text):
+    return re.fullmatch(
+        r"(?:i )?(?:ordered|added|selected) (?:the )?(?:first|second|1st|2nd) (?:one|option|item)",
+        clean(text),
+    )
+
+
 def cart_phrase(text):
     """Only literal complete commands can skip translation and extraction."""
     phrase = clean(text)
+    if re.fullmatch(
+        r"(?:please )?(?:add|order) (?:the )?(?:first|second|1st|2nd) (?:one|option|item)(?: please)?",
+        phrase,
+    ):
+        return "select"
+    if phrase in {"make it two", "make it 2"}:
+        return "two"
+    if phrase in {
+        "नहीं बस एक ही चाहिए",
+        "नहीं बस 1 ही चाहिए",
+        "nahi bas ek hi chahiye",
+        "बस एक ही चाहिए",
+    }:
+        return "one"
+    if phrase in {"एक और ऐड करो", "1 और add करो", "1 और ऐड करो", "एक और add करो"}:
+        return "increment"
+    if phrase in {
+        "दूसरा वाला ऐड कर दो",
+        "दूसरा वाला add कर दो",
+        "पहला वाला ऐड कर दो",
+        "पहला वाला add कर दो",
+    }:
+        return "select"
     if re.fullmatch(r"(?:do|2)(?: plate[s]?)? kar do", phrase):
         return "two"
     if re.fullmatch(r"(?:bas )?ek(?: hi)? chahiye", phrase):
@@ -296,9 +360,9 @@ def cart_phrase(text):
 
 
 def reference_index(text):
-    if re.search(r"\b(second|dusra|doosra)\b|दूसर", text, re.I):
+    if re.search(r"\b(second|2nd|dusra|doosra)\b|दूसर", text, re.I):
         return 1
-    if re.search(r"\b(first|that one|pehla)\b|पहल", text, re.I):
+    if re.search(r"\b(first|1st|that one|pehla)\b|पहल", text, re.I):
         return 0
     return None
 
@@ -325,6 +389,26 @@ def ground(text, p, prior):
     from app.users.memory import CUISINES
 
     if p.intent in {"discover", "order"}:
+        # Normalize script, fused words and ASR plurals without inventing a
+        # replacement for a more specific dish (e.g. onion dosa).
+        aliases = {
+            "डोसा": "Dosa",
+            "dosa": "Dosa",
+            "dosas": "Dosa",
+            "मसालाडोसा": "Masala Dosa",
+            "masaladosa": "Masala Dosa",
+            "masaladosas": "Masala Dosa",
+            "मैसूरमसालाडोसा": "Mysore Masala Dosa",
+            "mysoremasaladosa": "Mysore Masala Dosa",
+            "mysoremasaladosas": "Mysore Masala Dosa",
+        }
+        compact = re.sub(r"[ -]", "", (p.dish or "").casefold())
+        if compact in aliases:
+            p.dish = aliases[compact]
+        if re.fullmatch(r"(?:भाई )?(?:मुझे )?डोसा दिखाओ", clean(text)):
+            p.dish = "Dosa"
+        if re.fullmatch(r"order (?:[1-9]|six) mysore masala ?dosas?", clean(text)):
+            p.dish = "Mysore Masala Dosa"
         for name in sorted(CUISINES):
             if not name.endswith("s"):
                 continue
@@ -434,9 +518,9 @@ def line(lang, key):
             "तीखेपन की सीमा के कारण मेल नहीं मिला। इसे हटाने के लिए “any spice level is fine” लिखें।",
         ),
         "miss_cuisine": (
-            "The requested cuisine rules out available matches. You could try a different cuisine.",
-            "Is cuisine mein match nahi mila. Koi aur cuisine try karein?",
-            "इस प्रकार के खाने का मेल नहीं मिला। कोई और प्रकार आज़माएँ?",
+            "I couldn’t find {cuisine} food in {city} matching your filters ({diet}). Would you like to see these alternatives from other cuisines? {names}",
+            "{city} mein aapke filters ({diet}) ke saath {cuisine} nahi mila. Doosri cuisines se ye options dikhaun? {names}",
+            "{city} में आपकी शर्तों ({diet}) के हिसाब से {cuisine} खाना नहीं मिला। क्या मैं दूसरे व्यंजनों के ये विकल्प दिखाऊँ? {names}",
         ),
         "miss_restaurant": (
             "The requested restaurant rules out available matches. You could try another restaurant.",

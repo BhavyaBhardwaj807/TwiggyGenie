@@ -48,7 +48,7 @@ export function listenForChanges(client: QueryClient, owner: string) {
 
 // MCP intentionally omits the address on a basic cart. Only a full
 // server preview can supply the address used for checkout validation.
-const cartEvent = z.object({
+const cartBase = z.object({
   version: z.number().int().nonnegative(),
   restaurant_id: z.string().nullable(),
   items: z.array(
@@ -66,6 +66,9 @@ const cartEvent = z.object({
     diets: z.array(z.string()),
     allergens: z.array(z.string()),
   }),
+});
+const cartEvent = cartBase.extend({
+  saved_bags: z.array(z.object({ name: z.string(), items: cartBase.shape.items })).optional(),
 });
 const previewEvent = z.object({
   expires: z.number(),
@@ -131,6 +134,11 @@ export function checkpoint(
   client.setQueryData<Thread>(queryKey, {
     conversation_id: id,
     stage: data.stage,
+    reset_since: old?.reset_since,
+    active: {
+      diet: typeof data.active_diet === "string" ? data.active_diet : null,
+    },
+    group: data.group_order,
     pending,
     messages: [
       ...(old?.messages ?? []),

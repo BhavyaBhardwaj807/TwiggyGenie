@@ -1,5 +1,41 @@
 # Twiggy Genie
 
+## Phase 6 voice ordering
+
+Use Chrome on localhost, 127.0.0.1 or HTTPS and allow microphone access for this site. Tap the microphone, speak and stop. The transcript appends to your draft. Edit it in the message box and use **Send** or Enter. Cancelling leaves your draft untouched. Verify names, negation, allergies, quantities and budgets every time. Switch freely between typed and reviewed speech. Text still works when voice fails.
+
+Recording ends after 25 seconds or when stopped or cancelled. The browser converts audio to mono WAV. Sarvam AI processes clips and short spoken summaries. Twiggy Genie does not retain raw recordings in application storage. This makes no guarantee about Sarvam retention. Submitted transcripts become ordinary chat messages. Do not speak credentials. The speaker control reads an assistant summary. The speaker beside the microphone toggles automatic playback for new replies. It starts off and remembers your choice per account in this browser. If the browser blocks audio, tap Play on the reply. Audio itself never approves checkout.
+
+### Resetting restrictions mid-chat
+
+Open **Your bag → Edit**. Select a diet, specify medical allergies or choose **No allergies**, and enter a new budget. Confirm any removal of a saved allergy. **Save restrictions** replaces the profile settings and clears the current chat’s previous filters, group plan and checkout approval. The transcript stays visible. Request fresh recommendations before adding from a card. Compatible bag items stay in place. A conflicting bag can only be emptied by explicitly choosing **Clear bag and save**. Cancel leaves the original settings intact.
+
+### Adding a recommendation
+
+Each Add button selects the exact menu item shown, including on earlier recommendations. If another restaurant is already in the bag, choose **Keep my cart** or **Replace cart**. Replacement rechecks the item and current restrictions before committing. A new preview still requires separate checkout approval.
+
+### Existing Windows workspace
+
+After the [clean setup](#clean-setup-in-windows-powershell), use the same development servers. In PowerShell at the repository root update dependencies and run voice tests against isolated fixtures with the authorized dataset installed. Keep the existing backend/.env and add missing options from [the example](backend/.env.example). Set SARVAM_ENABLED and VOICE_ENABLED true. Use the backend SARVAM_API_KEY and AI Credits LLM_API_KEY. Do not set them in browser configuration.
+
+~~~powershell
+$env:Path="$PWD\.venv311\Scripts;$env:Path"
+python -m pip install -r backend/requirements.txt
+Set-Location frontend
+npm.cmd ci
+npm.cmd run build
+npm.cmd run test:e2e
+Set-Location ..
+~~~
+
+The [voice evaluation guide](evals/VOICE.md) covers live tests, costs, timing and limitations. [Recording](specs/voice-ordering/SPEC.md) and [speech](specs/spoken-assistant-responses/SPEC.md) describe the contracts. Existing checkout requires review and two distinct approvals above ₹2,000.
+
+### Shared meals and context
+
+Try “We are four people. Two are vegetarian, one is Jain, and one eats eggs. Total budget is ₹1200.” Choose one suggestion to add four portions. For explicit subgroup preferences try “Group of 3. Two are veg without peanuts prefer mild, one is Jain. Budget 600”. Use an empty bag. The [group grammar](specs/group-ordering/SPEC.md) supports one shared compatible meal, with the owner's stricter constraints preserved.
+
+[Context ranking](specs/context-aware-recommendations/SPEC.md) uses Indian city time. Optional WEATHER_ENABLED=true sends only rounded city-centre coordinates to [Open-Meteo](https://open-meteo.com/en/docs). Weather is off by default. Results continue without it when unavailable. Review provider usage and attribution terms before deployment.
+
 [Phase 5.1 evidence](evals/PHASE51.md) records 39/40 live cases. O06 missed the required explanation. The separate X3 language case stopped on conflicting translations. These measurements used local fixtures.
 
 **New checkout** — Read the [dataset requirements](data/README.md) and follow [clean setup](#clean-setup-in-windows-powershell) before starting the frontend in a second terminal. The first startup block below is only for an existing pgserver installation.
@@ -77,6 +113,21 @@ For a disposable SQLite demo, skip password generation and Compose, then substit
 
 Wait for PostgreSQL to accept connections before migrating. With an existing server, skip Compose and use its connection URL. The seed reads only data/twiggy_genie_v1 JSON, skips existing IDs and reports invalid rows. The 40 intents are reserved for later evaluations. See [OpenAPI](http://127.0.0.1:8000/docs), /health and /ready.
 
+## Deploy the frontend and backend together on Render
+
+Create a Docker Web Service from the repository root with `./Dockerfile`,
+the Free instance type, and `/ready` as its health check. Leave Docker
+Command empty. Open the resulting Render HTTPS URL for the Next.js app.
+FastAPI runs on loopback in the same container. Next.js serves the browser
+API and forwards the health and MCP paths.
+
+Set the backend secrets and provider settings from
+[`backend/.env.example`](backend/.env.example) in Render. Use the seeded Neon
+database for `DATABASE_URL` and keep the deployment's JWT and confirmation
+encryption keys stable. Render's public URL supplies the default app origin.
+For a custom domain, set `APP_ORIGIN` to its exact HTTPS origin. The image
+excludes local environment files and the private dataset.
+
 ## Configuration
 
 Settings read environment variables before backend/.env. DATABASE_URL and JWT_SECRET (at least 32 random characters) are required. EVAL_MODE defaults off. Set it true on the evaluator deployment only. CORS_ORIGINS accepts a JSON list of exact origins and defaults to empty. RATE defaults to 20 authentication requests per client IP per minute per process. TOKEN_SECONDS defaults to 3600, CONFIRMATION_SECONDS to 300, SPEED to 20 km/h, SIMULATOR to true and STEP_SECONDS to 60.
@@ -109,7 +160,7 @@ From backend, run `python -m pytest -q`, `ruff check .` and `ruff format --check
 
 ## Limitations
 
-One replaceable address and one restaurant per cart. Registration and evaluation initially use city centres. PUT /api/me/address replaces the current address. Coordinates (latitude, longitude) are Bengaluru (12.9716,77.5946), Mumbai (19.076,72.8777), Delhi (28.6139,77.209), Pune (18.5204,73.8567), Chennai (13.0827,80.2707) and Hyderabad (17.385,78.4867). No delivery radius, payment capture, taxes or fees. Item subtotal is payable. No distributed throttling or token revocation. Voice is outside Phase 4. Use a private database directory outside cloud sync for operational deployments.
+One replaceable address and one restaurant per order. Choose **Add to separate bag** on a recommendation from another restaurant to save the current bag and start another. Switch between up to ten bags under **Other bags**. Prices and restrictions are checked again when switching. Budgets, reviews and checkouts apply to the active bag only. Registration and evaluation initially use city centres. PUT /api/me/address replaces the current address. Coordinates (latitude, longitude) are Bengaluru (12.9716,77.5946), Mumbai (19.076,72.8777), Delhi (28.6139,77.209), Pune (18.5204,73.8567), Chennai (13.0827,80.2707) and Hyderabad (17.385,78.4867). No delivery radius, payment capture, taxes or fees. Item subtotal is payable. No distributed throttling or token revocation. Voice is outside Phase 4. Use a private database directory outside cloud sync for operational deployments.
 
 ## Phase 2 — remote MCP
 
@@ -305,3 +356,7 @@ The [serial controlled reference](evals/public-evidence/20261222T013053770732-co
 The [release report](evals/PHASE51.md) and [reproduction commands](evals/README.md#phase-51-reproducibility) preserve the historical Phase 5 comparisons. The new complete live run handled 39/40 requests including 17/17 feasible, 16/17 infeasible and 6/6 clarification-only. Mean latency was 4.06 s and p95 was 8.76 s. No mandatory violations were detected. The separate language probe passed H13 and failed X3 safely on translation disagreement. The expanded controlled suite passed 133/134 on first exposure and 134/134 in regression. All 32 direct MCP scenarios passed.
 
 The Windows local database pool change eliminated the observed account timeouts in the repeat experiment. All 864 measured operations passed including six 20-user bursts. Single-connection queuing limits parallel SQL throughput. This local result is not a production capacity estimate.
+
+## Phase 6.1 release checks
+
+The original synthetic voice suite reached 21/22 tasks (previously 19/22). The separate held-out set reached 11/12. Both ordinal misses required clarification. These results do not establish physical microphone or regional accent reliability. See the [release report](evals/RELEASE61.md) and [human speaker checklist](evals/MICROPHONE.md). Recording sends audio to Sarvam, and playback sends assistant text. Provider retention terms require review before public use.

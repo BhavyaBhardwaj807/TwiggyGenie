@@ -105,7 +105,7 @@ export function Food({
           {reason}
         </small>
       ))}
-      <div className="spread">
+      <div className="foodFooter">
         <strong>₹{d.price}</strong>
         <small>{r.is_open ? "Open when checked" : "Closed"}</small>
         <Button

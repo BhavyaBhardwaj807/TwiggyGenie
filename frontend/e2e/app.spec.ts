@@ -210,3 +210,97 @@ test("Interrupted response reconciles from the saved conversation", async ({
   expect(count).toBe(1);
   await expect(page.getByText("Track simulated delivery")).toHaveCount(0);
 });
+
+test("rebuild restrictions in the same conversation on desktop and mobile", async ({
+  page: p,
+}) => {
+  await join(p);
+  await send(p, "Find dosa");
+  const url = p.url();
+  const editor = p.locator(".restrictionForm:visible");
+  const restrictions = p.locator(".safe:visible");
+  async function open() {
+    await button(p, "Edit restrictions").click();
+    await expect(editor.getByLabel("Dietary preference")).toHaveValue("");
+    await expect(editor.getByLabel(/Default budget/)).toHaveValue("");
+    await expect(editor.locator("input:checked")).toHaveCount(0);
+  }
+  await open();
+  await button(p, "Cancel").click();
+  await expect(restrictions).toContainText("No peanut");
+  await open();
+  await editor.getByLabel("Dietary preference").selectOption("jain");
+  await editor.getByLabel("Soy").check();
+  await editor.getByLabel("Remove saved allergies for Peanut").check();
+  await editor.getByLabel(/Default budget/).fill("1000");
+  await button(p, "Save restrictions").click();
+  await expect(restrictions).toContainText("Jain");
+  await expect(restrictions).toContainText("No soy");
+  await expect(button(p, "Add").first()).toBeDisabled();
+  await p.reload();
+  await expect(restrictions).toContainText("Jain");
+  await p.setViewportSize({ width: 390, height: 844 });
+  await button(p, "Bag").click();
+  await open();
+  await editor.getByLabel("Dietary preference").selectOption("nonveg");
+  await editor.getByLabel("No allergies").check();
+  await editor.getByLabel("Remove saved allergies for Soy").check();
+  await editor.getByLabel(/Default budget/).fill("850");
+  await button(p, "Save restrictions").click();
+  await expect(editor).toHaveCount(0);
+  await expect(p).toHaveURL(url);
+  await expect(p.locator(".turn")).toHaveCount(1);
+  await send(p, "Show non veg options");
+  await expect(
+    p.locator(".turn").last().locator(".food").first(),
+  ).toContainText("Non-vegetarian");
+  await p
+    .locator(".turn")
+    .last()
+    .getByRole("button", { name: "Add", exact: true })
+    .first()
+    .click();
+  await expect(button(p, "Confirm order")).toBeEnabled();
+
+  await p.locator(".mobileTop").getByRole("button", { name: /₹/ }).click();
+  await open();
+  await editor.getByLabel("Dietary preference").selectOption("veg");
+  await editor.getByLabel("No allergies").check();
+  await editor.getByLabel(/Default budget/).fill("850");
+  await button(p, "Save restrictions").click();
+  await expect(editor.getByRole("alert")).toContainText(
+    "Your bag is unchanged",
+  );
+  await button(p, "Clear bag and save").click();
+  await expect(editor).toHaveCount(0);
+  await expect(button(p, "Confirm order")).toHaveCount(0);
+  await button(p, "Bag").click();
+  await expect(restrictions).toContainText("Vegetarian");
+});
+
+test("separate restaurant bags survive switching and checkout", async ({ page }) => {
+  await join(page);
+  await send(page, "Find food");
+  const cards = page.locator(".turn").first().locator(".food");
+  await expect(cards.nth(2)).toBeVisible();
+  const first = await cards.first().locator(".venue").innerText();
+  const last = await cards.last().locator(".venue").innerText();
+  await cards.first().getByRole("button", { name: "Add" }).click();
+  await expect(button(page, "Confirm order")).toBeEnabled();
+  await cards.last().getByRole("button", { name: "Add" }).click();
+  await button(page, "Add to separate bag").click();
+  const saved = page.getByRole("region", { name: "Other bags" });
+  await expect(saved).toContainText(first);
+  await expect(button(page, "Confirm order")).toBeEnabled();
+  await page.reload();
+  await button(page, "Switch bag").click();
+  await expect(saved).toContainText(last);
+  await expect(button(page, "Confirm order")).toBeDisabled();
+  await button(page, "Review order").click();
+  await button(page, "Confirm order").click();
+  await expect(page.getByText("Track simulated delivery")).toBeVisible();
+  await expect(saved).toContainText(last);
+  await button(page, "Switch bag").click();
+  await expect(saved).toHaveCount(0);
+  await expect(page.locator(".cartBody:visible")).toContainText(last);
+});

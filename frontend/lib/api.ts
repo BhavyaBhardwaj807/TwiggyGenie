@@ -13,13 +13,20 @@ const errors: Record<string, string> = {
   AGENT_TIMEOUT:
     "Genie timed out. Check your bag and orders before trying again.",
   BUDGET_EXCEEDED: "This would exceed your budget. Try a smaller quantity.",
-  ALLERGEN_CONFLICT: "This conflicts with a listed allergy.",
-  DIET_VIOLATION: "This dish conflicts with your diet.",
-  RESTAURANT_CLOSED: "This restaurant is closed.",
+  ALLERGEN_CONFLICT:
+    "This conflicts with a listed allergy. Choose a different dish.",
+  DIET_VIOLATION:
+    "This dish conflicts with your diet. Choose a compatible dish.",
+  RESTAURANT_CLOSED: "This restaurant is closed. Choose an open restaurant.",
   INVALID_QUANTITY: "Choose a valid quantity.",
   RESTAURANT_CONFLICT:
     "Your bag contains food from another restaurant. Clear it first to switch.",
+  STALE_RECOMMENDATION:
+    "This recommendation changed or expired. Ask for fresh options.",
+  DISH_NOT_FOUND:
+    "This dish is unavailable for your delivery address. Choose another dish.",
   STALE_TURN: "This conversation changed. Review the latest message.",
+  BAG_LIMIT: "You have 10 bags. Remove a saved bag or check out first.",
   CART_CHANGED: "Your bag changed. Review it again.",
   PROFILE_CHANGED: "Your profile changed. Review the order again.",
   CONFIRMATION_EXPIRED: "Review expired. Request a new preview.",
@@ -27,6 +34,8 @@ const errors: Record<string, string> = {
   LLM_RATE_LIMIT: "Genie is busy. Please try again shortly.",
   UNAVAILABLE: "Connection lost. Check the latest state before trying again.",
   CONVERSATION_BUSY: "Genie is still working on your previous message.",
+  ALLERGY_CONFIRMATION_REQUIRED:
+    "Your saved allergies changed. Cancel and reopen the editor to review them.",
   INVALID_REQUEST: "Please check the information you entered.",
   INTERRUPTED: "Reply interrupted. Check your bag and orders before retrying.",
   BAD_STREAM: "Could not read the reply. Refresh before trying again.",

@@ -24,6 +24,7 @@ import { Account, api, useMe, useData, useCart, explain } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import type { Summary } from "@/lib/types";
 import { listenForChanges } from "@/lib/cache";
+import { Player, Speech } from "./voice";
 import { Brand } from "./brand";
 import { Button } from "./ui/button";
 import CartPanel from "./cart";
@@ -146,6 +147,14 @@ function Frame({ children }: { children: React.ReactNode }) {
     me = useMe(),
     qc = useQueryClient(),
     owner = useContext(Account);
+  const [player] = useState(() => new Player(owner));
+  useEffect(() => {
+    player.restore();
+    return () => player.reset();
+  }, [player]);
+  useEffect(() => {
+    if (player.scope && path !== "/chat/" + player.scope) player.reset();
+  }, [path, player]);
   useEffect(() => listenForChanges(qc, owner), [qc, owner]);
   useEffect(() => {
     const c = new BroadcastChannel("twiggy-account");
@@ -192,7 +201,7 @@ function Frame({ children }: { children: React.ReactNode }) {
           <Button onClick={() => location.reload()}>Reload</Button>
         </section>
       ) : (
-        children
+        <Speech.Provider value={player}>{children}</Speech.Provider>
       )}
       {chat && (
         <aside className="right">
@@ -249,7 +258,7 @@ export default function Shell({
   return (
     <Account.Provider value={user}>
       <QueryClientProvider client={client}>
-        <Frame>{children}</Frame>
+        <Frame key={user}>{children}</Frame>
       </QueryClientProvider>
     </Account.Provider>
   );

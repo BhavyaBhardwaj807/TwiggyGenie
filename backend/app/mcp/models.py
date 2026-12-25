@@ -27,8 +27,17 @@ class SetQuantity(DishKey):
     constraints: Restrictions | None = None
 
 
+class Card(Input):
+    restaurant_id: Id
+    version: int = Field(strict=True, ge=0)
+    price: int = Field(strict=True, gt=0)
+    name: str = Field(max_length=256)
+    separate: bool = Field(False, strict=True)
+    switch_from: Id | None = None
+
+
 class Add(SetQuantity):
-    pass
+    card: Card | None = None
 
 
 class Swap(SetQuantity):
@@ -99,7 +108,14 @@ class Active(BaseModel):
     budget: int
 
 
+class SavedBag(BaseModel):
+    name: str
+    items: list[Line]
+
+
 class Cart(BaseModel):
+    saved_bags: list[SavedBag] = Field(default_factory=list)
+    restaurant_name: str | None = None
     items: list[Line]
     restaurant_id: str | None
     subtotal: int
