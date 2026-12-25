@@ -113,6 +113,21 @@ For a disposable SQLite demo, skip password generation and Compose, then substit
 
 Wait for PostgreSQL to accept connections before migrating. With an existing server, skip Compose and use its connection URL. The seed reads only data/twiggy_genie_v1 JSON, skips existing IDs and reports invalid rows. The 40 intents are reserved for later evaluations. See [OpenAPI](http://127.0.0.1:8000/docs), /health and /ready.
 
+## Deploy the frontend and backend together on Render
+
+Create a Docker Web Service from the repository root with `./Dockerfile`,
+the Free instance type, and `/ready` as its health check. Leave Docker
+Command empty. Open the resulting Render HTTPS URL for the Next.js app.
+FastAPI runs on loopback in the same container. Next.js serves the browser
+API and forwards the health and MCP paths.
+
+Set the backend secrets and provider settings from
+[`backend/.env.example`](backend/.env.example) in Render. Use the seeded Neon
+database for `DATABASE_URL` and keep the deployment's JWT and confirmation
+encryption keys stable. Render's public URL supplies the default app origin.
+For a custom domain, set `APP_ORIGIN` to its exact HTTPS origin. The image
+excludes local environment files and the private dataset.
+
 ## Configuration
 
 Settings read environment variables before backend/.env. DATABASE_URL and JWT_SECRET (at least 32 random characters) are required. EVAL_MODE defaults off. Set it true on the evaluator deployment only. CORS_ORIGINS accepts a JSON list of exact origins and defaults to empty. RATE defaults to 20 authentication requests per client IP per minute per process. TOKEN_SECONDS defaults to 3600, CONFIRMATION_SECONDS to 300, SPEED to 20 km/h, SIMULATOR to true and STEP_SECONDS to 60.
