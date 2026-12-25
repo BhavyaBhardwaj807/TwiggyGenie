@@ -908,12 +908,26 @@ progress::-webkit-progress-value {
   font-size: 12px;
   flex-wrap: wrap;
 }
-.food .spread:last-child {
+.foodFooter {
   margin-top: auto;
   padding-top: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
 }
-.food .spread:last-child strong {
+.foodFooter strong {
   font-size: 17px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.foodFooter small {
+  grid-column: 1;
+  grid-row: 2;
+}
+.foodFooter .btn {
+  grid-column: 2;
+  grid-row: 1 / 3;
 }
 .food .btn {
   color: var(--orange);

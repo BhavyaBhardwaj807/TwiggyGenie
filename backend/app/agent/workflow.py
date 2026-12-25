@@ -633,7 +633,28 @@ class Workflow:
                 and not rid
                 and p.intent in ("discover", "restaurant", "order")
             ):
-                reason, explanation = await self.explain_miss(filters)
+                reason, explanation, matches = await self.explain_miss(filters)
+                if reason == "dish" and p.intent == "discover" and not s.group:
+                    # These results satisfy every filter except the requested dish.
+                    s.options = [
+                        Dish.model_validate(venue["matching_dish"]) for venue in matches
+                    ]
+                    s.restaurant_id = matches[0]["id"]
+                    t.recommendations = [
+                        Recommendation(
+                            restaurant=venue,
+                            dish=venue["matching_dish"],
+                            reasons=[],
+                        )
+                        for venue in matches
+                    ]
+                    t.reply = explanation.strip()
+                    s.question = None
+                    self.emit(
+                        "recommendations",
+                        items=[row.model_dump() for row in t.recommendations],
+                    )
+                    return END
                 if reason == "cuisine" and not s.group:
                     detail, question = explanation, ""
                 else:
@@ -769,17 +790,23 @@ class Workflow:
                     dict.fromkeys(r["matching_dish"]["name"] for r in matches)
                 )
                 if label == "cuisine" and not self.s.group:
-                    return label, self.say("miss_cuisine").format(
-                        city=filters["city"],
-                        cuisine=filters["cuisine"],
-                        names=names,
-                        diet=filters.get("diet") or filters.get("veg_type") or "",
-                    ).replace(" ()", "")
+                    return (
+                        label,
+                        self.say("miss_cuisine")
+                        .format(
+                            city=filters["city"],
+                            cuisine=filters["cuisine"],
+                            names=names,
+                            diet=filters.get("diet") or filters.get("veg_type") or "",
+                        )
+                        .replace(" ()", ""),
+                        [],
+                    )
                 if label == "cuisine":
-                    return label, ""
-                return label, self.say("miss_dish").format(names=names) + " "
-            return label, self.say("miss_" + label) + " "
-        return None, ""
+                    return label, "", []
+                return label, self.say("miss_dish").format(names=names) + " ", matches
+            return label, self.say("miss_" + label) + " ", []
+        return None, "", []
 
     async def edit(self):
         p, s = self.p, self.s
