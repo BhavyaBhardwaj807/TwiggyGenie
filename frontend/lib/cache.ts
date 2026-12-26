@@ -3,11 +3,14 @@ import type { QueryClient } from "@tanstack/react-query";
 import type { Cart, Summary, Thread, Turn } from "./types";
 
 export const conversations = "chat/conversations";
+// SSR queries must not keep the Node server alive with garbage-collection timers.
+export const gcTime = (duration: number) =>
+  typeof window === "undefined" ? Infinity : duration;
 export function cachePolicy(path: string) {
   if (path === "catalogue")
     return {
       staleTime: 30 * 60_000,
-      gcTime: 60 * 60_000,
+      gcTime: gcTime(60 * 60_000),
       refetchOnWindowFocus: false,
     };
   return { staleTime: path === "me" ? 60_000 : 20_000 };

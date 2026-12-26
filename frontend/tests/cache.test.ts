@@ -24,6 +24,10 @@ const done = {
   pending: null,
 };
 
+it("does not schedule query garbage collection timers during SSR", () => {
+  expect(cachePolicy("catalogue").gcTime).toBe(Infinity);
+});
+
 it("applies a committed turn once and isolates account histories", () => {
   const qc = new QueryClient();
   for (const owner of ["a", "b"]) qc.setQueryData([owner, conversations], []);

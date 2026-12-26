@@ -1,5 +1,6 @@
 """Run the real HTTP stack on a disposable database for browser journeys."""
 
+import asyncio
 import os
 import secrets
 import sys
@@ -60,14 +61,35 @@ def main():
             providers.reason = fake
             providers.translate = translate
         try:
-            uvicorn.run(
-                app,
-                host="127.0.0.1",
-                port=port,
-                access_log=False,
-                log_level="warning",
-                ws="none",
-            )
+            if "--managed" in sys.argv:
+                server = uvicorn.Server(
+                    uvicorn.Config(
+                        app,
+                        host="127.0.0.1",
+                        port=port,
+                        access_log=False,
+                        log_level="warning",
+                        ws="none",
+                    )
+                )
+
+                @app.post("/__twiggy_test_shutdown", include_in_schema=False)
+                async def shutdown():
+                    asyncio.get_running_loop().call_later(
+                        0.1, setattr, server, "should_exit", True
+                    )
+                    return {"stopping": True}
+
+                server.run()
+            else:
+                uvicorn.run(
+                    app,
+                    host="127.0.0.1",
+                    port=port,
+                    access_log=False,
+                    log_level="warning",
+                    ws="none",
+                )
         finally:
             engine.dispose()
 

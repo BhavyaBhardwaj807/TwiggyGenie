@@ -23,7 +23,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Account, api, useMe, useData, useCart, explain } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import type { Summary } from "@/lib/types";
-import { listenForChanges } from "@/lib/cache";
+import { gcTime, listenForChanges } from "@/lib/cache";
 import { Player, Speech } from "./voice";
 import { Brand } from "./brand";
 import { Button } from "./ui/button";
@@ -247,7 +247,7 @@ export default function Shell({
           queries: {
             staleTime: 20000,
             retry: false,
-            gcTime: 5 * 60_000,
+            gcTime: gcTime(5 * 60_000),
             refetchOnMount: true,
             refetchOnWindowFocus: true,
           },

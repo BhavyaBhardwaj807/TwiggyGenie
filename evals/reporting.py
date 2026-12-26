@@ -22,6 +22,17 @@ def stats(a):
     )
 
 
+def semantic_summary(rows):
+    scores = [s for row in rows for s in row.get("semantic", [])]
+    return {
+        key: {
+            "passed": sum(s.get(key) is True for s in scores),
+            "applicable": sum(s.get(key) is not None for s in scores),
+        }
+        for key in sorted({key for score in scores for key in score})
+    }
+
+
 def measures(rows):
     n = len(rows)
     v = Counter(k for r in rows for k in set(r["violations"]))
@@ -32,6 +43,7 @@ def measures(rows):
         return round(sum(bool(f(r)) for r in rows) / n, 4)
 
     return dict(
+        semantic=semantic_summary(rows),
         sarvam_translated=sum(t.get("sarvam") == "translated" for t in turns),
         sarvam_fallback=sum(t.get("sarvam") == "fallback" for t in turns),
         n=n,

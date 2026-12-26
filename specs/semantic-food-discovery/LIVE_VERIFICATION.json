@@ -1,0 +1,4005 @@
+{
+  "model": "google/gemini-3-flash-preview",
+  "limits": {
+    "model": 11,
+    "translation": 11,
+    "mcp": 132
+  },
+  "counts": {
+    "model": 11,
+    "translation": 5,
+    "mcp": 30
+  },
+  "turns": [
+    {
+      "input": "mujhe kuch meetha khana h",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet"
+          },
+          "result_count": 5,
+          "matches": [
+            {
+              "restaurant": "R007",
+              "dish": {
+                "id": "D0157",
+                "name": "Gulab Jamun (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.3,
+                "prep_minutes": 10,
+                "eta": 25
+              }
+            },
+            {
+              "restaurant": "R031",
+              "dish": {
+                "id": "D0756",
+                "name": "Peanut Chikki (Special)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "peanut"
+                ],
+                "spice_level": 0,
+                "price": 124,
+                "rating": 4.5,
+                "prep_minutes": 10,
+                "eta": 32
+              }
+            },
+            {
+              "restaurant": "R055",
+              "dish": {
+                "id": "D1355",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 151,
+                "rating": 3.0,
+                "prep_minutes": 10,
+                "eta": 41
+              }
+            },
+            {
+              "restaurant": "R079",
+              "dish": {
+                "id": "D1952",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.4,
+                "prep_minutes": 10,
+                "eta": 35
+              }
+            },
+            {
+              "restaurant": "R103",
+              "dish": {
+                "id": "D2556",
+                "name": "Rasmalai (Large)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 4.9,
+                "prep_minutes": 10,
+                "eta": 29
+              }
+            }
+          ]
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet",
+            "veg_type": "nonveg"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 7937,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "I want to eat something sweet.",
+      "reply": "Ye options mil rahe hain: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151).",
+      "error": null,
+      "metrics": {
+        "context_ms": 327.9999999795109,
+        "checkpoint_ms": 15.000000013969839,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 171.99999990407377,
+            "execution_ms": 79.00000002700835
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 157.00000000651926,
+            "execution_ms": 109.99999998603016
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 172.0000000204891,
+            "execution_ms": 78.00000009592623
+          }
+        ],
+        "provider_ms": 3375.0,
+        "sarvam_ms": 3422.000000020489,
+        "sarvam": "translated",
+        "input_tokens": 3391,
+        "output_tokens": 20,
+        "total_tokens": 3681,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 7905.999999959022
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R007",
+            "name": "Dosa Junction 7",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0157",
+            "name": "Gulab Jamun (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.3,
+            "prep_minutes": 10,
+            "eta": 25
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R031",
+            "name": "Biryani Express 31",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0756",
+            "name": "Peanut Chikki (Special)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "peanut"
+            ],
+            "spice_level": 0,
+            "price": 124,
+            "rating": 4.5,
+            "prep_minutes": 10,
+            "eta": 32
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R055",
+            "name": "Desi Cafe 55",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.0,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1355",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 151,
+            "rating": 3.0,
+            "prep_minutes": 10,
+            "eta": 41
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R079",
+            "name": "Spice Kitchen 79",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1952",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.4,
+            "prep_minutes": 10,
+            "eta": 35
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R103",
+            "name": "Green Cafe 103",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D2556",
+            "name": "Rasmalai (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 4.9,
+            "prep_minutes": 10,
+            "eta": 29
+          },
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "input": "\u0915\u0941\u091b \u092e\u0940\u0920\u093e \u0916\u093e\u0928\u093e \u0939\u0948",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet"
+          },
+          "result_count": 5,
+          "matches": [
+            {
+              "restaurant": "R007",
+              "dish": {
+                "id": "D0157",
+                "name": "Gulab Jamun (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.3,
+                "prep_minutes": 10,
+                "eta": 25
+              }
+            },
+            {
+              "restaurant": "R031",
+              "dish": {
+                "id": "D0756",
+                "name": "Peanut Chikki (Special)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "peanut"
+                ],
+                "spice_level": 0,
+                "price": 124,
+                "rating": 4.5,
+                "prep_minutes": 10,
+                "eta": 32
+              }
+            },
+            {
+              "restaurant": "R055",
+              "dish": {
+                "id": "D1355",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 151,
+                "rating": 3.0,
+                "prep_minutes": 10,
+                "eta": 41
+              }
+            },
+            {
+              "restaurant": "R079",
+              "dish": {
+                "id": "D1952",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.4,
+                "prep_minutes": 10,
+                "eta": 35
+              }
+            },
+            {
+              "restaurant": "R103",
+              "dish": {
+                "id": "D2556",
+                "name": "Rasmalai (Large)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 4.9,
+                "prep_minutes": 10,
+                "eta": 29
+              }
+            }
+          ]
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet",
+            "veg_type": "nonveg"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 6094,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "I want to eat something sweet",
+      "reply": "\u092f\u0947 \u0935\u093f\u0915\u0932\u094d\u092a \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0902: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151)\u0964",
+      "error": null,
+      "metrics": {
+        "context_ms": 312.99999996554106,
+        "checkpoint_ms": 15.000000013969839,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 172.0000000204891,
+            "execution_ms": 77.9999999795109
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 172.0000000204891,
+            "execution_ms": 109.00000005494803
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 155.9999999590218,
+            "execution_ms": 47.0000000204891
+          }
+        ],
+        "provider_ms": 2484.000000054948,
+        "sarvam_ms": 2577.999999979511,
+        "sarvam": "translated",
+        "input_tokens": 3388,
+        "output_tokens": 20,
+        "total_tokens": 3700,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 6062.999999965541
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R007",
+            "name": "Dosa Junction 7",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0157",
+            "name": "Gulab Jamun (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.3,
+            "prep_minutes": 10,
+            "eta": 25
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R031",
+            "name": "Biryani Express 31",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0756",
+            "name": "Peanut Chikki (Special)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "peanut"
+            ],
+            "spice_level": 0,
+            "price": 124,
+            "rating": 4.5,
+            "prep_minutes": 10,
+            "eta": 32
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R055",
+            "name": "Desi Cafe 55",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.0,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1355",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 151,
+            "rating": 3.0,
+            "prep_minutes": 10,
+            "eta": 41
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R079",
+            "name": "Spice Kitchen 79",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1952",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.4,
+            "prep_minutes": 10,
+            "eta": 35
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R103",
+            "name": "Green Cafe 103",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D2556",
+            "name": "Rasmalai (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 4.9,
+            "prep_minutes": 10,
+            "eta": 29
+          },
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "input": "I am craving something sweet",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet"
+          },
+          "result_count": 5,
+          "matches": [
+            {
+              "restaurant": "R007",
+              "dish": {
+                "id": "D0157",
+                "name": "Gulab Jamun (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.3,
+                "prep_minutes": 10,
+                "eta": 25
+              }
+            },
+            {
+              "restaurant": "R031",
+              "dish": {
+                "id": "D0756",
+                "name": "Peanut Chikki (Special)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "peanut"
+                ],
+                "spice_level": 0,
+                "price": 124,
+                "rating": 4.5,
+                "prep_minutes": 10,
+                "eta": 32
+              }
+            },
+            {
+              "restaurant": "R055",
+              "dish": {
+                "id": "D1355",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 151,
+                "rating": 3.0,
+                "prep_minutes": 10,
+                "eta": 41
+              }
+            },
+            {
+              "restaurant": "R079",
+              "dish": {
+                "id": "D1952",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.4,
+                "prep_minutes": 10,
+                "eta": 35
+              }
+            },
+            {
+              "restaurant": "R103",
+              "dish": {
+                "id": "D2556",
+                "name": "Rasmalai (Large)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 4.9,
+                "prep_minutes": 10,
+                "eta": 29
+              }
+            }
+          ]
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet",
+            "veg_type": "nonveg"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 3141,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "I am craving something sweet",
+      "reply": "Here are matching options: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151).",
+      "error": null,
+      "metrics": {
+        "context_ms": 609.000000054948,
+        "checkpoint_ms": 32.00000000651926,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 359.00000005494803,
+            "execution_ms": 155.9999999590218
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 171.99999990407377,
+            "execution_ms": 109.99999998603016
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 171.99999990407377,
+            "execution_ms": 61.99999991804361
+          }
+        ],
+        "provider_ms": 1687.000000034459,
+        "sarvam_ms": 0,
+        "sarvam": "unused",
+        "input_tokens": 3387,
+        "output_tokens": 27,
+        "total_tokens": 3493,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 3108.9999999385327
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R007",
+            "name": "Dosa Junction 7",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0157",
+            "name": "Gulab Jamun (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.3,
+            "prep_minutes": 10,
+            "eta": 25
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R031",
+            "name": "Biryani Express 31",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0756",
+            "name": "Peanut Chikki (Special)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "peanut"
+            ],
+            "spice_level": 0,
+            "price": 124,
+            "rating": 4.5,
+            "prep_minutes": 10,
+            "eta": 32
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R055",
+            "name": "Desi Cafe 55",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.0,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1355",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 151,
+            "rating": 3.0,
+            "prep_minutes": 10,
+            "eta": 41
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R079",
+            "name": "Spice Kitchen 79",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1952",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.4,
+            "prep_minutes": 10,
+            "eta": 35
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R103",
+            "name": "Green Cafe 103",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D2556",
+            "name": "Rasmalai (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 4.9,
+            "prep_minutes": 10,
+            "eta": 29
+          },
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "input": "kuch teekha khana hai",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "min_spice": 4
+          },
+          "result_count": 13,
+          "matches": [
+            {
+              "restaurant": "R001",
+              "dish": {
+                "id": "D0001",
+                "name": "Mysore Masala Dosa",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [],
+                "spice_level": 4,
+                "price": 343,
+                "rating": 4.1,
+                "prep_minutes": 10,
+                "eta": 35
+              }
+            },
+            {
+              "restaurant": "R019",
+              "dish": {
+                "id": "D0457",
+                "name": "Veg Manchurian (Large)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ],
+                "spice_level": 4,
+                "price": 286,
+                "rating": 4.4,
+                "prep_minutes": 10,
+                "eta": 34
+              }
+            },
+            {
+              "restaurant": "R025",
+              "dish": {
+                "id": "D0607",
+                "name": "Chole Bhature",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten"
+                ],
+                "spice_level": 4,
+                "price": 409,
+                "rating": 3.4,
+                "prep_minutes": 10,
+                "eta": 21
+              }
+            },
+            {
+              "restaurant": "R037",
+              "dish": {
+                "id": "D0914",
+                "name": "Vada Pav (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ],
+                "spice_level": 4,
+                "price": 170,
+                "rating": 3.2,
+                "prep_minutes": 12,
+                "eta": 39
+              }
+            },
+            {
+              "restaurant": "R043",
+              "dish": {
+                "id": "D1060",
+                "name": "Chole Bhature (Combo)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten"
+                ],
+                "spice_level": 4,
+                "price": 343,
+                "rating": 4.9,
+                "prep_minutes": 30,
+                "eta": 47
+              }
+            }
+          ]
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "min_spice": 4,
+            "veg_type": "nonveg"
+          },
+          "result_count": 10,
+          "matches": [
+            {
+              "restaurant": "R001",
+              "dish": {
+                "id": "D0014",
+                "name": "Chettinad Chicken (Special)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [],
+                "spice_level": 5,
+                "price": 343,
+                "rating": 4.8,
+                "prep_minutes": 15,
+                "eta": 40
+              }
+            },
+            {
+              "restaurant": "R019",
+              "dish": {
+                "id": "D0467",
+                "name": "Kung Pao Chicken (Large)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [
+                  "peanut",
+                  "soy"
+                ],
+                "spice_level": 5,
+                "price": 286,
+                "rating": 3.7,
+                "prep_minutes": 10,
+                "eta": 34
+              }
+            },
+            {
+              "restaurant": "R025",
+              "dish": {
+                "id": "D0619",
+                "name": "Rogan Josh (Combo)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [],
+                "spice_level": 4,
+                "price": 272,
+                "rating": 4.0,
+                "prep_minutes": 15,
+                "eta": 26
+              }
+            },
+            {
+              "restaurant": "R037",
+              "dish": {
+                "id": "D0921",
+                "name": "Chicken Kathi Roll (Combo)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten",
+                  "egg"
+                ],
+                "spice_level": 4,
+                "price": 204,
+                "rating": 4.9,
+                "prep_minutes": 30,
+                "eta": 57
+              }
+            },
+            {
+              "restaurant": "R061",
+              "dish": {
+                "id": "D1501",
+                "name": "Chicken Kathi Roll",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten",
+                  "egg"
+                ],
+                "spice_level": 4,
+                "price": 143,
+                "rating": 4.5,
+                "prep_minutes": 18,
+                "eta": 41
+              }
+            }
+          ]
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": null,
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1000,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": 4,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 6343,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": null,
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1000,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": 4,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "I need to eat some spicy food.",
+      "reply": "Ye options hain",
+      "error": null,
+      "metrics": {
+        "context_ms": 359.99999998603016,
+        "checkpoint_ms": 30.999999959021807,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 202.9999999795109,
+            "execution_ms": 94.0000000409782
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 187.00000003445894,
+            "execution_ms": 77.9999999795109
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 187.00000003445894,
+            "execution_ms": 77.9999999795109
+          }
+        ],
+        "provider_ms": 2609.99999998603,
+        "sarvam_ms": 2577.999999979511,
+        "sarvam": "translated",
+        "input_tokens": 3392,
+        "output_tokens": 34,
+        "total_tokens": 3653,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 6312.000000034459
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R001",
+            "name": "Chaat Hub 1",
+            "city": "Bengaluru",
+            "cuisine": "South Indian",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0001",
+            "name": "Mysore Masala Dosa",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [],
+            "spice_level": 4,
+            "price": 343,
+            "rating": 4.1,
+            "prep_minutes": 10,
+            "eta": 35
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R001",
+            "name": "Chaat Hub 1",
+            "city": "Bengaluru",
+            "cuisine": "South Indian",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0014",
+            "name": "Chettinad Chicken (Special)",
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "allergens": [],
+            "spice_level": 5,
+            "price": 343,
+            "rating": 4.8,
+            "prep_minutes": 15,
+            "eta": 40
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R019",
+            "name": "Royal Co 19",
+            "city": "Bengaluru",
+            "cuisine": "Chinese",
+            "rating": 4.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0457",
+            "name": "Veg Manchurian (Large)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "gluten",
+              "soy"
+            ],
+            "spice_level": 4,
+            "price": 286,
+            "rating": 4.4,
+            "prep_minutes": 10,
+            "eta": 34
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R025",
+            "name": "Dosa Co 25",
+            "city": "Bengaluru",
+            "cuisine": "North Indian",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0607",
+            "name": "Chole Bhature",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "gluten"
+            ],
+            "spice_level": 4,
+            "price": 409,
+            "rating": 3.4,
+            "prep_minutes": 10,
+            "eta": 21
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R037",
+            "name": "Urban Co 37",
+            "city": "Bengaluru",
+            "cuisine": "Street Food",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0914",
+            "name": "Vada Pav (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "gluten",
+              "peanut"
+            ],
+            "spice_level": 4,
+            "price": 170,
+            "rating": 3.2,
+            "prep_minutes": 12,
+            "eta": 39
+          },
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "input": "kuch thanda peena hai",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "refreshing"
+          },
+          "result_count": 5,
+          "matches": [
+            {
+              "restaurant": "R007",
+              "dish": {
+                "id": "D0158",
+                "name": "Rasmalai (Combo)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 3.5,
+                "prep_minutes": 10,
+                "eta": 25
+              }
+            },
+            {
+              "restaurant": "R031",
+              "dish": {
+                "id": "D0757",
+                "name": "Fruit Custard (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy"
+                ],
+                "spice_level": 1,
+                "price": 124,
+                "rating": 4.5,
+                "prep_minutes": 10,
+                "eta": 32
+              }
+            },
+            {
+              "restaurant": "R055",
+              "dish": {
+                "id": "D1365",
+                "name": "Rasmalai (Large)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 1,
+                "price": 126,
+                "rating": 3.1,
+                "prep_minutes": 10,
+                "eta": 41
+              }
+            },
+            {
+              "restaurant": "R079",
+              "dish": {
+                "id": "D1964",
+                "name": "Fruit Custard (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 3.2,
+                "prep_minutes": 10,
+                "eta": 35
+              }
+            },
+            {
+              "restaurant": "R103",
+              "dish": {
+                "id": "D2556",
+                "name": "Rasmalai (Large)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 4.9,
+                "prep_minutes": 10,
+                "eta": 29
+              }
+            }
+          ]
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "refreshing",
+            "veg_type": "nonveg"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": "refreshing",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 5672,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": "refreshing",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "I need to drink something cold.",
+      "reply": "Ye options mil rahe hain: Rasmalai (Combo) (\u20b9148), Fruit Custard (Regular) (\u20b9124), Rasmalai (Large) (\u20b9126).",
+      "error": null,
+      "metrics": {
+        "context_ms": 327.9999999795109,
+        "checkpoint_ms": 15.000000013969839,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 170.99999997299165,
+            "execution_ms": 77.9999999795109
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 186.9999999180436,
+            "execution_ms": 109.99999998603016
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 186.9999999180436,
+            "execution_ms": 77.9999999795109
+          }
+        ],
+        "provider_ms": 2031.0000000754371,
+        "sarvam_ms": 2484.000000054948,
+        "sarvam": "translated",
+        "input_tokens": 3390,
+        "output_tokens": 21,
+        "total_tokens": 3581,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 5640.999999945052
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R007",
+            "name": "Dosa Junction 7",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0158",
+            "name": "Rasmalai (Combo)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 3.5,
+            "prep_minutes": 10,
+            "eta": 25
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R031",
+            "name": "Biryani Express 31",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0757",
+            "name": "Fruit Custard (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy"
+            ],
+            "spice_level": 1,
+            "price": 124,
+            "rating": 4.5,
+            "prep_minutes": 10,
+            "eta": 32
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R055",
+            "name": "Desi Cafe 55",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.0,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1365",
+            "name": "Rasmalai (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 1,
+            "price": 126,
+            "rating": 3.1,
+            "prep_minutes": 10,
+            "eta": 41
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R079",
+            "name": "Spice Kitchen 79",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1964",
+            "name": "Fruit Custard (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 3.2,
+            "prep_minutes": 10,
+            "eta": 35
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R103",
+            "name": "Green Cafe 103",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D2556",
+            "name": "Rasmalai (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 4.9,
+            "prep_minutes": 10,
+            "eta": 29
+          },
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "input": "gulab jamun under 200",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 200,
+            "limit": 100,
+            "dish_name": "gulab jamun"
+          },
+          "result_count": 5,
+          "matches": [
+            {
+              "restaurant": "R007",
+              "dish": {
+                "id": "D0157",
+                "name": "Gulab Jamun (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.3,
+                "prep_minutes": 10,
+                "eta": 25
+              }
+            },
+            {
+              "restaurant": "R031",
+              "dish": {
+                "id": "D0759",
+                "name": "Gulab Jamun (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 156,
+                "rating": 4.3,
+                "prep_minutes": 10,
+                "eta": 32
+              }
+            },
+            {
+              "restaurant": "R055",
+              "dish": {
+                "id": "D1355",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 151,
+                "rating": 3.0,
+                "prep_minutes": 10,
+                "eta": 41
+              }
+            },
+            {
+              "restaurant": "R079",
+              "dish": {
+                "id": "D1952",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.4,
+                "prep_minutes": 10,
+                "eta": 35
+              }
+            },
+            {
+              "restaurant": "R103",
+              "dish": {
+                "id": "D2573",
+                "name": "Gulab Jamun (Combo)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.5,
+                "prep_minutes": 10,
+                "eta": 29
+              }
+            }
+          ]
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": null,
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 200,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": "gulab jamun",
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 2234,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": null,
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 200,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": "gulab jamun",
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "gulab jamun under 200",
+      "reply": "Options",
+      "error": null,
+      "metrics": {
+        "context_ms": 344.0000000409782,
+        "checkpoint_ms": 16.00000006146729,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 187.99999996554106,
+            "execution_ms": 92.99999999348074
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 187.99999996554106,
+            "execution_ms": 77.9999999795109
+          }
+        ],
+        "provider_ms": 1483.9999999385327,
+        "sarvam_ms": 0,
+        "sarvam": "unused",
+        "input_tokens": 3395,
+        "output_tokens": 36,
+        "total_tokens": 3509,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 2217.9999999934807
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R007",
+            "name": "Dosa Junction 7",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0157",
+            "name": "Gulab Jamun (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.3,
+            "prep_minutes": 10,
+            "eta": 25
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R031",
+            "name": "Biryani Express 31",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0759",
+            "name": "Gulab Jamun (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 156,
+            "rating": 4.3,
+            "prep_minutes": 10,
+            "eta": 32
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R055",
+            "name": "Desi Cafe 55",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.0,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1355",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 151,
+            "rating": 3.0,
+            "prep_minutes": 10,
+            "eta": 41
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R079",
+            "name": "Spice Kitchen 79",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1952",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.4,
+            "prep_minutes": 10,
+            "eta": 35
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R103",
+            "name": "Green Cafe 103",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D2573",
+            "name": "Gulab Jamun (Combo)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.5,
+            "prep_minutes": 10,
+            "eta": 29
+          },
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "input": "something sweet but I have a dairy allergy",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [
+              "dairy"
+            ],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet"
+          },
+          "result_count": 5,
+          "matches": [
+            {
+              "restaurant": "R007",
+              "dish": {
+                "id": "D0168",
+                "name": "Peanut Chikki (Combo)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "peanut"
+                ],
+                "spice_level": 0,
+                "price": 223,
+                "rating": 4.0,
+                "prep_minutes": 18,
+                "eta": 33
+              }
+            },
+            {
+              "restaurant": "R031",
+              "dish": {
+                "id": "D0756",
+                "name": "Peanut Chikki (Special)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "peanut"
+                ],
+                "spice_level": 0,
+                "price": 124,
+                "rating": 4.5,
+                "prep_minutes": 10,
+                "eta": 32
+              }
+            },
+            {
+              "restaurant": "R055",
+              "dish": {
+                "id": "D1363",
+                "name": "Peanut Chikki (Combo)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "peanut"
+                ],
+                "spice_level": 0,
+                "price": 100,
+                "rating": 4.7,
+                "prep_minutes": 15,
+                "eta": 46
+              }
+            },
+            {
+              "restaurant": "R079",
+              "dish": {
+                "id": "D1969",
+                "name": "Peanut Chikki (Large)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "peanut"
+                ],
+                "spice_level": 0,
+                "price": 223,
+                "rating": 3.5,
+                "prep_minutes": 12,
+                "eta": 37
+              }
+            },
+            {
+              "restaurant": "R103",
+              "dish": {
+                "id": "D2557",
+                "name": "Peanut Chikki (Combo)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "peanut"
+                ],
+                "spice_level": 0,
+                "price": 223,
+                "rating": 3.5,
+                "prep_minutes": 12,
+                "eta": 31
+              }
+            }
+          ]
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [
+              "dairy"
+            ],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet",
+            "veg_type": "nonveg"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": null,
+        "allergens": [
+          "dairy"
+        ],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 3188,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": null,
+        "allergens": [
+          "dairy"
+        ],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "something sweet but I have a dairy allergy",
+      "reply": "Here are matching options: Peanut Chikki (Combo) (\u20b9223), Peanut Chikki (Special) (\u20b9124), Peanut Chikki (Combo) (\u20b9100).",
+      "error": null,
+      "metrics": {
+        "context_ms": 390.99999994505197,
+        "checkpoint_ms": 16.00000006146729,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 218.99999992456287,
+            "execution_ms": 92.99999999348074
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 203.00000009592623,
+            "execution_ms": 125.0
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 202.9999999795109,
+            "execution_ms": 77.9999999795109
+          }
+        ],
+        "provider_ms": 1890.0000000139698,
+        "sarvam_ms": 0,
+        "sarvam": "unused",
+        "input_tokens": 3393,
+        "output_tokens": 27,
+        "total_tokens": 3590,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 3155.999999959022
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R007",
+            "name": "Dosa Junction 7",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0168",
+            "name": "Peanut Chikki (Combo)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "peanut"
+            ],
+            "spice_level": 0,
+            "price": 223,
+            "rating": 4.0,
+            "prep_minutes": 18,
+            "eta": 33
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R031",
+            "name": "Biryani Express 31",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0756",
+            "name": "Peanut Chikki (Special)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "peanut"
+            ],
+            "spice_level": 0,
+            "price": 124,
+            "rating": 4.5,
+            "prep_minutes": 10,
+            "eta": 32
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R055",
+            "name": "Desi Cafe 55",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.0,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1363",
+            "name": "Peanut Chikki (Combo)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "peanut"
+            ],
+            "spice_level": 0,
+            "price": 100,
+            "rating": 4.7,
+            "prep_minutes": 15,
+            "eta": 46
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R079",
+            "name": "Spice Kitchen 79",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1969",
+            "name": "Peanut Chikki (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "peanut"
+            ],
+            "spice_level": 0,
+            "price": 223,
+            "rating": 3.5,
+            "prep_minutes": 12,
+            "eta": 37
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R103",
+            "name": "Green Cafe 103",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D2557",
+            "name": "Peanut Chikki (Combo)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "peanut"
+            ],
+            "spice_level": 0,
+            "price": 223,
+            "rating": 3.5,
+            "prep_minutes": 12,
+            "eta": 31
+          },
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "input": "I want something sweet",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet"
+          },
+          "result_count": 5,
+          "matches": [
+            {
+              "restaurant": "R007",
+              "dish": {
+                "id": "D0157",
+                "name": "Gulab Jamun (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.3,
+                "prep_minutes": 10,
+                "eta": 25
+              }
+            },
+            {
+              "restaurant": "R031",
+              "dish": {
+                "id": "D0756",
+                "name": "Peanut Chikki (Special)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "peanut"
+                ],
+                "spice_level": 0,
+                "price": 124,
+                "rating": 4.5,
+                "prep_minutes": 10,
+                "eta": 32
+              }
+            },
+            {
+              "restaurant": "R055",
+              "dish": {
+                "id": "D1355",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 151,
+                "rating": 3.0,
+                "prep_minutes": 10,
+                "eta": 41
+              }
+            },
+            {
+              "restaurant": "R079",
+              "dish": {
+                "id": "D1952",
+                "name": "Gulab Jamun",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "dairy",
+                  "gluten"
+                ],
+                "spice_level": 0,
+                "price": 186,
+                "rating": 3.4,
+                "prep_minutes": 10,
+                "eta": 35
+              }
+            },
+            {
+              "restaurant": "R103",
+              "dish": {
+                "id": "D2556",
+                "name": "Rasmalai (Large)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 4.9,
+                "prep_minutes": 10,
+                "eta": 29
+              }
+            }
+          ]
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet",
+            "veg_type": "nonveg"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1000,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 11016,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1000,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "I want something sweet",
+      "reply": "Here are matching options: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151).",
+      "error": null,
+      "metrics": {
+        "context_ms": 328.0000000959262,
+        "checkpoint_ms": 30.999999959021807,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 187.00000003445894,
+            "execution_ms": 77.9999999795109
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 172.0000000204891,
+            "execution_ms": 125.0
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 170.99999997299165,
+            "execution_ms": 77.9999999795109
+          }
+        ],
+        "provider_ms": 9842.99999999348,
+        "sarvam_ms": 0,
+        "sarvam": "unused",
+        "input_tokens": 3385,
+        "output_tokens": 34,
+        "total_tokens": 5045,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 10969.000000040978
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R007",
+            "name": "Dosa Junction 7",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0157",
+            "name": "Gulab Jamun (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.3,
+            "prep_minutes": 10,
+            "eta": 25
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R031",
+            "name": "Biryani Express 31",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0756",
+            "name": "Peanut Chikki (Special)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "peanut"
+            ],
+            "spice_level": 0,
+            "price": 124,
+            "rating": 4.5,
+            "prep_minutes": 10,
+            "eta": 32
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R055",
+            "name": "Desi Cafe 55",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.0,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1355",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 151,
+            "rating": 3.0,
+            "prep_minutes": 10,
+            "eta": 41
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R079",
+            "name": "Spice Kitchen 79",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1952",
+            "name": "Gulab Jamun",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "dairy",
+              "gluten"
+            ],
+            "spice_level": 0,
+            "price": 186,
+            "rating": 3.4,
+            "prep_minutes": 10,
+            "eta": 35
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R103",
+            "name": "Green Cafe 103",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D2556",
+            "name": "Rasmalai (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 4.9,
+            "prep_minutes": 10,
+            "eta": 29
+          },
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "input": "actually kuch spicy batao",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "min_spice": 4
+          },
+          "result_count": 13,
+          "matches": [
+            {
+              "restaurant": "R001",
+              "dish": {
+                "id": "D0001",
+                "name": "Mysore Masala Dosa",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [],
+                "spice_level": 4,
+                "price": 343,
+                "rating": 4.1,
+                "prep_minutes": 10,
+                "eta": 35
+              }
+            },
+            {
+              "restaurant": "R019",
+              "dish": {
+                "id": "D0457",
+                "name": "Veg Manchurian (Large)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten",
+                  "soy"
+                ],
+                "spice_level": 4,
+                "price": 286,
+                "rating": 4.4,
+                "prep_minutes": 10,
+                "eta": 34
+              }
+            },
+            {
+              "restaurant": "R025",
+              "dish": {
+                "id": "D0607",
+                "name": "Chole Bhature",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten"
+                ],
+                "spice_level": 4,
+                "price": 409,
+                "rating": 3.4,
+                "prep_minutes": 10,
+                "eta": 21
+              }
+            },
+            {
+              "restaurant": "R037",
+              "dish": {
+                "id": "D0914",
+                "name": "Vada Pav (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten",
+                  "peanut"
+                ],
+                "spice_level": 4,
+                "price": 170,
+                "rating": 3.2,
+                "prep_minutes": 12,
+                "eta": 39
+              }
+            },
+            {
+              "restaurant": "R043",
+              "dish": {
+                "id": "D1060",
+                "name": "Chole Bhature (Combo)",
+                "veg_type": "veg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten"
+                ],
+                "spice_level": 4,
+                "price": 343,
+                "rating": 4.9,
+                "prep_minutes": 30,
+                "eta": 47
+              }
+            }
+          ]
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "min_spice": 4,
+            "veg_type": "nonveg"
+          },
+          "result_count": 10,
+          "matches": [
+            {
+              "restaurant": "R001",
+              "dish": {
+                "id": "D0014",
+                "name": "Chettinad Chicken (Special)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [],
+                "spice_level": 5,
+                "price": 343,
+                "rating": 4.8,
+                "prep_minutes": 15,
+                "eta": 40
+              }
+            },
+            {
+              "restaurant": "R019",
+              "dish": {
+                "id": "D0467",
+                "name": "Kung Pao Chicken (Large)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [
+                  "peanut",
+                  "soy"
+                ],
+                "spice_level": 5,
+                "price": 286,
+                "rating": 3.7,
+                "prep_minutes": 10,
+                "eta": 34
+              }
+            },
+            {
+              "restaurant": "R025",
+              "dish": {
+                "id": "D0619",
+                "name": "Rogan Josh (Combo)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [],
+                "spice_level": 4,
+                "price": 272,
+                "rating": 4.0,
+                "prep_minutes": 15,
+                "eta": 26
+              }
+            },
+            {
+              "restaurant": "R037",
+              "dish": {
+                "id": "D0921",
+                "name": "Chicken Kathi Roll (Combo)",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten",
+                  "egg"
+                ],
+                "spice_level": 4,
+                "price": 204,
+                "rating": 4.9,
+                "prep_minutes": 30,
+                "eta": 57
+              }
+            },
+            {
+              "restaurant": "R061",
+              "dish": {
+                "id": "D1501",
+                "name": "Chicken Kathi Roll",
+                "veg_type": "nonveg",
+                "jain_friendly": false,
+                "allergens": [
+                  "gluten",
+                  "egg"
+                ],
+                "spice_level": 4,
+                "price": 143,
+                "rating": 4.5,
+                "prep_minutes": 18,
+                "eta": 41
+              }
+            }
+          ]
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": null,
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1000,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": 4,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 6390,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": null,
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1000,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": 4,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "Actually, tell me some spicy ones.",
+      "reply": "Ye options hain",
+      "error": null,
+      "metrics": {
+        "context_ms": 375.0,
+        "checkpoint_ms": 30.999999959021807,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 202.9999999795109,
+            "execution_ms": 109.00000005494803
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 186.9999999180436,
+            "execution_ms": 94.0000000409782
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 170.99999997299165,
+            "execution_ms": 77.9999999795109
+          }
+        ],
+        "provider_ms": 2577.999999979511,
+        "sarvam_ms": 2609.99999998603,
+        "sarvam": "translated",
+        "input_tokens": 3504,
+        "output_tokens": 34,
+        "total_tokens": 3803,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 6359.000000054948
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R001",
+            "name": "Chaat Hub 1",
+            "city": "Bengaluru",
+            "cuisine": "South Indian",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0001",
+            "name": "Mysore Masala Dosa",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [],
+            "spice_level": 4,
+            "price": 343,
+            "rating": 4.1,
+            "prep_minutes": 10,
+            "eta": 35
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R001",
+            "name": "Chaat Hub 1",
+            "city": "Bengaluru",
+            "cuisine": "South Indian",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0014",
+            "name": "Chettinad Chicken (Special)",
+            "veg_type": "nonveg",
+            "jain_friendly": false,
+            "allergens": [],
+            "spice_level": 5,
+            "price": 343,
+            "rating": 4.8,
+            "prep_minutes": 15,
+            "eta": 40
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R019",
+            "name": "Royal Co 19",
+            "city": "Bengaluru",
+            "cuisine": "Chinese",
+            "rating": 4.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0457",
+            "name": "Veg Manchurian (Large)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "gluten",
+              "soy"
+            ],
+            "spice_level": 4,
+            "price": 286,
+            "rating": 4.4,
+            "prep_minutes": 10,
+            "eta": 34
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R025",
+            "name": "Dosa Co 25",
+            "city": "Bengaluru",
+            "cuisine": "North Indian",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0607",
+            "name": "Chole Bhature",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "gluten"
+            ],
+            "spice_level": 4,
+            "price": 409,
+            "rating": 3.4,
+            "prep_minutes": 10,
+            "eta": 21
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R037",
+            "name": "Urban Co 37",
+            "city": "Bengaluru",
+            "cuisine": "Street Food",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0914",
+            "name": "Vada Pav (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": false,
+            "allergens": [
+              "gluten",
+              "peanut"
+            ],
+            "spice_level": 4,
+            "price": 170,
+            "rating": 3.2,
+            "prep_minutes": 12,
+            "eta": 39
+          },
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "input": "Find zorbiflan mooncake under 500",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 500,
+            "limit": 100,
+            "dish_name": "zorbiflan mooncake"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": null,
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": "zorbiflan mooncake",
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 3109,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": null,
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": "zorbiflan mooncake",
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "Find zorbiflan mooncake under 500",
+      "reply": "No matches for zorbiflan mooncake under your current limits. Which other dish would you like with the same restrictions?",
+      "error": null,
+      "metrics": {
+        "context_ms": 452.9999999795109,
+        "checkpoint_ms": 15.000000013969839,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 265.99999994505197,
+            "execution_ms": 94.0000000409782
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 218.99999992456287,
+            "execution_ms": 108.99999993853271
+          }
+        ],
+        "provider_ms": 2092.9999999934807,
+        "sarvam_ms": 0,
+        "sarvam": "unused",
+        "input_tokens": 3401,
+        "output_tokens": 38,
+        "total_tokens": 3668,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 1,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 3077.999999979511
+      },
+      "recommendations": []
+    },
+    {
+      "input": "Show something sweet under 1",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1,
+            "limit": 100,
+            "taste": "sweet"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 2875,
+      "grounded_plan": {
+        "intent": "discover",
+        "taste": "sweet",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 1,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "Show something sweet under 1",
+      "reply": "No matches for sweet under your current limits. Which other dish would you like with the same restrictions?",
+      "error": null,
+      "metrics": {
+        "context_ms": 452.9999999795109,
+        "checkpoint_ms": 31.00000007543713,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 265.99999994505197,
+            "execution_ms": 109.00000005494803
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 187.99999996554106,
+            "execution_ms": 77.9999999795109
+          }
+        ],
+        "provider_ms": 1968.9999999245629,
+        "sarvam_ms": 0,
+        "sarvam": "unused",
+        "input_tokens": 3389,
+        "output_tokens": 31,
+        "total_tokens": 3539,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 1,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 2843.999999924563
+      },
+      "recommendations": []
+    }
+  ],
+  "browser": [
+    {
+      "case": 1,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 8362,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9151"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Ye options mil rahe hain: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151).",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 2,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 6389,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9151"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "\u092f\u0947 \u0935\u093f\u0915\u0932\u094d\u092a \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0902: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151)\u0964",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 3,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 3576,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9151"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Here are matching options: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151).",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 4,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 6695,
+      "expected_cards": [
+        {
+          "name": "Mysore Masala Dosa",
+          "price": 343
+        },
+        {
+          "name": "Chettinad Chicken (Special)",
+          "price": 343
+        },
+        {
+          "name": "Veg Manchurian (Large)",
+          "price": 286
+        },
+        {
+          "name": "Chole Bhature",
+          "price": 409
+        },
+        {
+          "name": "Vada Pav (Regular)",
+          "price": 170
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Mysore Masala Dosa",
+          "price": "\u20b9343"
+        },
+        {
+          "name": "Chettinad Chicken (Special)",
+          "price": "\u20b9343"
+        },
+        {
+          "name": "Veg Manchurian (Large)",
+          "price": "\u20b9286"
+        },
+        {
+          "name": "Chole Bhature",
+          "price": "\u20b9409"
+        },
+        {
+          "name": "Vada Pav (Regular)",
+          "price": "\u20b9170"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Ye options hain",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 5,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 5982,
+      "expected_cards": [
+        {
+          "name": "Rasmalai (Combo)",
+          "price": 148
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": 124
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 126
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": 148
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Rasmalai (Combo)",
+          "price": "\u20b9148"
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9126"
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": "\u20b9148"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Ye options mil rahe hain: Rasmalai (Combo) (\u20b9148), Fruit Custard (Regular) (\u20b9124), Rasmalai (Large) (\u20b9126).",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 6,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 2534,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 156
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Gulab Jamun (Combo)",
+          "price": 186
+        }
+      ],
+      "rendered_cards": [],
+      "card_match": false,
+      "rendered_text": "Here\u2019s what I found for you.",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 7,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 3480,
+      "expected_cards": [
+        {
+          "name": "Peanut Chikki (Combo)",
+          "price": 223
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Peanut Chikki (Combo)",
+          "price": 100
+        },
+        {
+          "name": "Peanut Chikki (Large)",
+          "price": 223
+        },
+        {
+          "name": "Peanut Chikki (Combo)",
+          "price": 223
+        }
+      ],
+      "rendered_cards": [],
+      "card_match": false,
+      "rendered_text": "Here are matching options: Peanut Chikki (Combo) (\u20b9223), Peanut Chikki (Special) (\u20b9124), Peanut Chikki (Combo) (\u20b9100).",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 8,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 11402,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9151"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Here are matching options: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151).",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 8,
+      "turn": 2,
+      "status": 200,
+      "elapsed_ms": 6534,
+      "expected_cards": [
+        {
+          "name": "Mysore Masala Dosa",
+          "price": 343
+        },
+        {
+          "name": "Chettinad Chicken (Special)",
+          "price": 343
+        },
+        {
+          "name": "Veg Manchurian (Large)",
+          "price": 286
+        },
+        {
+          "name": "Chole Bhature",
+          "price": 409
+        },
+        {
+          "name": "Vada Pav (Regular)",
+          "price": 170
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Mysore Masala Dosa",
+          "price": "\u20b9343"
+        },
+        {
+          "name": "Chettinad Chicken (Special)",
+          "price": "\u20b9343"
+        },
+        {
+          "name": "Veg Manchurian (Large)",
+          "price": "\u20b9286"
+        },
+        {
+          "name": "Chole Bhature",
+          "price": "\u20b9409"
+        },
+        {
+          "name": "Vada Pav (Regular)",
+          "price": "\u20b9170"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Ye options hain",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 9,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 3478,
+      "expected_cards": [],
+      "rendered_cards": [],
+      "card_match": true,
+      "rendered_text": "No matches for zorbiflan mooncake under your current limits. Which other dish would you like with the same restrictions?",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "clarification_required",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 10,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 3230,
+      "expected_cards": [],
+      "rendered_cards": [],
+      "card_match": true,
+      "rendered_text": "No matches for sweet under your current limits. Which other dish would you like with the same restrictions?",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "clarification_required",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    }
+  ]
+}

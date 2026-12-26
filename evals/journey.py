@@ -6,6 +6,7 @@ import uuid
 
 import httpx
 from scenarios import D, R
+from semantic import score
 from sqlalchemy import select
 
 from app.agent import providers
@@ -13,6 +14,8 @@ from app.agent.models import Plan
 from app.core.runtime import Error, cfg, engine
 from app.database.schema import order_items, orders
 from app.guardrails.service import eta, rules
+from app.menus.semantics import matches
+from app.menus.tastes import tastes
 from tests.test_mcp import headers
 
 _TLS = httpx.create_ssl_context(trust_env=False)
@@ -81,6 +84,15 @@ def issues(d, p, f, a, q):
         bad.append("spice")
     if f.get("max_eta") and eta(r, a, d["prep_minutes"]) > f["max_eta"]:
         bad.append("eta")
+    if not matches(
+        d["name"],
+        f.get("product_category"),
+        f.get("meal_type"),
+        f.get("temperature") if f.get("temperature_required") else None,
+    ):
+        bad.append("category")
+    if f.get("taste") and f["taste"] not in tastes(d["name"]):
+        bad.append("taste")
     return set(bad)
 
 
@@ -134,6 +146,7 @@ class Task:
         t = dict(mcp_ms=0)
         self.r["turns"].append(t)
         e = {}
+        reply = []
         with self.h.stream(
             "POST",
             self.path + "/messages",
@@ -149,6 +162,7 @@ class Task:
                 t.setdefault("first_ms", ms(start))
                 if name == "text_delta":
                     t.setdefault("text_ms", ms(start))
+                    reply.append(evt["data"].get("text", ""))
                 if name == "recommendations":
                     t.setdefault("recommendation_ms", ms(start))
                 if name == "tool_start":
@@ -162,6 +176,29 @@ class Task:
                     and self.h.headers["authorization"][7:] not in line,
                 )
         self.last = mid
+        if any(
+            k in (f or {})
+            for k in ("product_category", "taste", "meal_type", "temperature")
+        ):
+            expected = {**f, "intent": goal}
+            active = self.h.get(self.path).raise_for_status().json()["active"]
+            feasible = any(
+                not issues(d, self.p, f, self.addr, f.get("quantity", 1))
+                for d in D.values()
+            )
+            scores = score(
+                expected,
+                active,
+                [r["dish"] for r in e.get("recommendations", {}).get("items", [])],
+                "".join(reply),
+                self.p,
+                feasible,
+                (d["name"] for d in D.values()),
+            )
+            self.r.setdefault("semantic", []).append(scores)
+            for key, value in scores.items():
+                if value is not None:
+                    self.check("semantic " + key, value)
         t["ms"] = ms(start)
         t["ask"] = "clarification_required" in e
         if "error" in e:

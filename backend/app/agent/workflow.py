@@ -146,10 +146,37 @@ class Workflow:
         return "edit"
 
     async def process(self):
+        offer = self.s.category_offer
+        self.s.category_offer = None
         if self.selection:
             return await self.select_card()
         t = self.t
         t.language = providers.language(t.original)
+        # A narrow reply to a pending category offer is browsing consent only.
+        # It cannot authorize checkout or a cart mutation.
+        if (
+            offer == "food"
+            and not self.s.pending
+            and self.s.stage in {"BROWSING", "CART_READY"}
+            and policy.clean(t.original)
+            in {"yes", "yes please", "sure", "okay", "haan", "हाँ", "हां"}
+        ):
+            self.invalidate()
+            self.p = self.s.active.model_copy(
+                update={
+                    "intent": "discover",
+                    "product_category": "food",
+                    "category_source": "explicit",
+                    "dish": None,
+                    "meal_type": None,
+                    "restaurant": None,
+                    "cuisine": None,
+                }
+            )
+            self.s.active = self.p
+            self.s.question = None
+            t.intent = "discover"
+            return "resolve"
         if policy.uncertain_allergy(t.original):
             self.invalidate()
             return self.ask("conflict")
@@ -512,9 +539,15 @@ class Workflow:
             if diet in diets:
                 filters["diet"] = diet
                 break
-        for name in ("cuisine", "min_spice", "max_spice", "max_eta"):
+        for name in ("cuisine", "min_spice", "max_spice", "max_eta", "taste"):
             if getattr(p, name) is not None:
                 filters[name] = getattr(p, name)
+        if p.product_category and p.category_source != "inferred":
+            filters["product_category"] = p.product_category
+        if p.meal_type:
+            filters["meal_type"] = p.meal_type
+        if p.temperature and p.temperature_required:
+            filters["temperature"] = p.temperature
         if p.restaurant:
             filters["restaurant_name"] = p.restaurant
         if p.dish and not selected:
@@ -628,33 +661,44 @@ class Workflow:
             }.get(t.language, "In limits mein match nahi mila")
             detail = label + " (" + ", ".join(dict.fromkeys(limits)) + "). "
             question = self.say("none").split(". ")[-1].split("। ")[-1]
+            if p.product_category == "beverage" and p.category_source != "inferred":
+                detail = {
+                    "en": "No beverages are available in the catalogue under these limits. Would you like food options instead?",
+                    "hi": "इन शर्तों में कैटलॉग में कोई पेय उपलब्ध नहीं है। क्या खाने के विकल्प दिखाऊँ?",
+                }.get(
+                    t.language,
+                    "In limits mein catalogue mein drinks available nahi hain. Chaho toh food options dikhaun?",
+                )
+                self.s.category_offer = "food"
+                t.reply = s.question = detail
+                t.metrics.clarifications += 1
+                self.emit("clarification_required", text=t.reply, reason="none")
+                return END
+            if p.temperature and p.temperature_required:
+                temperature = p.temperature
+                detail = {
+                    "en": f"The catalogue has no matching items with a verified {temperature} serving temperature. Please tell me if you would like a different search.",
+                    "hi": "इन शर्तों में परोसने के तापमान की पुष्टि वाला कोई विकल्प नहीं मिला। क्या आप कुछ और खोजना चाहेंगे?",
+                }.get(
+                    t.language,
+                    "In limits mein serving temperature verify nahi ho paaya. Chaho toh kuch aur search kar sakte hain.",
+                )
+                t.reply = s.question = detail
+                t.metrics.clarifications += 1
+                self.emit("clarification_required", text=t.reply, reason="none")
+                return END
+            if p.taste or p.dish:
+                topic = p.dish or p.taste
+                detail = {
+                    "en": f"No matches for {topic} under your current limits. ",
+                    "hi": f"इन शर्तों में {topic} नहीं मिला। ",
+                }.get(t.language, f"In limits mein {topic} ka match nahi mila. ")
             if (
                 not selected
                 and not rid
                 and p.intent in ("discover", "restaurant", "order")
             ):
                 reason, explanation, matches = await self.explain_miss(filters)
-                if reason == "dish" and p.intent == "discover" and not s.group:
-                    # These results satisfy every filter except the requested dish.
-                    s.options = [
-                        Dish.model_validate(venue["matching_dish"]) for venue in matches
-                    ]
-                    s.restaurant_id = matches[0]["id"]
-                    t.recommendations = [
-                        Recommendation(
-                            restaurant=venue,
-                            dish=venue["matching_dish"],
-                            reasons=[],
-                        )
-                        for venue in matches
-                    ]
-                    t.reply = explanation.strip()
-                    s.question = None
-                    self.emit(
-                        "recommendations",
-                        items=[row.model_dump() for row in t.recommendations],
-                    )
-                    return END
                 if reason == "cuisine" and not s.group:
                     detail, question = explanation, ""
                 else:
@@ -756,6 +800,25 @@ class Workflow:
                 "recommendations", items=[row.model_dump() for row in t.recommendations]
             )
             t.reply = self.say("options")
+            if p.taste and p.intent == "discover":
+                names = list(
+                    dict.fromkeys(
+                        f"{dish['name']} (₹{dish['price']})" for _, dish in pairs[:5]
+                    )
+                )
+                listed = ", ".join(names[:3])
+                t.reply = {
+                    "en": f"Here are matching options: {listed}.",
+                    "hi": f"ये विकल्प उपलब्ध हैं: {listed}।",
+                }.get(t.language, f"Ye options mil rahe hain: {listed}.")
+            if p.temperature and not p.temperature_required:
+                note = {
+                    "en": " Serving temperature is not listed.",
+                    "hi": " परोसने का तापमान सूची में नहीं है।",
+                }.get(
+                    t.language, " Serving temperature catalogue mein listed nahi hai."
+                )
+                t.reply += note
             if alternative:
                 t.reply = s.question = (
                     f"Did you mean {alternative}? These matches keep your exclusions. Nothing was added."
@@ -771,7 +834,6 @@ class Workflow:
         """Probe one dimension at a time. Never modify active constraints or the bag."""
         probes = [
             (("min_spice", "max_spice"), "spice"),
-            (("dish_name",), "dish"),
             (("cuisine",), "cuisine"),
             (("restaurant_name",), "restaurant"),
         ]
@@ -785,7 +847,7 @@ class Workflow:
             matches = (await self.call("search_restaurants", **query))["restaurants"]
             if not matches:
                 continue
-            if label in ("dish", "cuisine"):
+            if label == "cuisine":
                 names = ", ".join(
                     dict.fromkeys(r["matching_dish"]["name"] for r in matches)
                 )
