@@ -2,6 +2,7 @@ import re
 
 from app.agent.models import Plan
 from app.core.runtime import Error
+from app.menus.tastes import named_in_text
 
 
 def clean(text):
@@ -150,6 +151,12 @@ def reset_search(text, prior):
     if filter_only(text):
         return Plan(
             intent="discover",
+            product_category=prior.product_category,
+            category_source=prior.category_source,
+            temperature=prior.temperature,
+            temperature_required=prior.temperature_required,
+            meal_type=prior.meal_type,
+            taste=prior.taste,
             dish=prior.dish,
             restaurant=prior.restaurant,
             cuisine=prior.cuisine,
@@ -238,9 +245,9 @@ def apply_spice(text, cues, p, prior, free_spice, carry):
     ) and not re.search(r"\b(?:not mild|avoid mild)\b", text):
         p.min_spice = None
         p.max_spice = min(1, p.max_spice if p.max_spice is not None else 1)
-    elif re.search(r"\b(?:spicy|teekha)\b", spice_words) and not re.search(
-        r"less|not|mild|avoid|no spicy|isn't|without|non.spicy", text
-    ):
+    elif re.search(
+        r"\b(?:spicy|teekha|tikha|teekhi|tikhi)\b|तीख[ाीे]", spice_words
+    ) and not re.search(r"less|not|mild|avoid|no spicy|isn't|without|non.spicy", text):
         p.min_spice = max(4, p.min_spice or 0)
         if p.max_spice == prior.max_spice and not re.search(
             r"\d\s*/\s*5|max|at most", text
@@ -293,11 +300,142 @@ def reconcile(turn, p, prior):
     p.allergens = sorted(set(p.allergens + prior.allergens) | a[4])
     p.diet = p.diet or prior.diet
     search_preferences(turn, p, prior)
+    ground_taste(turn, p, prior)
+    ground_category(turn, p, prior)
     for key in ("budget", "max_eta"):
         values = [v for v in (getattr(p, key), getattr(prior, key)) if v is not None]
         if values:
             setattr(p, key, min(values))
     return Plan.model_validate(p.model_dump())
+
+
+def ground_category(turn, plan, prior):
+    """Preserve explicit product intent and keep temperature separate from taste.
+
+    The model handles semantic extraction. These checks ground common explicit
+    eating/drinking verbs and prevent a known class of category substitution.
+    """
+    if plan.intent not in {"discover", "order", "replace", "menu", "restaurant"}:
+        return
+    text = clean(turn.original)
+    follow = bool(
+        re.fullmatch(
+            r"(?:more|another|other|same|cheaper|less)(?: (?:options?|ones?|please|suggestions?))*",
+            text,
+        )
+        or filter_only(text)
+    )
+    if follow:
+        if not plan.product_category:
+            plan.product_category = prior.product_category
+            plan.category_source = prior.category_source
+        if not plan.temperature:
+            plan.temperature = prior.temperature
+            plan.temperature_required = prior.temperature_required
+        if not plan.meal_type:
+            plan.meal_type = prior.meal_type
+
+    patterns = {
+        "beverage": r"\b(?:drink|drinks|beverage|beverages|peena|pina|pee(na|ne)|peene)\b|पीना|पीने|पेय",
+        "food": r"\b(?:eat|eating|food|khana|khaana|khane|khaane)\b|खाना|खाने|खाऊँ",
+    }
+    found = set()
+    for category, pattern in patterns.items():
+        for match in re.finditer(pattern, text, re.I):
+            if not re.search(
+                r"\b(?:no|not|without|avoid|instead of|rather than)\s+(?:(?:a|an|any)\s+)?$",
+                text[: match.start()],
+            ):
+                found.add(category)
+    if len(found) == 1:
+        plan.product_category = found.pop()
+        plan.category_source = "explicit"
+    elif len(found) > 1:
+        plan.product_category = plan.category_source = None
+    elif plan.product_category and plan.category_source is None:
+        # A supplied category is conservative by default. The model can mark
+        # a contextual suggestion as inferred, which never becomes a hard filter.
+        plan.category_source = "explicit"
+
+    cold = re.search(r"\b(?:cold|chilled|thanda|thandi|thande)\b|ठंड[ाीे]", text)
+    hot = re.search(r"\b(?:hot|garam)\b|गरम|गर्म", text)
+    if cold or hot:
+        plan.temperature = "cold" if cold else "hot"
+        if plan.taste == "refreshing" and not re.search(
+            r"\brefreshing\b|ताज़गी|ताजगी|tazgi", text
+        ):
+            plan.taste = None
+
+
+def ground_taste(turn, plan, prior):
+    """Ground broad taste requests while retaining explicitly named dishes."""
+    if plan.intent not in {"discover", "order", "replace", "menu", "restaurant"}:
+        return
+    text = clean(turn.original) + " " + clean(turn.normalized)
+    cues = {
+        "sweet": r"\b(?:sweet(?:s| food| dishes)?|desserts?|meeth[a-z]*|mith[a-z]*)\b|मीठ[ाीेो]|मिठा|मिठाई",
+        "tangy": r"\b(?:tangy|sour|khatta|khatti|khatte)\b|खट्ट[ाीे]",
+        "light": r"\b(?:light (?:meal|food|something)|something light|halka|halke|halkee)\b|हल्क[ाीे]",
+        "refreshing": r"\b(?:refreshing|tazgi|taaza)\b|ताज़ा|ताजा|ताज़गी",
+    }
+
+    def positive(pattern):
+        for match in re.finditer(pattern, text, re.I):
+            before, after = text[: match.start()], text[match.end() :]
+            if not re.search(
+                r"\b(?:not|no|avoid|without)\s+$", before
+            ) and not re.match(r"\s+(?:nahi|nahin)\b|\s+नहीं", after):
+                return True
+        return False
+
+    detected = next((key for key, pattern in cues.items() if positive(pattern)), None)
+    follow = bool(
+        re.fullmatch(
+            r"(?:more|another|other|same|cheaper|less)(?: (?:options?|ones?|please|suggestions?))*",
+            clean(turn.original),
+        )
+        or filter_only(clean(turn.original))
+    )
+    extracted = plan.taste
+    plan.taste = (
+        detected
+        or (prior.taste if follow else None)
+        or (extracted if extracted != prior.taste else None)
+    )
+    if not detected and re.search(
+        r"\b(?:not|no|avoid|without)\s+(?:sweet|sour|tangy|refreshing)\b", text
+    ):
+        plan.taste = None
+        detected = None
+    spicy = bool(re.search(r"\b(?:spicy|teekha|tikha|teekhi|tikhi)\b|तीख[ाीे]", text))
+    named_dish = (
+        plan.dish
+        and clean(plan.dish)
+        not in {
+            "sweet",
+            "sweets",
+            "dessert",
+            "desserts",
+            "sweet food",
+            "something sweet",
+            "spicy",
+            "light",
+            "tangy",
+            "refreshing",
+            "meetha",
+        }
+        and named_in_text(plan.dish, text)
+    )
+    if named_dish:
+        # A named dish may contain a taste word without being a category request.
+        plan.taste = None
+        detected = None
+    if detected or plan.taste or (spicy and plan.min_spice):
+        # A model can incorrectly turn a general craving into a specific dish.
+        if plan.dish and not named_dish:
+            plan.dish = None
+        if plan.cuisine and plan.cuisine.casefold() == "desserts":
+            plan.cuisine = None
 
 
 def exclusion_only(text):

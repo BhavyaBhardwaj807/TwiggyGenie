@@ -3,10 +3,16 @@ from typing import Literal
 from pydantic import Field, field_validator
 
 from app.guardrails.service import Diet, normalize
+from app.menus.semantics import MealType, ProductCategory, Temperature
+from app.menus.tastes import Taste
 from app.users.service import Input
 
 
 class Filters(Input):
+    product_category: ProductCategory | None = None
+    meal_type: MealType | None = None
+    temperature: Temperature | None = None
+    taste: Taste | None = None
     city: str | None = None
     restaurant_name: str = ""
     dish_id: str | None = None

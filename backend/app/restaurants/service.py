@@ -5,6 +5,8 @@ from app.database.schema import addresses
 from app.database.schema import dishes as d
 from app.database.schema import restaurants as r
 from app.guardrails.service import check, eta, rules
+from app.menus.semantics import matches
+from app.menus.tastes import tastes
 
 
 def search(s, u, f, key=None, include_match=False):
@@ -47,6 +49,10 @@ def search(s, u, f, key=None, include_match=False):
     seen = set()
     for row in s.execute(q).mappings():
         dish = {k: row[k] for k in d.c.keys()}
+        if not matches(dish["name"], f.product_category, f.meal_type, f.temperature):
+            continue
+        if f.taste and f.taste not in tastes(dish["name"]):
+            continue
         rest = {k[2:]: v for k, v in row.items() if k.startswith("r_")}
         if not key and rest["id"] in seen:
             continue

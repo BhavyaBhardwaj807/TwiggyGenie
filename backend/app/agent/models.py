@@ -5,6 +5,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from app.agent.party import Party
 from app.guardrails.service import Diet, normalize
 from app.mcp.models import Cart, Dish, Restaurant, Summary
+from app.menus.semantics import CategorySource, MealType, ProductCategory, Temperature
+from app.menus.tastes import Taste
 
 Intent = Literal[
     "discover",
@@ -29,6 +31,12 @@ Intent = Literal[
 class Plan(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     intent: Intent
+    product_category: ProductCategory | None = None
+    category_source: CategorySource | None = None
+    temperature: Temperature | None = None
+    temperature_required: bool = False
+    meal_type: MealType | None = None
+    taste: Taste | None = None
     diet: Diet | None = None
     allergens: list[
         Literal["peanut", "tree_nut", "egg", "dairy", "gluten", "shellfish", "soy"]
@@ -119,6 +127,7 @@ class State(BaseModel):
     cart: Cart | None = None
     pending: Pending | None = None
     question: str | None = None
+    category_offer: ProductCategory | None = None
     last_dish: Dish | None = None
     restaurant_id: str | None = None
     order_id: str | None = None

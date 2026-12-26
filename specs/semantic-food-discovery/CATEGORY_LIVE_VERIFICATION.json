@@ -1,0 +1,841 @@
+{
+  "model": "google/gemini-3-flash-preview",
+  "limits": {
+    "model": 4,
+    "translation": 4,
+    "mcp": 48
+  },
+  "counts": {
+    "model": 4,
+    "translation": 2,
+    "mcp": 9
+  },
+  "turns": [
+    {
+      "input": "kuch thanda peena hai",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "product_category": "beverage",
+            "temperature": "cold"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "product_category": "beverage",
+        "category_source": "explicit",
+        "temperature": "cold",
+        "temperature_required": true,
+        "meal_type": null,
+        "taste": null,
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 5359,
+      "grounded_plan": {
+        "intent": "discover",
+        "product_category": "beverage",
+        "category_source": "explicit",
+        "temperature": "cold",
+        "temperature_required": true,
+        "meal_type": null,
+        "taste": null,
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "I need to drink something cold.",
+      "reply": "In limits mein catalogue mein drinks available nahi hain. Chaho toh food options dikhaun?",
+      "error": null,
+      "metrics": {
+        "context_ms": 140.99999994505197,
+        "checkpoint_ms": 16.00000006146729,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 77.9999999795109,
+            "execution_ms": 30.999999959021807
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 92.99999999348074,
+            "execution_ms": 15.999999945051968
+          }
+        ],
+        "provider_ms": 3187.000000034459,
+        "sarvam_ms": 1828.0000000959262,
+        "sarvam": "translated",
+        "input_tokens": 4199,
+        "output_tokens": 43,
+        "total_tokens": 4603,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 1,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 5342.999999993481
+      },
+      "recommendations": []
+    },
+    {
+      "input": "something sweet to drink",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "sweet",
+            "product_category": "beverage"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "product_category": "beverage",
+        "category_source": "explicit",
+        "temperature": null,
+        "temperature_required": false,
+        "meal_type": null,
+        "taste": "sweet",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 2282,
+      "grounded_plan": {
+        "intent": "discover",
+        "product_category": "beverage",
+        "category_source": "explicit",
+        "temperature": null,
+        "temperature_required": false,
+        "meal_type": null,
+        "taste": "sweet",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "something sweet to drink",
+      "reply": "No beverages are available in the catalogue under these limits. Would you like food options instead?",
+      "error": null,
+      "metrics": {
+        "context_ms": 125.0,
+        "checkpoint_ms": 0.0,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 79.00000002700835,
+            "execution_ms": 30.999999959021807
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 77.9999999795109,
+            "execution_ms": 15.000000013969839
+          }
+        ],
+        "provider_ms": 2016.0000000614673,
+        "sarvam_ms": 0,
+        "sarvam": "unused",
+        "input_tokens": 4194,
+        "output_tokens": 37,
+        "total_tokens": 4348,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 1,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 2266.0000000614673
+      },
+      "recommendations": []
+    },
+    {
+      "input": "kuch thanda khana hai",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "product_category": "food",
+            "temperature": "cold"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "product_category": "food",
+        "category_source": "explicit",
+        "temperature": "cold",
+        "temperature_required": true,
+        "meal_type": null,
+        "taste": null,
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 5157,
+      "grounded_plan": {
+        "intent": "discover",
+        "product_category": "food",
+        "category_source": "explicit",
+        "temperature": "cold",
+        "temperature_required": true,
+        "meal_type": null,
+        "taste": null,
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "I want some cold food.",
+      "reply": "In limits mein match nahi mila (\u20b91000, \u00d71). Inhi restrictions mein kaunsi aur dish chahiye?",
+      "error": null,
+      "metrics": {
+        "context_ms": 108.99999993853271,
+        "checkpoint_ms": 15.999999945051968,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 77.9999999795109,
+            "execution_ms": 30.999999959021807
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 62.999999965541065,
+            "execution_ms": 15.000000013969839
+          }
+        ],
+        "provider_ms": 3094.000000040978,
+        "sarvam_ms": 1797.000000020489,
+        "sarvam": "translated",
+        "input_tokens": 4198,
+        "output_tokens": 42,
+        "total_tokens": 4603,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 1,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 5141.000000061467
+      },
+      "recommendations": []
+    },
+    {
+      "input": "something refreshing please",
+      "tools": [
+        {
+          "tool": "view_cart",
+          "arguments": {}
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "refreshing"
+          },
+          "result_count": 5,
+          "matches": [
+            {
+              "restaurant": "R007",
+              "dish": {
+                "id": "D0158",
+                "name": "Rasmalai (Combo)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 3.5,
+                "prep_minutes": 10,
+                "eta": 25
+              }
+            },
+            {
+              "restaurant": "R031",
+              "dish": {
+                "id": "D0757",
+                "name": "Fruit Custard (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy"
+                ],
+                "spice_level": 1,
+                "price": 124,
+                "rating": 4.5,
+                "prep_minutes": 10,
+                "eta": 32
+              }
+            },
+            {
+              "restaurant": "R055",
+              "dish": {
+                "id": "D1365",
+                "name": "Rasmalai (Large)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 1,
+                "price": 126,
+                "rating": 3.1,
+                "prep_minutes": 10,
+                "eta": 41
+              }
+            },
+            {
+              "restaurant": "R079",
+              "dish": {
+                "id": "D1964",
+                "name": "Fruit Custard (Regular)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 3.2,
+                "prep_minutes": 10,
+                "eta": 35
+              }
+            },
+            {
+              "restaurant": "R103",
+              "dish": {
+                "id": "D2556",
+                "name": "Rasmalai (Large)",
+                "veg_type": "veg",
+                "jain_friendly": true,
+                "allergens": [
+                  "dairy",
+                  "tree_nut"
+                ],
+                "spice_level": 0,
+                "price": 148,
+                "rating": 4.9,
+                "prep_minutes": 10,
+                "eta": 29
+              }
+            }
+          ]
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "city": "Bengaluru",
+            "is_open": true,
+            "allergens": [],
+            "max_price": 1000,
+            "limit": 100,
+            "taste": "refreshing",
+            "veg_type": "nonveg"
+          },
+          "result_count": 0,
+          "matches": []
+        }
+      ],
+      "model_plan": {
+        "intent": "discover",
+        "product_category": null,
+        "category_source": null,
+        "temperature": null,
+        "temperature_required": false,
+        "meal_type": null,
+        "taste": "refreshing",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "elapsed_ms": 2703,
+      "grounded_plan": {
+        "intent": "discover",
+        "product_category": null,
+        "category_source": null,
+        "temperature": null,
+        "temperature_required": false,
+        "meal_type": null,
+        "taste": "refreshing",
+        "diet": null,
+        "allergens": [],
+        "budget": null,
+        "max_eta": null,
+        "quantity": null,
+        "cuisine": null,
+        "dish": null,
+        "restaurant": null,
+        "min_spice": null,
+        "max_spice": null,
+        "less_spicy": false,
+        "high_rating": false
+      },
+      "normalized": "something refreshing please",
+      "reply": "Here are matching options: Rasmalai (Combo) (\u20b9148), Fruit Custard (Regular) (\u20b9124), Rasmalai (Large) (\u20b9126).",
+      "error": null,
+      "metrics": {
+        "context_ms": 93.99999992456287,
+        "checkpoint_ms": 15.000000013969839,
+        "llm_requests": 1,
+        "tools": [
+          {
+            "name": "view_cart",
+            "success": true,
+            "init_ms": 61.99999991804361,
+            "execution_ms": 16.00000006146729
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 62.999999965541065,
+            "execution_ms": 30.999999959021807
+          },
+          {
+            "name": "search_restaurants",
+            "success": true,
+            "init_ms": 63.00000008195639,
+            "execution_ms": 30.999999959021807
+          }
+        ],
+        "provider_ms": 2359.000000054948,
+        "sarvam_ms": 0,
+        "sarvam": "unused",
+        "input_tokens": 4192,
+        "output_tokens": 21,
+        "total_tokens": 4443,
+        "transport": "ChatOpenAI",
+        "cost": null,
+        "clarifications": 0,
+        "violations": 0,
+        "transitions": [],
+        "latency_ms": 2687.999999965541
+      },
+      "recommendations": [
+        {
+          "restaurant": {
+            "id": "R007",
+            "name": "Dosa Junction 7",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.6,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0158",
+            "name": "Rasmalai (Combo)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 3.5,
+            "prep_minutes": 10,
+            "eta": 25
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R031",
+            "name": "Biryani Express 31",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D0757",
+            "name": "Fruit Custard (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy"
+            ],
+            "spice_level": 1,
+            "price": 124,
+            "rating": 4.5,
+            "prep_minutes": 10,
+            "eta": 32
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R055",
+            "name": "Desi Cafe 55",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 4.0,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1365",
+            "name": "Rasmalai (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 1,
+            "price": 126,
+            "rating": 3.1,
+            "prep_minutes": 10,
+            "eta": 41
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R079",
+            "name": "Spice Kitchen 79",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.7,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D1964",
+            "name": "Fruit Custard (Regular)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 3.2,
+            "prep_minutes": 10,
+            "eta": 35
+          },
+          "reasons": []
+        },
+        {
+          "restaurant": {
+            "id": "R103",
+            "name": "Green Cafe 103",
+            "city": "Bengaluru",
+            "cuisine": "Desserts",
+            "rating": 3.4,
+            "is_open": true
+          },
+          "dish": {
+            "id": "D2556",
+            "name": "Rasmalai (Large)",
+            "veg_type": "veg",
+            "jain_friendly": true,
+            "allergens": [
+              "dairy",
+              "tree_nut"
+            ],
+            "spice_level": 0,
+            "price": 148,
+            "rating": 4.9,
+            "prep_minutes": 10,
+            "eta": 29
+          },
+          "reasons": []
+        }
+      ]
+    }
+  ],
+  "browser": [
+    {
+      "case": 1,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 5476,
+      "expected_cards": [],
+      "rendered_cards": [],
+      "card_match": true,
+      "rendered_text": "In limits mein catalogue mein drinks available nahi hain. Chaho toh food options dikhaun?",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "clarification_required",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 2,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 2393,
+      "expected_cards": [],
+      "rendered_cards": [],
+      "card_match": true,
+      "rendered_text": "No beverages are available in the catalogue under these limits. Would you like food options instead?",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "clarification_required",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 3,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 5274,
+      "expected_cards": [],
+      "rendered_cards": [],
+      "card_match": true,
+      "rendered_text": "In limits mein match nahi mila (\u20b91000, \u00d71). Inhi restrictions mein kaunsi aur dish chahiye?",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "clarification_required",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 4,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 2817,
+      "expected_cards": [
+        {
+          "name": "Rasmalai (Combo)",
+          "price": 148
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": 124
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 126
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": 148
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Rasmalai (Combo)",
+          "price": "\u20b9148"
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9126"
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": "\u20b9148"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Here are matching options: Rasmalai (Combo) (\u20b9148), Fruit Custard (Regular) (\u20b9124), Rasmalai (Large) (\u20b9126).",
+      "events": [
+        "message_start",
+        "language_processed",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "tool_start",
+        "tool_result",
+        "recommendations",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "text_delta",
+        "done"
+      ]
+    }
+  ]
+}

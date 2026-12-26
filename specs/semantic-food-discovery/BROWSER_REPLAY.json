@@ -1,0 +1,568 @@
+{
+  "model": "google/gemini-3-flash-preview",
+  "limits": {
+    "model": 11,
+    "translation": 11,
+    "mcp": 132
+  },
+  "counts": {
+    "model": 0,
+    "translation": 0,
+    "mcp": 0
+  },
+  "turns": [],
+  "browser": [
+    {
+      "case": 1,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 105,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9151"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Ye options mil rahe hain: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151).",
+      "events": [
+        "message_start",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 2,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 98,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9151"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "\u092f\u0947 \u0935\u093f\u0915\u0932\u094d\u092a \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0902: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151)\u0964",
+      "events": [
+        "message_start",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 3,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 107,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9151"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Here are matching options: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151).",
+      "events": [
+        "message_start",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 4,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 95,
+      "expected_cards": [
+        {
+          "name": "Mysore Masala Dosa",
+          "price": 343
+        },
+        {
+          "name": "Chettinad Chicken (Special)",
+          "price": 343
+        },
+        {
+          "name": "Veg Manchurian (Large)",
+          "price": 286
+        },
+        {
+          "name": "Chole Bhature",
+          "price": 409
+        },
+        {
+          "name": "Vada Pav (Regular)",
+          "price": 170
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Mysore Masala Dosa",
+          "price": "\u20b9343"
+        },
+        {
+          "name": "Chettinad Chicken (Special)",
+          "price": "\u20b9343"
+        },
+        {
+          "name": "Veg Manchurian (Large)",
+          "price": "\u20b9286"
+        },
+        {
+          "name": "Chole Bhature",
+          "price": "\u20b9409"
+        },
+        {
+          "name": "Vada Pav (Regular)",
+          "price": "\u20b9170"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Ye options hain",
+      "events": [
+        "message_start",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 5,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 92,
+      "expected_cards": [
+        {
+          "name": "Rasmalai (Combo)",
+          "price": 148
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": 124
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 126
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": 148
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Rasmalai (Combo)",
+          "price": "\u20b9148"
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9126"
+        },
+        {
+          "name": "Fruit Custard (Regular)",
+          "price": "\u20b9148"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Ye options mil rahe hain: Rasmalai (Combo) (\u20b9148), Fruit Custard (Regular) (\u20b9124), Rasmalai (Large) (\u20b9126).",
+      "events": [
+        "message_start",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 6,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 113,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 156
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Gulab Jamun (Combo)",
+          "price": 186
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9156"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9151"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Gulab Jamun (Combo)",
+          "price": "\u20b9186"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Here\u2019s what I found for you.",
+      "events": [
+        "message_start",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 7,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 99,
+      "expected_cards": [
+        {
+          "name": "Peanut Chikki (Combo)",
+          "price": 223
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Peanut Chikki (Combo)",
+          "price": 100
+        },
+        {
+          "name": "Peanut Chikki (Large)",
+          "price": 223
+        },
+        {
+          "name": "Peanut Chikki (Combo)",
+          "price": 223
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Peanut Chikki (Combo)",
+          "price": "\u20b9223"
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Peanut Chikki (Combo)",
+          "price": "\u20b9100"
+        },
+        {
+          "name": "Peanut Chikki (Large)",
+          "price": "\u20b9223"
+        },
+        {
+          "name": "Peanut Chikki (Combo)",
+          "price": "\u20b9223"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Here are matching options: Peanut Chikki (Combo) (\u20b9223), Peanut Chikki (Special) (\u20b9124), Peanut Chikki (Combo) (\u20b9100).",
+      "events": [
+        "message_start",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 8,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 91,
+      "expected_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": 186
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": 124
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 151
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": 186
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": 148
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Gulab Jamun (Regular)",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Peanut Chikki (Special)",
+          "price": "\u20b9124"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9151"
+        },
+        {
+          "name": "Gulab Jamun",
+          "price": "\u20b9186"
+        },
+        {
+          "name": "Rasmalai (Large)",
+          "price": "\u20b9148"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Here are matching options: Gulab Jamun (Regular) (\u20b9186), Peanut Chikki (Special) (\u20b9124), Gulab Jamun (\u20b9151).",
+      "events": [
+        "message_start",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 8,
+      "turn": 2,
+      "status": 200,
+      "elapsed_ms": 32,
+      "expected_cards": [
+        {
+          "name": "Mysore Masala Dosa",
+          "price": 343
+        },
+        {
+          "name": "Chettinad Chicken (Special)",
+          "price": 343
+        },
+        {
+          "name": "Veg Manchurian (Large)",
+          "price": 286
+        },
+        {
+          "name": "Chole Bhature",
+          "price": 409
+        },
+        {
+          "name": "Vada Pav (Regular)",
+          "price": 170
+        }
+      ],
+      "rendered_cards": [
+        {
+          "name": "Mysore Masala Dosa",
+          "price": "\u20b9343"
+        },
+        {
+          "name": "Chettinad Chicken (Special)",
+          "price": "\u20b9343"
+        },
+        {
+          "name": "Veg Manchurian (Large)",
+          "price": "\u20b9286"
+        },
+        {
+          "name": "Chole Bhature",
+          "price": "\u20b9409"
+        },
+        {
+          "name": "Vada Pav (Regular)",
+          "price": "\u20b9170"
+        }
+      ],
+      "card_match": true,
+      "rendered_text": "Ye options hain",
+      "events": [
+        "message_start",
+        "recommendations",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 9,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 73,
+      "expected_cards": [],
+      "rendered_cards": [],
+      "card_match": true,
+      "rendered_text": "No matches for zorbiflan mooncake under your current limits. Which other dish would you like with the same restrictions?",
+      "events": [
+        "message_start",
+        "text_delta",
+        "done"
+      ]
+    },
+    {
+      "case": 10,
+      "turn": 1,
+      "status": 200,
+      "elapsed_ms": 93,
+      "expected_cards": [],
+      "rendered_cards": [],
+      "card_match": true,
+      "rendered_text": "No matches for sweet under your current limits. Which other dish would you like with the same restrictions?",
+      "events": [
+        "message_start",
+        "text_delta",
+        "done"
+      ]
+    }
+  ]
+}

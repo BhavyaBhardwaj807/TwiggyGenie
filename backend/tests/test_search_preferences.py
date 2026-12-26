@@ -52,21 +52,14 @@ def test_filter_followup():
         assert current.budget == 500 and current.diet == "jain"
 
 
-def test_empty_search_suggests_only_catalogue_results(account, monkeypatch):
+def test_unknown_dish_does_not_suggest_unrelated_results(account, monkeypatch):
     async def missing(*args):
         return Plan(intent="discover", dish="UnlistedMealXYZ")
 
     monkeypatch.setattr(providers, "reason", missing)
     result = send(account, "Find UnlistedMealXYZ under 500 without peanuts")
-    assert result["options"] and not result["pending"]
-    reply = result["messages"][-1]["reply"]
-    assert result["messages"][-1]["recommendations"]
-    assert "UnlistedMealXYZ" not in reply
-    catalogue = account.get("/api/catalogue").json()
-    assert any(d["name"] in reply for d in catalogue["dishes"])
-    for item in result["messages"][-1]["recommendations"]:
-        assert item["dish"]["price"] <= 500
-        assert "peanut" not in item["dish"]["allergens"]
+    assert not result["options"] and not result["pending"]
+    assert not result["messages"][-1]["recommendations"]
     assert result["active"]["budget"] == 500
     assert not account.get("/api/cart").json()["items"]
     tiny = send(account, "Find UnlistedMealXYZ under 1")
