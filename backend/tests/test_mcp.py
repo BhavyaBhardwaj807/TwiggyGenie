@@ -125,6 +125,34 @@ async def test_auth_http(url):
         ).status_code == 403
 
 
+async def test_issue_mcp_tokens_from_shared_ip(url):
+    sessions = [token(url), token(url)]
+    async with httpx.AsyncClient(trust_env=False) as http:
+        endpoint = url + "/api/me/mcp-token"
+        assert (await http.post(endpoint)).status_code == 401
+        # Exceed the default shared-IP login quota using authenticated issuance.
+        for index in range(cfg.rate + 1):
+            session = sessions[index % 2]
+            response = await http.post(endpoint, headers=headers(session))
+            assert response.status_code == 200
+            assert "no-store" in response.headers["cache-control"]
+        for session in sessions:
+            issued = (await http.post(endpoint, headers=headers(session))).json()
+            bearer = issued["token"]
+            assert bearer != session
+            assert (
+                await http.get(url + "/api/me", headers=headers(bearer))
+            ).status_code == 401
+            assert (
+                await http.post(endpoint, headers=headers(bearer))
+            ).status_code == 401
+            async with client(url, bearer) as mcp:
+                assert "view_cart" in {
+                    tool.name for tool in (await mcp.list_tools()).tools
+                }
+                assert (await call(mcp, "view_cart"))["items"] == []
+
+
 async def test_discovery(url):
     async with client(url, token(url, diet="veg", allergens=["tree nuts"])) as c:
         tools = (await c.list_tools()).tools

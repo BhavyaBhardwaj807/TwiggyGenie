@@ -32,7 +32,6 @@ const links = [
   ["/orders", "Orders", History],
   ["/memory", "Personalization", Heart],
   ["/settings", "Settings", Settings],
-  ["/connect", "Connect AI", Plug],
 ] as const;
 function Nav() {
   const router = useRouter();
@@ -76,6 +75,12 @@ function Nav() {
         <Plus />
         New chat
       </Button>
+      <div className="navLinks">
+        <Link href="/connect" aria-current={path === "/connect" ? "page" : undefined}>
+          <Plug />
+          Connect AI
+        </Link>
+      </div>
       <small className="kicker">Recent chats</small>
       <div className="threads">
         {threads.isLoading ? (
@@ -186,6 +191,9 @@ function Frame({ children }: { children: React.ReactNode }) {
           <Menu />
         </Button>
         <Brand />
+        <Link href="/connect" aria-label="Connect AI" title="Connect AI">
+          <Plug size={18} />
+        </Link>
         {chat ? (
           <Button size="sm" variant="outline" onClick={() => show("bag")}>
             <ShoppingBag />

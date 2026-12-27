@@ -23,14 +23,28 @@ def token(u):
     }
 
 
-def authenticate(s, value):
+def mcp_token(u):
+    expires = int(time.time()) + 900
+    return {
+        "token": jwt.encode(
+            {"sub": u["id"], "exp": expires, "aud": "twiggy-mcp"},
+            cfg.jwt_secret,
+            algorithm="HS256",
+        ),
+        "expires_at": expires,
+    }
+
+
+def authenticate(s, value, *, mcp=False):
     try:
-        key = jwt.decode(
+        claims = jwt.decode(
             value,
             cfg.jwt_secret,
             algorithms=["HS256"],
+            audience="twiggy-mcp" if mcp else None,
             options={"require": ["exp", "sub"]},
-        )["sub"]
+        )
+        key = claims["sub"]
     except jwt.InvalidTokenError:
         raise Error("INVALID_TOKEN", 401)
     u = s.execute(users.select().filter_by(id=key).with_for_update()).mappings().first()

@@ -18,7 +18,7 @@ Use Streamable HTTP with bearer authentication and explicit human approval.
 
 ## API contracts
 
-External clients use /api/auth/login then the configured /mcp endpoint.
+The signed-in Connect AI page calls `POST /api/me/mcp-token` through the same-origin proxy. The backend issues a 15-minute bearer credential scoped to `/mcp` and returns it with a no-store response. Issuance uses the authenticated session and does not pass through the IP-based login limiter. Clients use Streamable HTTP with the bearer credential.
 
 ## Data model
 
@@ -26,7 +26,7 @@ No personal integration token store. Credentials stay in the external client.
 
 ## Edge cases
 
-Expired tokens require login. Client compatibility varies.
+Expired tokens can be replaced from Connect AI while the browser session is valid. Inspector uses its server-side proxy connection.
 
 ## Acceptance criteria
 

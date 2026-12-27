@@ -1,28 +1,27 @@
 import { mcp } from "@/lib/server";
+import { McpToken } from "@/components/mcp-token";
 export default function Connect() {
   return (
     <main className="page">
       <div className="content">
         <small className="kicker">Developer guide</small>
-        <h1>Connect your AI assistant</h1>
+        <h1>Connect AI</h1>
         <p>
-          Use Streamable HTTP with a bearer token on every request. The browser
-          session cannot be exported. There’s no dedicated personal MCP
-          credential issuer.
+          Connect an external assistant to your Twiggy Genie account using MCP.
         </p>
         <pre>{mcp}</pre>
-        <h2>1. Authenticate</h2>
+        <h2>1. Generate a token</h2>
         <p>
-          From a trusted local client, POST your registered email and password
-          as JSON to the commerce server’s /api/auth/login route. Keep the
-          returned token in TWIGGY_TOKEN, outside project files. Log in again
-          when it expires.
+          Your token grants access to your MCP tools for 15 minutes. Copy it
+          into a trusted client and keep it private.
         </p>
+        <McpToken />
         <h2>2. Connect</h2>
         <p>
           Start MCP Inspector, select Streamable HTTP, enter the endpoint above
           and set Authorization to Bearer followed by a space and your token.
-          Initialize and list tools. For Cursor, launch with the environment
+          Use Inspector’s proxy connection and list tools. Call view_cart
+          with no arguments to verify access. For Cursor, launch with the environment
           variable set and use this example in .cursor/mcp.json. Cursor
           compatibility has not been verified.
         </p>

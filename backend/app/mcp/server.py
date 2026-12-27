@@ -37,7 +37,7 @@ transaction = contextmanager(db)
 
 def verify(value):
     with transaction() as s:
-        authenticate(s, value)
+        authenticate(s, value, mcp=True)
 
 
 class Endpoint:
@@ -256,7 +256,7 @@ def execute(value, name, args):
             return failure("CONFIRMATION_REQUIRED")
         return failure("INVALID_ARGUMENTS")
     with transaction() as s:
-        u = authenticate(s, value)
+        u = authenticate(s, value, mcp=True)
         data = out.model_validate(fn(s, u, p)).model_dump(mode="json")
     return types.CallToolResult(
         content=[types.TextContent(type="text", text=json.dumps(data))],

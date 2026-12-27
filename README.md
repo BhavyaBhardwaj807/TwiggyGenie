@@ -10,25 +10,13 @@ Find food and build an order by typing or speaking in English, Hindi or Hinglish
 
 Twiggy Genie exposes its catalogue, cart, checkout and tracking as **13 authenticated MCP tools**. A compatible assistant can search the same dishes as the storefront, work with your account’s cart and track simulated orders. The server rechecks dietary restrictions, listed allergens, budget and cart validity.
 
-1. **Get your endpoint.** After signing in, open `/connect` in the storefront to see the configured MCP URL. For local development use `http://127.0.0.1:8000/mcp`. For the bundled Render deployment use `https://<your-service>.onrender.com/mcp`.
-2. **Get a bearer token.** Log in through `POST /api/auth/login` on the FastAPI backend with your registered email and password. The response contains `token`. It expires after one hour by default. Log in again to refresh it. The Next.js storefront login issues a browser cookie, so a hosted MCP client needs a bearer token minted by a directly accessible backend using the same account database and signing configuration.
-3. **Connect and verify.** In MCP Inspector, select **Streamable HTTP**, enter the endpoint and set the `Authorization` header to `Bearer <token>`. Connect, open **Tools**, select **List Tools**, then call `view_cart` with `{}` to check the connection without changing the cart.
+1. **Open Connect AI.** Sign in and select **Connect AI** in the sidebar or the plug icon in the mobile header. The page shows your deployment’s MCP endpoint. For local development use `http://127.0.0.1:8000/mcp`.
+2. **Generate a token.** Select **Generate MCP token** and copy the result. The token is valid for 15 minutes and works only with MCP. Generate another when it expires. This step uses your signed-in session and does not consume the login quota.
+3. **Verify in Inspector.** Select **Streamable HTTP** and the proxy connection, enter the MCP endpoint and set `Authorization` to `Bearer <token>`. Connect, list tools and call `view_cart` with `{}` to check access.
 
 ### Cursor configuration
 
-For a local PowerShell session, obtain a token without printing it. For a hosted setup, use the directly accessible FastAPI HTTPS URL as the login base and the configured public `/mcp` URL in the client configuration.
-
-```powershell
-$twiggyApi = 'http://127.0.0.1:8000'
-$twiggyLogin = Get-Credential -Message 'Enter your Twiggy Genie email and password'
-$env:TWIGGY_TOKEN = (Invoke-RestMethod "$twiggyApi/api/auth/login" `
-  -Method Post -ContentType 'application/json' -Body (@{
-    email = $twiggyLogin.UserName
-    password = $twiggyLogin.GetNetworkCredential().Password
-  } | ConvertTo-Json)).token
-Remove-Variable twiggyLogin
-```
-
+Copy the generated token into the `TWIGGY_TOKEN` environment variable in the shell you use to launch Cursor.
 Launch Cursor from the environment containing `TWIGGY_TOKEN` and add this example to `.cursor/mcp.json`. Cursor compatibility has not been verified. Keep the token in your environment or client secret store.
 
 ```json

@@ -20,7 +20,7 @@ from starlette.exceptions import HTTPException
 
 from app.agent.api import router
 from app.agent.models import State
-from app.auth.service import authenticate, login, register, token
+from app.auth.service import authenticate, login, mcp_token, register, token
 from app.carts.service import cart, empty, manage_bag, mutate, saved_only, summary
 from app.core.runtime import Error, cfg, change, db, engine, uid
 from app.database.schema import cart_items, carts, conversations, dishes, orders
@@ -236,6 +236,11 @@ def evaluation(s: S, p: Evaluation):
 @app.get("/api/me")
 def me(s: S, u: U):
     return profile(s, u)
+
+
+@app.post("/api/me/mcp-token")
+def issue_mcp_token(u: U):
+    return JSONResponse(mcp_token(u), headers={"Cache-Control": "private, no-store"})
 
 
 class ProfileEdit(Profile):

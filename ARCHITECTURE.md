@@ -19,7 +19,7 @@ OpenAPI at `/docs` describes the request and response schemas.
 | --- | --- |
 | Health | `GET /health`, `GET /ready` |
 | Authentication | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/eval/token` |
-| Profile | `GET /api/me`, `PUT /api/me`, `PUT /api/me/restrictions`, `PUT /api/me/address` |
+| Profile | `GET /api/me`, `PUT /api/me`, `PUT /api/me/restrictions`, `PUT /api/me/address`, `POST /api/me/mcp-token` |
 | Preferences | `GET /api/me/preferences`, `POST /api/me/preferences`, `PUT /api/me/preferences/{key}`, `DELETE /api/me/preferences/{key}` |
 | Catalogue | `GET /api/catalogue`, `GET /api/restaurants`, `GET /api/restaurants/{key}/menu` |
 | Cart | `GET /api/cart`, `POST /api/cart/bags`, `POST /api/cart/items`, `PUT /api/cart/items/{key}`, `DELETE /api/cart/items/{key}`, `POST /api/cart/items/{key}/replace`, `DELETE /api/cart` |
