@@ -4,7 +4,54 @@ Find food and build an order by typing or speaking in English, Hindi or Hinglish
 
 ![Twiggy Genie chat with recommendation cards, tool progress and the order bag](evals/public-evidence/screenshots/recommendations.png)
 
-[Run locally](#run-locally) · [Try the demo](#try-the-demo) · [Architecture and API](ARCHITECTURE.md) · [Evaluation evidence](evals/README.md)
+[Connect an MCP client](#connect-an-mcp-client) · [Run locally](#run-locally) · [Try the demo](#try-the-demo) · [Architecture and API](ARCHITECTURE.md) · [Evaluation evidence](evals/README.md)
+
+## Connect an MCP client
+
+Twiggy Genie exposes its catalogue, cart, checkout and tracking as **13 authenticated MCP tools**. A compatible assistant can search the same dishes as the storefront, work with your account’s cart and track simulated orders. The server rechecks dietary restrictions, listed allergens, budget and cart validity.
+
+1. **Get your endpoint.** After signing in, open `/connect` in the storefront to see the configured MCP URL. For local development use `http://127.0.0.1:8000/mcp`. For the bundled Render deployment use `https://<your-service>.onrender.com/mcp`.
+2. **Get a bearer token.** Log in through `POST /api/auth/login` on the FastAPI backend with your registered email and password. The response contains `token`. It expires after one hour by default. Log in again to refresh it. The Next.js storefront login issues a browser cookie, so a hosted MCP client needs a bearer token minted by a directly accessible backend using the same account database and signing configuration.
+3. **Connect and verify.** In MCP Inspector, select **Streamable HTTP**, enter the endpoint and set the `Authorization` header to `Bearer <token>`. Connect, open **Tools**, select **List Tools**, then call `view_cart` with `{}` to check the connection without changing the cart.
+
+### Cursor configuration
+
+For a local PowerShell session, obtain a token without printing it. For a hosted setup, use the directly accessible FastAPI HTTPS URL as the login base and the configured public `/mcp` URL in the client configuration.
+
+```powershell
+$twiggyApi = 'http://127.0.0.1:8000'
+$twiggyLogin = Get-Credential -Message 'Enter your Twiggy Genie email and password'
+$env:TWIGGY_TOKEN = (Invoke-RestMethod "$twiggyApi/api/auth/login" `
+  -Method Post -ContentType 'application/json' -Body (@{
+    email = $twiggyLogin.UserName
+    password = $twiggyLogin.GetNetworkCredential().Password
+  } | ConvertTo-Json)).token
+Remove-Variable twiggyLogin
+```
+
+Launch Cursor from the environment containing `TWIGGY_TOKEN` and add this example to `.cursor/mcp.json`. Cursor compatibility has not been verified. Keep the token in your environment or client secret store.
+
+```json
+{
+  "mcpServers": {
+    "twiggy": {
+      "url": "http://127.0.0.1:8000/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:TWIGGY_TOKEN}"
+      }
+    }
+  }
+}
+```
+
+| Workflow | MCP tools |
+| --- | --- |
+| Browse | `search_restaurants`, `get_menu` |
+| Manage the cart | `view_cart`, `add_to_cart`, `update_cart_item`, `remove_from_cart`, `replace_cart_item`, `clear_cart` |
+| Review and order | `preview_order`, `approve_order`, `place_order` |
+| Track or cancel | `track_order`, `cancel_order` |
+
+External assistants must show the `preview_order` summary and obtain explicit human approval before `place_order`. Above ₹2,000, obtain a second independent approval, call `approve_order`, and pass its replacement confirmation ID to `place_order`. [Tool schemas and error codes](specs/mcp-commerce-integration/SPEC.md)
 
 ## What works
 
@@ -74,7 +121,7 @@ npm run dev -- --hostname 127.0.0.1
 2. Ask “mujhe kuch meetha khana h” or use the microphone. Review the transcript before sending.
 3. Add a recommendation, open **Review order**, then confirm the simulated order and follow its status.
 
-For API or MCP testing, enable `EVAL_MODE=true` on your local backend and restart it. `POST /api/eval/token` accepts a body such as `{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":800}`. Use the returned token as a bearer credential at `/mcp` over Streamable HTTP. [Exact endpoints and tools](ARCHITECTURE.md#required-endpoint-and-tool-names) · [MCP client setup](specs/mcp-client-connection/SPEC.md)
+For isolated API evaluation, enable `EVAL_MODE=true` on your local backend and restart it. `POST /api/eval/token` accepts a body such as `{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":800}`. For a regular MCP connection, use your registered account. [Exact endpoints and tools](ARCHITECTURE.md#required-endpoint-and-tool-names)
 
 ## Tests and AI usage log
 
