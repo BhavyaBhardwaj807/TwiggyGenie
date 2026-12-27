@@ -1,4 +1,81 @@
-# Phase 1 architecture
+# Twiggy Genie architecture
+
+## System overview
+
+![System diagram showing the browser, Next.js proxy, FastAPI, LangGraph, AI Credits, Sarvam, authenticated MCP, commerce services, PostgreSQL and the order simulator](docs/architecture.svg)
+
+Next.js proxies browser requests to FastAPI. LangGraph asks AI Credits to
+interpret chat and uses authenticated MCP to query the catalogue or update
+the bag. FastAPI also exposes REST commerce operations and handles speech
+with Sarvam. PostgreSQL stores account, conversation and order state.
+
+## Required endpoint and tool names
+
+The REST paths below are served by FastAPI. The browser proxy exposes an
+allowlist of operations. Protected routes require an authenticated account.
+OpenAPI at `/docs` describes the request and response schemas.
+
+| Area | Endpoints |
+| --- | --- |
+| Health | `GET /health`, `GET /ready` |
+| Authentication | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/eval/token` |
+| Profile | `GET /api/me`, `PUT /api/me`, `PUT /api/me/restrictions`, `PUT /api/me/address` |
+| Preferences | `GET /api/me/preferences`, `POST /api/me/preferences`, `PUT /api/me/preferences/{key}`, `DELETE /api/me/preferences/{key}` |
+| Catalogue | `GET /api/catalogue`, `GET /api/restaurants`, `GET /api/restaurants/{key}/menu` |
+| Cart | `GET /api/cart`, `POST /api/cart/bags`, `POST /api/cart/items`, `PUT /api/cart/items/{key}`, `DELETE /api/cart/items/{key}`, `POST /api/cart/items/{key}/replace`, `DELETE /api/cart` |
+| Checkout | `POST /api/orders/preview`, `POST /api/orders/approve`, `POST /api/orders` |
+| Tracking | `GET /api/orders`, `GET /api/orders/{key}`, `POST /api/orders/{key}/cancel` |
+| Chat | `POST /api/chat/conversations`, `GET /api/chat/conversations`, `GET /api/chat/conversations/{key}`, `POST /api/chat/conversations/{key}/messages` |
+| Voice | `POST /api/voice/transcribe`, `POST /api/voice/synthesize` |
+| MCP | `/mcp` over authenticated Streamable HTTP |
+
+The MCP tool names are `search_restaurants`, `get_menu`, `add_to_cart`,
+`update_cart_item`, `remove_from_cart`, `replace_cart_item`, `clear_cart`,
+`view_cart`, `preview_order`, `approve_order`, `place_order`, `track_order` and
+`cancel_order`. The controller chooses tools from validated plans. Checkout
+requires a fresh preview and explicit approval, with a second approval above
+₹2,000. External MCP clients must obtain human consent independently.
+
+## Data model
+
+```mermaid
+erDiagram
+  users ||--|| addresses : owns
+  users ||--|| carts : owns
+  users ||--o{ conversations : owns
+  users ||--o{ preferences : owns
+  users ||--o{ confirmations : owns
+  users ||--o{ orders : owns
+  restaurants ||--o{ dishes : serves
+  carts ||--o{ cart_items : contains
+  dishes ||--o{ cart_items : references
+  carts ||--o{ confirmations : versions
+  confirmations ||--o| orders : authorizes
+  restaurants ||--o{ orders : fulfils
+  orders ||--o{ order_items : contains
+  dishes ||--o{ order_items : references
+```
+
+The conversation state includes the active plan, messages and an encrypted
+pending confirmation vault. Preferences record source, confidence and update
+time. Order items retain price and name snapshots. The catalogue has no verified
+beverage or serving-temperature metadata. Search annotations are maintained
+separately from the source dataset.
+
+## Key trade-offs
+
+- PostgreSQL transactions and account locks protect cart and checkout consistency
+  at the cost of concurrent throughput. SQLite is used for isolated tests.
+- Deterministic catalogue and safety checks constrain model proposals. Local
+  classification needs review when catalogue names change.
+- SSE sends saved results and tool progress. An interrupted response can leave a
+  write committed, so the client reconciles state before retrying.
+- The single-container Render deployment simplifies setup. Process-local
+  rate limits and caches need shared infrastructure when scaling replicas.
+- Speech and translation send user content to Sarvam. Reasoning sends bounded
+  context to the configured gateway. Review provider retention before use.
+
+## Phase 1 architecture
 
 FastAPI routes in app/main.py validate transport inputs and call synchronous domain functions. A request-scoped SQLAlchemy session commits before response transmission and rolls back on exceptions. Alembic owns schema changes. The PostgreSQL implementation uses READ COMMITTED with a user row lock acquired by authenticate before accessing mutable user state. This serializes even concurrent reads for one user, a deliberate throughput trade-off. SQLite uses BEGIN IMMEDIATE for local tests.
 

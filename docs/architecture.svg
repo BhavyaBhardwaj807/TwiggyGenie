@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 322" role="img" aria-labelledby="title desc">
+  <title id="title">Twiggy Genie system architecture</title>
+  <desc id="desc">The browser uses Next.js to reach FastAPI. LangGraph uses AI Credits for intent extraction, Sarvam for translation and authenticated MCP for commerce. FastAPI also calls Sarvam for speech and uses the commerce services directly. PostgreSQL persists application state and simulated orders.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#55708b"/>
+    </marker>
+  </defs>
+  <rect width="1070" height="322" rx="18" fill="#f3f7fa"/>
+  <g fill="none" stroke="#55708b" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M180 157 H225"/>
+    <path d="M390 157 H435"/>
+    <path d="M600 157 H650"/>
+    <path d="M825 157 H875"/>
+    <path d="M737 125 V82"/>
+    <path d="M517 125 V82"/>
+    <path d="M957 189 V240"/>
+    <path d="M875 272 H825"/>
+    <path d="M600 272 H650"/>
+    <path d="M600 180 H628 V250 H650"/>
+    <path d="M567 189 V214 H846 V250 H875"/>
+    <path d="M675 125 V100 H560 V82"/>
+  </g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="30" y="125" width="150" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="105" y="151" font-size="17" font-weight="700" fill="#10283f">Browser</text>
+    <text x="105" y="172" font-size="13" fill="#3e5870">Chat, bag and voice</text>
+    <rect x="225" y="125" width="165" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="307.5" y="151" font-size="17" font-weight="700" fill="#10283f">Next.js</text>
+    <text x="307.5" y="172" font-size="13" fill="#3e5870">Storefront and proxy</text>
+    <rect x="435" y="125" width="165" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="517.5" y="151" font-size="17" font-weight="700" fill="#10283f">FastAPI</text>
+    <text x="517.5" y="172" font-size="13" fill="#3e5870">REST and SSE</text>
+    <rect x="650" y="125" width="175" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="737.5" y="151" font-size="17" font-weight="700" fill="#10283f">LangGraph</text>
+    <text x="737.5" y="172" font-size="13" fill="#3e5870">Conversation controller</text>
+    <rect x="650" y="18" width="175" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="737.5" y="44" font-size="17" font-weight="700" fill="#10283f">AI Credits</text>
+    <text x="737.5" y="65" font-size="13" fill="#3e5870">Intent extraction</text>
+    <rect x="435" y="18" width="165" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="517.5" y="44" font-size="17" font-weight="700" fill="#10283f">Sarvam</text>
+    <text x="517.5" y="65" font-size="13" fill="#3e5870">Translation and speech</text>
+    <rect x="875" y="125" width="165" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="957.5" y="151" font-size="17" font-weight="700" fill="#10283f">MCP</text>
+    <text x="957.5" y="172" font-size="13" fill="#3e5870">Authenticated tools</text>
+    <rect x="875" y="240" width="165" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="957.5" y="266" font-size="17" font-weight="700" fill="#10283f">Commerce</text>
+    <text x="957.5" y="287" font-size="13" fill="#3e5870">Catalogue and checkout</text>
+    <rect x="650" y="240" width="175" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="737.5" y="266" font-size="17" font-weight="700" fill="#10283f">PostgreSQL</text>
+    <text x="737.5" y="287" font-size="13" fill="#3e5870">State and orders</text>
+    <rect x="435" y="240" width="165" height="64" rx="12" fill="#fff" stroke="#8aa5bc"/>
+    <text x="517.5" y="266" font-size="17" font-weight="700" fill="#10283f">Simulator</text>
+    <text x="517.5" y="287" font-size="13" fill="#3e5870">Order progression</text>
+  </g>
+</svg>
